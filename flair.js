@@ -239,45 +239,27 @@
   if (cvSlot) fetch(root + 'cv/Ayse_SIMSEK_CV.pdf', { method: 'HEAD' }).then(r => { if (r.ok) cvSlot.hidden = false; }).catch(() => {});
 }
 
-/* Brand: a generative mark drawn from the visitor's seed, a living name, and a tab that notices you left */
+/* Brand: an A made of Galton pegs, an S drawn as a sigmoid; a living name; a nav that follows you */
 {
-  const getSeed = () => { try { return +JSON.parse(localStorage.getItem('siteSeed') || '0') || 42; } catch (e) { return 42; } };
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || n;
-  const RED = css('--red') || '#ff5b3a', SAGE = '#8fb3a5';
-  const runsFor = sd => {
-    let s = sd * 7919 % 2147483647 || 1; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-    const ga = () => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * r()); };
-    const runs = [];
-    for (let i = 0; i < 7; i++) { const fin = 0.35 + r() * 0.6, tau = 0.15 + r() * 0.25, p = []; let w = 0; for (let k = 0; k <= 24; k++) { const t = k / 24; w = w * 0.7 + ga() * 0.025 * (1 - t); p.push([t, (fin) * (1 - Math.exp(-t / tau)) + w]); } p[24][1] = fin; runs.push({ p, fin }); }
-    const best = runs.reduce((a, b) => b.fin > a.fin ? b : a);
-    return { runs, best };
-  };
-  const paint = (g, S, data, grow, bg) => {
-    g.clearRect(0, 0, S, S);
-    if (bg) { g.fillStyle = '#0d1517'; g.beginPath(); g.roundRect ? g.roundRect(0, 0, S, S, S * 0.22) : g.rect(0, 0, S, S); g.fill(); }
-    const pad = S * 0.14, x = t => pad + t * (S - 2 * pad), y = v => S - pad - v * (S - 2 * pad);
-    const n = Math.max(1, Math.round(grow * 24));
-    data.runs.forEach(R => { if (R === data.best) return; g.beginPath(); R.p.slice(0, n + 1).forEach(([t, v], k) => k ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v))); g.strokeStyle = SAGE; g.globalAlpha = 0.55; g.lineWidth = S / 22; g.lineCap = 'round'; g.stroke(); g.globalAlpha = 1; });
-    g.beginPath(); data.best.p.slice(0, n + 1).forEach(([t, v], k) => k ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v))); g.strokeStyle = RED; g.lineWidth = S / 11; g.stroke();
-    const [tt, vv] = data.best.p[n]; g.beginPath(); g.arc(x(tt), y(vv), S / 9, 0, 6.29); g.fillStyle = RED; g.fill();
-  };
-  const seed = getSeed(), data = runsFor(seed);
-  /* favicon from the same seed */
-  try {
-    const fc = document.createElement('canvas'); fc.width = fc.height = 64; paint(fc.getContext('2d'), 64, data, 1, true);
-    let link = document.querySelector('link[rel="icon"]'); if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
-    link.type = 'image/png'; link.href = fc.toDataURL('image/png');
-  } catch (e) {}
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MARK = '<svg class="brand-mark" viewBox="0 0 64 56" aria-hidden="true">'
+    + '<g class="pegs"><circle cx="20" cy="18" r="2.4"/><circle cx="15" cy="27" r="2.4"/><circle cx="25" cy="27" r="2.4"/><circle cx="10" cy="36" r="2.4"/><circle class="bar" cx="20" cy="36" r="2.4"/><circle cx="30" cy="36" r="2.4"/><circle cx="5.5" cy="45" r="2.4"/><circle cx="34.5" cy="45" r="2.4"/></g>'
+    + '<circle class="ball" cx="20" cy="8" r="3.6"/>'
+    + '<path class="sig" d="M37 46 C51 46 45 10 59 10"/></svg>';
   const b = document.querySelector('nav b');
   if (b) {
     const host = b.querySelector('a') || b;
     host.classList.add('brand');
-    host.innerHTML = '<canvas class="brand-mark" width="64" height="64" aria-hidden="true"></canvas><span class="brand-name" aria-label="Ayse SIMSEK"><span class="bn-f">Ayse</span><span class="bn-l">SIMSEK</span></span><span class="bn-seed" aria-hidden="true">run #' + seed + '</span>';
-    const cv = host.querySelector('canvas'), g = cv.getContext('2d');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur = data, t0 = performance.now(), raf = 0;
-    const grow = () => { cancelAnimationFrame(raf); t0 = performance.now(); const step = now => { const k = still ? 1 : Math.min(1, (now - t0) / 900); paint(g, 64, cur, 1 - (1 - k) ** 3, false); if (k < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
-    grow();
+    host.setAttribute('title', 'A for a Galton board, S for a sigmoid: randomness, then learning.');
+    host.innerHTML = MARK + '<span class="brand-text"><span class="brand-name" aria-label="Ayse SIMSEK"><span class="bn-f">Ayse</span><span class="bn-l">SIMSEK</span></span><span class="bn-tag">machine learning, with error bars</span></span>';
+    const ball = host.querySelector('.ball');
+    const drop = () => {
+      if (still) return;
+      const path = [[20, 8]]; let x = 20;
+      for (const y of [18, 27, 36, 45]) { x += (Math.random() < 0.5 ? -5 : 5) * (y === 18 ? 0 : 1); path.push([x, y - 5]); }
+      path.push([x, 54]);
+      ball.animate(path.map(([px, py], i) => ({ transform: `translate(${px - 20}px, ${py - 8}px)`, offset: i / (path.length - 1) })), { duration: 900, easing: 'cubic-bezier(.4,0,.6,1)' });
+    };
     const parts = [...host.querySelectorAll('.bn-f, .bn-l')], orig = parts.map(p => p.textContent);
     const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     let busy = false;
@@ -291,9 +273,21 @@
       };
       requestAnimationFrame(step);
     };
-    host.addEventListener('pointerenter', () => { cur = runsFor(1 + Math.floor(Math.random() * 99998)); grow(); scramble(); host.classList.add('alt'); });
-    host.addEventListener('pointerleave', () => { cur = data; grow(); host.classList.remove('alt'); });
-    setTimeout(scramble, 300);
+    host.addEventListener('pointerenter', () => { drop(); scramble(); });
+    setTimeout(() => { drop(); scramble(); }, 350);
+  }
+  /* Nav: a sliding red ink under links, and a reading-progress line */
+  const nav = document.querySelector('nav');
+  if (nav) {
+    const wrap = nav.querySelector('.wrap'), ink = document.createElement('span'); ink.className = 'nav-ink'; wrap.appendChild(ink);
+    const links = [...wrap.querySelectorAll(':scope > a')];
+    const cur = links.find(a => a.getAttribute('aria-current') === 'page');
+    const place = a => { if (!a) { ink.style.opacity = 0; return; } const r = a.getBoundingClientRect(), w = wrap.getBoundingClientRect(); ink.style.opacity = 1; ink.style.width = r.width + 'px'; ink.style.transform = `translateX(${r.left - w.left + wrap.scrollLeft}px)`; };
+    links.forEach(a => a.addEventListener('pointerenter', () => place(a)));
+    wrap.addEventListener('pointerleave', () => place(cur));
+    addEventListener('resize', () => place(cur)); setTimeout(() => place(cur), 300);
+    const prog = () => { const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); nav.style.setProperty('--prog', p.toFixed(4)); nav.classList.toggle('scrolled', h.scrollTop > 20); };
+    addEventListener('scroll', prog, { passive: true }); prog();
   }
   const base = document.title;
   const AWAY = ['Come back, the run is not finished', 'Still training without you…', 'Your seed misses you', 'p(you return) = 0.97'];
@@ -304,3 +298,11 @@
     else { document.title = 'Welcome back, run #' + (window.SITE_SEED || 42); backT = setTimeout(() => { document.title = base; }, 1800); }
   });
 }
+
+/* Pair each slider or select with its label so rows wrap as units */
+document.querySelectorAll('.controls').forEach(c => {
+  [...c.querySelectorAll(':scope > label')].forEach(l => {
+    const n = l.nextElementSibling;
+    if (n && (n.matches('input[type=range]') || n.matches('select'))) { const f = document.createElement('span'); f.className = 'field'; c.insertBefore(f, l); f.appendChild(l); f.appendChild(n); }
+  });
+});
