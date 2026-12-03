@@ -203,7 +203,7 @@
   window.SITE_SEED = seed;
   const root = '/';
   const ROOMS = [
-    ['home', 'Home', 'index.html'], ['education', 'Education', 'projects/education.html'], ['experience', 'Experience', 'projects/experience.html'], ['papers', 'Papers', 'papers.html'],
+    ['home', 'Home', 'index.html'], ['education', 'Education', 'projects/education.html'], ['experience', 'Experience', 'projects/experience.html'], ['papers', 'Papers', 'papers.html'], ['hobbies', 'Hobbies', 'hobbies.html'],
     ['thesis', 'The PhD', 'projects/thesis.html'], ['heatcast', 'Heatcast', 'projects/heatcast.html'], ['asklepion', 'Stroke on CT', 'projects/asklepion.html'], ['crowdsim', 'CrowdSim', 'projects/crowdsim.html'],
     ['cyber', 'Cyber games', 'projects/cyber.html'], ['equity', 'Mind the gap', 'projects/equity.html'], ['pictures', 'Data as pictures', 'projects/pictures.html'], ['teaching', 'Teaching', 'projects/teaching.html']
   ];
@@ -232,7 +232,7 @@
   addEventListener('click', e => { if (!hud.contains(e.target)) { panel.hidden = true; pill.setAttribute('aria-expanded', false); } });
   hud.querySelector('.hud-reroll').addEventListener('click', () => { LS.set('siteSeed', 1 + Math.floor(Math.random() * 99998)); location.reload(); });
   if (/^404/.test(document.title)) setTimeout(() => window.__toast && window.__toast('Secret room found: the 404. Statistically, you were always going to end up here eventually.'), 1200);
-  if (fresh && nRooms() === ROOMS.length) setTimeout(() => window.__toast && window.__toast('All 12 rooms explored. You read portfolios to the end. I would like to work with you: asimsek92@gmail.com'), 900);
+  if (fresh && nRooms() === ROOMS.length) setTimeout(() => window.__toast && window.__toast('All ' + ROOMS.length + ' rooms explored. You read portfolios to the end. I would like to work with you: asimsek92@gmail.com'), 900);
 
   /* CV button, shown once the file exists */
   const cvSlot = document.getElementById('cv-slot');

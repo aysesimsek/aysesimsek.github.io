@@ -162,3 +162,5 @@ p:has(> .pill) .pill{margin:0!important}
 .piece-wrap .controls + .cap,.piece-wrap .read + .cap{margin-top:14px!important}
 .paper{margin-bottom:18px!important;padding:10px 14px;border-left:2px solid var(--red);background:rgba(255,255,255,.02);border-radius:0 6px 6px 0}
 .piece-wrap > .piece{width:100%;align-self:center}
+.foot-copy{margin:0;color:var(--soft);font-size:14px;max-width:62ch}
+footer .foot-copy.span{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;margin-top:6px;max-width:none}
