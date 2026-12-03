@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayşe Şimşek Data as pictures</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../night.css">
+<style>
+.scene{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:14px}
+.piece.sq{height:auto;aspect-ratio:1/1;max-width:440px;background:#000}
+.piece.wide{height:clamp(220px,22vw,280px);background:#fff}
+.pill{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.side{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-top:22px}
+.side h3{margin-bottom:6px}
+.guess{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.guess button{min-height:38px;padding:0 14px;font-size:14px}
+.guess button.right{background:var(--sage);border-color:var(--sage);color:#0d1517}
+.guess button.wrong{border-color:var(--red);color:var(--red)}
+.paper a{color:inherit}
+</style>
+<link rel="stylesheet" href="../flair.css">
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <b><a href="../index.html" style="text-decoration:none;color:inherit;padding:0">Ayşe Şimşek</a></b>
+  <a href="#code">Code as pictures</a>
+  <a href="#motion">Motion as pictures</a>
+  <a href="../papers.html">Papers</a>
+  <a href="../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero-top" style="margin-bottom:36px">
+    <div><h1 class="kinetic">Turn it into a picture.</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">Two papers, one trick.</p></div>
+    <div>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:18px">The question is not what you look at, but what you see.<cite>Henry David Thoreau, journal, 1851. A neural network only looks. Our job was choosing what it sees.</cite></blockquote>
+      <p class="soft" style="margin:0">Convolutional networks are superb at pictures. So when the data is not a picture, source code, a phone's accelerometer, one move is to make it one, and let the network do what it does best. Two journal papers with colleagues at Dokuz Eylül University tried exactly that, with a happy side effect: a picture is something a person can check too.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><div class="n">8</div><div class="l">programming languages, read from screenshots</div></div>
+    <div><div class="n">98%</div><div class="l">activity recognition from pictures of motion</div></div>
+    <div><div class="n">2</div><div class="l">journal papers: SN Computer Science, Symmetry</div></div>
+  </div>
+</div></header>
+
+<section class="band chapter" id="code"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. Code as pictures</span><h2>Guess the language</h2></div>
+    <blockquote>Ceci n'est pas une pipe.<cite>René Magritte, The Treachery of Images, 1929. This is not code either. It is a picture of code, and the network still has to read it.</cite></blockquote>
+  </div>
+  <p class="paper"><i>Comparison of Image-Based and Text-Based Source Code Classification Using Deep Learning.</i> SN Computer Science, 2020. Second author, with E. Öztürk Kıyak, K. U. Birant and D. Birant. <a href="https://doi.org/10.1007/s42979-020-00281-1">Read the paper</a></p>
+  <div class="body">
+    <div class="piece-wrap">
+      <p class="scene">Seventeen lines of code, white on black, exactly how the network saw them. Which language is it? Then squint like a 224-pixel CNN.</p>
+      <div class="piece sq" role="img" aria-label="A snippet of source code rendered as an image; guess its programming language"><canvas id="code-c"></canvas></div>
+      <div class="guess" id="code-g" role="group" aria-label="Your guess"></div>
+      <div class="controls">
+        <label for="px" class="read">How a CNN sees it</label><input id="px" type="range" min="0" max="100" value="0">
+        <button id="code-new" type="button">Next snippet</button>
+      </div>
+      <p class="read" id="code-read" style="margin-top:12px"></p>
+      <p class="cap">Snippets written for this page in the style of the paper's datasets.</p>
+    </div>
+    <div>
+      <p class="lede">Code archives sort by language, usually by file extension. But code in a video tutorial, a screenshot or a slide has no extension. Can a network tell the language from how the code looks?</p>
+      <p class="soft">We built three datasets of 17-line samples from popular GitHub projects in C, C++, C#, Go, Python, Ruby, Rust and Java, up to 40,000 of them, and saved every sample twice: as a text file and as a white-on-black image. Then we designed two CNNs, a residual 2D network for the images and a shallower 1D network over word embeddings for the text, and compared them for the first time on identical data.</p>
+      <p class="soft">Both read code well, above 93.5% on every dataset, and the image model reached 99.4% on the largest. The text model was far faster to train, 9 minutes against 40. The confusions were very human: C, C++ and C# blur into one another, and Python, with its colons and no braces, was the easiest to spot.</p>
+      <div class="facts">
+        <div><div class="n">99.4%</div><div class="l">image model on 40,000 samples</div></div>
+        <div><div class="n">9 vs 40</div><div class="l">minutes to train, text against images</div></div>
+      </div>
+      <p><span class="pill">PyTorch</span><span class="pill">fastai</span><span class="pill">Keras</span><span class="pill">Residual CNN</span><span class="pill">1D CNN</span><span class="pill">Word embeddings</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band chapter" id="motion"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">II. Motion as pictures</span><h2>What is this person doing?</h2></div>
+    <blockquote>Life moves pretty fast.<cite>Ferris Bueller's Day Off, 1986. At twenty readings a second, so does a phone in your pocket.</cite></blockquote>
+  </div>
+  <p class="paper"><i>Improving the Performance and Explainability of Indoor Human Activity Recognition in the Internet of Things Environment.</i> Symmetry 14(10), 2022. First author. <a href="https://doi.org/10.3390/sym14102022">Read the paper</a> · <a href="https://github.com/aysesimsek/HARSI">Code</a></p>
+  <div class="body flip">
+    <div class="piece-wrap">
+      <p class="scene">Five seconds of a phone's accelerometer, drawn the way HARSI draws it: x in red, y in green, z in blue. Walking, jogging, stairs, standing or sitting?</p>
+      <div class="piece wide" role="img" aria-label="A signal image of three accelerometer axes over five seconds; guess the activity"><canvas id="har-c"></canvas></div>
+      <div class="guess" id="har-g" role="group" aria-label="Your guess"></div>
+      <div class="controls"><button id="har-new" type="button">Next person</button></div>
+      <p class="read" id="har-read" style="margin-top:12px"></p>
+      <p class="cap">Signals simulated for this page, following the shapes in the paper's signal images.</p>
+    </div>
+    <div>
+      <p class="lede">Activity recognition usually turns sensor streams into columns of statistics, mean, variance, skewness, and feeds them to a classifier. Nobody can look at those numbers and say "jogging".</p>
+      <p class="soft">HARSI, short for Human Activity Recognition on Signal Images, skips the statistics. It cuts the stream into 5-second windows, draws each one as a picture with three coloured lines, and trains a CNN on the pictures. A person can read the same picture: jogging is tall and fast, walking is tall and steady, sitting is a flat line.</p>
+      <p class="soft">On the WISDM benchmark of six activities from 36 people, VGG19 reached 98% accuracy, against an average of 84.3% for classical methods and 90.9% for published deep learning methods on the same data. Nine CNN architectures were compared. The only real confusion was upstairs against downstairs, at 95% each. Stairs are hard for everyone.</p>
+      <div class="facts">
+        <div><div class="n">98%</div><div class="l">VGG19 on signal images, 6 activities</div></div>
+        <div><div class="n">+7.1</div><div class="l">points over the published deep learning average</div></div>
+      </div>
+      <p><span class="pill">PyTorch</span><span class="pill">fastai</span><span class="pill">VGG19</span><span class="pill">ResNet</span><span class="pill">DenseNet</span><span class="pill">Explainable AI</span><span class="pill">IoT</span></p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band chapter"><div class="wrap">
+  <p><a class="go" href="../index.html">Back to all work</a><a class="go" href="../papers.html">All papers</a><a class="go" href="education.html">Education</a></p>
+</div></footer>
+
+<script src="pictures.js"></script>
+<script src="../flair.js"></script>
+</body>
+</html>
