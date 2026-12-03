@@ -46,16 +46,8 @@
 .hob .st.on{color:var(--red);border-color:var(--red)}
 .hob .t{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--red);font-size:18px;line-height:1.3}
 .hob p{margin:0;color:var(--soft);font-size:15px}
-.shelf{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:0 10px;border-bottom:10px solid #2a3a40;min-height:250px}
-.book{position:relative;width:54px;border-radius:3px 3px 0 0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:12px 0;border:0;font:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.book span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Fraunces",Georgia,serif;font-size:15px;color:#0d1517;white-space:nowrap}
-.book:hover,.book.on{transform:translateY(-14px)}
-.book:hover{background-image:none}
-.shelf-read{min-height:56px;margin-top:20px;font-size:17px}
-.shelf-read b{font-family:"Fraunces",Georgia,serif;font-weight:400;color:var(--ink)}
 @media(max-width:1000px){.hobbies{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:600px){.hobbies{grid-template-columns:minmax(0,1fr)}.book{width:44px}}
-</style>
+@media(max-width:600px){.hobbies{grid-template-columns:minmax(0,1fr)}</style>
 <link rel="stylesheet" href="flair.css?v=20261203210347">
 </head>
 <body>
@@ -138,15 +130,6 @@
   </div>
 </div></section>
 
-<section class="band chapter"><div class="wrap">
-  <div class="ch-head">
-    <div><span class="num">II. The training data</span><h2>What I was trained on.</h2></div>
-    <blockquote>So long, and thanks for all the fish.<cite>The dolphins, The Hitchhiker’s Guide to the Galaxy. Pull a spine off the shelf.</cite></blockquote>
-  </div>
-  <div class="shelf" id="shelf"></div>
-  <p class="shelf-read soft" id="shelf-read">Pick a book or a box set. Each one left a gradient somewhere.</p>
-</div></section>
-
 <footer class="band chapter site-foot"><div class="wrap">
   <div class="foot-row"><div class="foot-links"><a class="go" href="/">Home</a><a class="go" href="/projects/education.html">Education</a><a class="go" href="/projects/experience.html">Experience</a><a class="go" href="/papers.html">Papers</a><a class="go" href="/hobbies.html">Hobbies</a></div><a class="foot-mail" href="mailto:asimsek92@gmail.com">asimsek92@gmail.com</a></div>
 </div></footer>
@@ -194,28 +177,6 @@
   bot.addEventListener('click', roll);
   bot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); roll(); } });
 
-  /* The shelf */
-  const BOOKS = [
-    ['Star Wars', '#ff5b3a', 236, 'A farm kid learns that the noisy signal was the Force all along. Also: never trust a 1-in-3,720 asteroid field estimate.'],
-    ['The Lord of the Rings', '#c9a76a', 250, 'One ring to rule them all. One seed to rule them all, if your paper only reports one run.'],
-    ["Hitchhiker's Guide", '#8fb3a5', 244, 'A computer ran for 7.5 million years and answered 42. Nobody asked for the confidence interval.'],
-    ['I, Robot', '#a39d93', 214, 'Asimov wrote three laws for robots and a whole book about how they go wrong. The original AI safety paper.'],
-    ['Asimov, the rest', '#6f8c82', 196, 'Foundation is psychohistory: forecasting a whole galaxy with error bars. Basically Heatcast, with more empires.'],
-    ['The Matrix', '#4f9e6a', 228, 'Red pill or blue pill is a binary classifier with very high stakes. I would ask for a third seed.'],
-    ['The Office', '#d9d3c7', 206, 'Dwight would have a spreadsheet for every hobby on this page. Michael would have a quote for each, wrongly attributed.'],
-    ['Futurama', '#e0884f', 222, 'The reason this page has a robot narrator. Unit 42 denies any resemblance to anyone in particular.']
-  ];
-  const shelf = document.getElementById('shelf'), read = document.getElementById('shelf-read');
-  BOOKS.forEach(([t, c, h, line]) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'book'; b.style.background = c; b.style.height = h + 'px';
-    b.innerHTML = `<span>${t}</span>`;
-    b.setAttribute('aria-label', t);
-    b.title = t;
-    const show = () => { shelf.querySelectorAll('.book').forEach(x => x.classList.toggle('on', x === b)); read.innerHTML = `<b>${t}.</b> ${line}`; };
-    b.addEventListener('click', show); b.addEventListener('mouseenter', show); b.addEventListener('focus', show);
-    shelf.appendChild(b);
-  });
 }
 </script>
 <script src="flair.js?v=20261203210347"></script>
