@@ -123,7 +123,7 @@
   }
 
   /* ---------- Audio ---------- */
-  var ctx, master, timer, playing = false;
+  var ctx, master, timer, playing = false, blocked = false;
   var song, idx = +(store('musicTrack') || 0) % SONGS.length, round, li, bi, tLead, tBass, step;
 
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
@@ -163,6 +163,7 @@
     store('musicTrack', String(idx));
     round = 0;
     startRound(t);
+    if (blocked) return;
     lbl.textContent = song.title;
     caption('<b>' + song.title + '</b>, ' + song.by + '.<br>' + song.note);
   }
@@ -228,7 +229,10 @@
     if (remember !== false) store('music', 'off');
   }
 
-  tog.addEventListener('click', function () { playing ? stop() : start(); });
+  tog.addEventListener('click', function () {
+    if (blocked) { ctx.resume(); return; }
+    playing ? stop() : start();
+  });
   skip.addEventListener('click', function () {
     idx = (idx + 1) % SONGS.length;
     stop(false);
@@ -239,15 +243,26 @@
     if (document.hidden) ctx.suspend(); else ctx.resume();
   });
 
-  /* Music was on on the previous page: browsers need a tap before sound, so resume on the first one. */
-  if (store('music') === 'on') {
-    lbl.textContent = 'Tap anywhere for music';
-    var resume = function (e) {
-      removeEventListener('pointerdown', resume, true);
-      removeEventListener('keydown', resume, true);
-      if (!playing && !(e.target.closest && e.target.closest('.music'))) start();
-    };
-    addEventListener('pointerdown', resume, true);
-    addEventListener('keydown', resume, true);
+  /* On by default. Browsers hold sound until the visitor's first tap or key press,
+     so if it is held, it starts on that first interaction. "Pause" is remembered. */
+  if (store('music') !== 'off') {
+    start();
+    if (ctx && ctx.state !== 'running') {
+      blocked = true;
+      lbl.textContent = 'Music on, tap anywhere';
+      cap.classList.remove('on');
+      var wake = function () {
+        ctx.resume();
+        if (ctx.state === 'running') unblock();
+      };
+      var unblock = function () {
+        if (!blocked) return;
+        blocked = false;
+        ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { removeEventListener(ev, wake, true); });
+        if (playing) { lbl.textContent = song.title; caption('<b>' + song.title + '</b>, ' + song.by + '.<br>' + song.note); }
+      };
+      ctx.resume().then(unblock);
+      ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { addEventListener(ev, wake, true); });
+    }
   }
 })();
