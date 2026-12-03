@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayşe Şimşek Playing Cyber Security Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../night.css">
+<style>
+.scene{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:14px}
+.piece.board{height:auto;aspect-ratio:5/5.4;max-width:500px}
+.pill{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.side{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-top:22px}
+.side h3{margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;margin:0}
+.seg button+button{border-left:1px solid var(--line)}
+.log{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);background:#0a1113;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-top:12px;min-height:3.2em;white-space:pre-wrap}
+.log b{color:var(--red);font-weight:600}
+.sym{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin:22px 0}
+.sym>div{padding:14px 14px 4px 0}
+.sym .d{width:16px;height:16px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:8px}
+.sym b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:20px;margin:6px 0 4px}
+.sym span{font-size:14px;color:var(--soft)}
+@media(max-width:620px){.sym{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../flair.css">
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <b><a href="../index.html" style="text-decoration:none;color:inherit;padding:0">Ayşe Şimşek</a></b>
+  <a href="#play">Play</a>
+  <a href="#symptoms">Symptoms</a>
+  <a href="#learn">What they learned</a>
+  <a href="../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero-top" style="margin-bottom:36px">
+    <div><h1 class="kinetic">Playing cyber security games.</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">Red attacks. Blue defends. Both learn.</p></div>
+    <div>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:18px">A strange game. The only winning move is not to play.<cite>WOPR, WarGames, 1983, after a lot of noughts and crosses. Our agents did not have that option.</cite></blockquote>
+      <p class="soft" style="margin:0">A research project for the UK Ministry of Defence with the University of Kent and Newcastle University. A defender only has to fail once; an attacker only has to succeed once. We turned that contest into a game where an AI attacker and an AI defender train against each other.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><div class="n">2</div><div class="l">learning agents, Red and Blue, where the environment used to allow one</div></div>
+    <div><div class="n">25,600</div><div class="l">steps of multi-agent PPO training</div></div>
+    <div><div class="n">0</div><div class="l">real attacks the Red agent can perform, by design</div></div>
+  </div>
+</div></header>
+
+<section class="band chapter" id="play"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. The game</span><h2>Connect Four, for a network</h2></div>
+    <blockquote>If you know the enemy and know yourself, you need not fear the result of a hundred battles.<cite>Sun Tzu, The Art of War, translated by Lionel Giles, 1910. Sun Tzu never met a zero-day.</cite></blockquote>
+  </div>
+  <div class="body">
+    <div class="piece-wrap">
+      <p class="scene">Twenty network nodes. Red compromises them, you patch them, one row at a time from the left. Four in a line wins the network.</p>
+      <div class="piece board" role="img" aria-label="A five by four grid of network nodes; click a row to patch its next node"><canvas id="c4-c" style="cursor:pointer"></canvas></div>
+      <div class="controls">
+        <span class="read">Red is</span>
+        <span class="seg" role="group" aria-label="Red agent">
+          <button type="button" data-m="rookie" class="on" aria-pressed="true">A rookie agent</button><button type="button" data-m="perfect" aria-pressed="false">A perfect solver</button>
+        </span>
+        <button id="c4-new" type="button">New game</button>
+      </div>
+      <div class="log" id="c4-log" aria-live="polite"></div>
+      <p class="cap">Our scenario, rebuilt for the browser. The rookie plays like an agent early in training. The solver searches every line to the end.</p>
+    </div>
+    <div>
+      <p class="lede">We imagined a communications network that is part of critical infrastructure. An attacker with a zero-day takes nodes one by one; a rapid-response team patches as fast as it can, but never everything at once. Once a node falls, it stays fallen. Once it is patched, it stays safe.</p>
+      <p class="soft">Whoever controls four nodes in a line, across, down or diagonally, controls whether messages get through. On a 5 by 4 board, that is Connect Four turned on its side. Simple enough to learn, tense enough that neither side wins by default.</p>
+      <p class="soft">Try the solver. I searched the whole board for this page, about three million positions: with perfect play from both sides, the game is a draw. But if Red opens on the top or bottom row, Blue can force a win. Even attackers have bad openings.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band chapter" id="symptoms"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">II. Symptoms</span><h2>Treat what you can see</h2></div>
+    <blockquote>When you hear hoofbeats, think of horses, not zebras.<cite>Medical school proverb. Our defender does not need to know which zebra took the server down.</cite></blockquote>
+  </div>
+  <div class="body flip">
+    <div>
+      <div class="sym">
+        <div><span class="d" style="background:#6f7b80"></span><b>Message flowing</b><span>Vulnerable, not yet patched. Traffic still passes.</span></div>
+        <div><span class="d" style="background:var(--red)"></span><b>Message blocked</b><span>Compromised by Red. Nothing gets through.</span></div>
+        <div><span class="d" style="background:var(--sage)"></span><b>Message protected</b><span>Patched by Blue. Traffic is safe.</span></div>
+      </div>
+      <p class="cap">The one symptom we built into the environment, and its three states.</p>
+    </div>
+    <div>
+      <p class="lede">Most work on AI defence tries to recognise each attack technique. We separated the <i>cause</i> of an attack from its <i>symptoms</i>: a denial of service is, from the defender's chair, a website that stops answering.</p>
+      <p class="soft">That has two pay-offs. A defender trained on symptoms can face attacks nobody has catalogued yet, including ones that start with a phishing email. And a Red agent that can only produce symptoms is safe to build: it cannot be pointed at a real network.</p>
+      <p class="soft">We worked in PrimAITE, a cyber defence training environment, and turned its scripted attacker into a learning one. As a research assistant on a team of five, I worked on the symptom approach, the scenario and the environment changes that made two learning agents possible: PettingZoo's turn-based multi-agent interface, a reward that scores both sides, an action space that knows who is acting, and Ray RLlib for training.</p>
+      <p><span class="pill">PrimAITE</span><span class="pill">PettingZoo</span><span class="pill">Ray RLlib</span><span class="pill">PPO</span><span class="pill">Multi-agent RL</span><span class="pill">MITRE ATT&amp;CK</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band chapter" id="learn"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">III. What they learned</span><h2>First, the rules</h2></div>
+    <blockquote>I have not failed. I've just found 10,000 ways that won't work.<cite>Usually credited to Thomas Edison. Our agents found most of them in the first few thousand steps.</cite></blockquote>
+  </div>
+  <div class="body">
+    <div>
+      <div class="log" style="margin-top:0">Interval: 5
+<b>[WARNING]</b>: Illegal move made, game terminating with current player losing.
+<b>[WARNING]</b>: Illegal move made, game terminating with current player losing.
+<b>[WARNING]</b>: Illegal move made, game terminating with current player losing.
+<b>[WARNING]</b>: Illegal move made, game terminating with current player losing.
+Total Episodes: 81    Total Timesteps: 1536
+
+Interval: 43
+<b>[WARNING]</b>: Illegal move made, game terminating with current player losing.
+Total Episodes: 1001  Total Timesteps: 11264</div>
+      <p class="cap">Real training logs, trimmed. Early on, the agents mostly lose by breaking the rules.</p>
+    </div>
+    <div>
+      <p class="lede">An illegal move, playing a row that is already full, ends the game and costs the agent. Early in training, that is how most games ended. By the end, it almost never happened, and games got shorter as the agents learned to build lines.</p>
+      <p class="soft">The honest part: the agents did not find the best strategy. Mean reward settled with the second player winning, and watching the games showed both sides still making avoidable mistakes. Learning the rules is not the same as learning the game. What the project delivered was the machinery: an environment where attacker and defender can learn from each other, and a roadmap of richer symptoms, asymmetric action spaces and simultaneous moves.</p>
+      <div class="facts">
+        <div><div class="n">1</div><div class="l">illegal move logged at interval 43, against a screenful at interval 5</div></div>
+        <div><div class="n">5</div><div class="l">researchers across two universities</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band chapter"><div class="wrap">
+  <p><a class="go" href="../index.html">Back to all work</a><a class="go" href="equity.html">Next: student equity</a></p>
+</div></footer>
+
+<script src="cyber.js"></script>
+<script src="../flair.js"></script>
+</body>
+</html>
