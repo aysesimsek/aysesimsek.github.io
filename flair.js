@@ -36,7 +36,7 @@
       [...word].forEach(ch => { const s = document.createElement('span'); s.className = 'k-l'; s.textContent = ch; w.appendChild(s); letters.push(s); });
       h.appendChild(w); if (wi < arr.length - 1) h.appendChild(document.createTextNode(' '));
     });
-    const big = h.tagName === 'H1', rest = big ? 7 : 4;
+    const big = h.tagName === 'H1', rest = big ? 2.5 : 1.5;
     const scatter = amt => {
       let hot = 0;
       letters.forEach(s => {
@@ -46,8 +46,8 @@
         s.classList.toggle('hot', on);
       });
     };
-    const shake = () => { if (still) return; scatter(big ? 26 : 16); setTimeout(() => scatter(rest), 600); };
-    scatter(still ? 0 : (big ? 40 : 24));
+    const shake = () => { if (still) return; scatter(big ? 22 : 14); setTimeout(() => scatter(rest), 600); };
+    scatter(still ? 0 : (big ? 18 : 10));
     return { shake, settle: () => scatter(still ? 0 : rest) };
   };
   const heads = [...document.querySelectorAll('h1, h2')].filter(h => !h.closest('nav') && !h.querySelector('*'));

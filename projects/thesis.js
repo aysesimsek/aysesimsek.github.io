@@ -120,10 +120,10 @@
       c.s += (target - c.s) * (still ? 1 : 0.16);
       const cx = (i % cols + 0.5) * cw, cy = Math.floor(i / cols) * ch + ch / 2 + 4, pulse = still ? 0 : Math.sin(now / 700 + c.ph) * 0.6;
       g.lineWidth = 2.4;
-      g.beginPath(); g.arc(cx, cy, R + pulse * (1 - c.s), -1.5708, -1.5708 + 6.2832 * c.f); g.strokeStyle = C.ink; g.stroke();
-      if (c.f < 1) { g.beginPath(); g.arc(cx, cy, R + pulse * (1 - c.s), -1.5708 + 6.2832 * c.f, 4.7124); g.strokeStyle = C.red; g.stroke(); }
+      g.beginPath(); g.arc(cx, cy, Math.max(0, R + pulse * (1 - c.s)), -1.5708, -1.5708 + 6.2832 * c.f); g.strokeStyle = C.ink; g.stroke();
+      if (c.f < 1) { g.beginPath(); g.arc(cx, cy, Math.max(0, R + pulse * (1 - c.s)), -1.5708 + 6.2832 * c.f, 4.7124); g.strokeStyle = C.red; g.stroke(); }
       if (c.s > 0.02) {
-        g.beginPath(); g.arc(cx, cy, R * 0.72 * c.s, 0, 6.29);
+        g.beginPath(); g.arc(cx, cy, Math.max(0, R * 0.72 * c.s), 0, 6.29);
         g.fillStyle = c.ok ? `rgba(143,179,165,${0.85 * c.s})` : `rgba(255,91,58,${0.9 * c.s})`; g.fill();
         if (!c.ok && c.s > 0.6) { g.strokeStyle = '#120a08'; g.lineWidth = 2; const q = R * 0.32; g.beginPath(); g.moveTo(cx - q, cy - q); g.lineTo(cx + q, cy + q); g.moveTo(cx + q, cy - q); g.lineTo(cx - q, cy + q); g.stroke(); }
       } else { g.setLineDash([2, 3]); g.beginPath(); g.arc(cx, cy, R * 0.55, 0, 6.29); g.strokeStyle = 'rgba(163,157,147,.7)'; g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
