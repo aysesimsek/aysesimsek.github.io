@@ -3,103 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CrowdSim case study</title>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<title>Ayşe Şimşek CrowdSim</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../night.css">
+<style>
+.scene{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:14px}
+.piece.tall{height:clamp(340px,36vw,460px)}
+.piece.alley{height:clamp(170px,15vw,210px)}
+.pill{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.side{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-top:22px}
+.side h3{margin-bottom:6px}
+.legs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:30px}
+.legs>div{padding:22px 30px 22px 0}
+.legs>div+div{padding-left:30px;border-left:1px solid var(--line)}
+.legs .y{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--red);font-size:18px}
+.legs b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;margin:4px 0 8px}
+.legs span.v{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.legs{grid-template-columns:minmax(0,1fr)}.legs>div,.legs>div+div{padding:18px 0;border-left:0}.legs>div+div{border-top:1px solid var(--line)}}
+</style>
+<link rel="stylesheet" href="../flair.css">
 </head>
 <body>
-<nav aria-label="Site"><div class="wrap">
-  <a class="home" href="../index.html">Ayşe Şimşek</a>
-  <a href="../index.html#work">Work</a>
-  <a href="../index.html#research">Research</a>
-  <a href="../index.html#contact">Contact</a>
+
+<nav aria-label="Sections"><div class="wrap">
+  <b><a href="../index.html" style="text-decoration:none;color:inherit;padding:0">Ayşe Şimşek</a></b>
+  <a href="#field">The field</a>
+  <a href="#alley">The alley</a>
+  <a href="#tip">The tipping point</a>
+  <a href="#next">Next</a>
 </div></nav>
 
 <header class="band"><div class="wrap">
-  <div class="case-head">
+  <div class="hero-top" style="margin-bottom:36px">
+    <div><h1 class="kinetic">Can AI see a crowd disaster coming?</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">Panic, left in the environment.</p></div>
     <div>
-      <p class="muted" style="margin-bottom:10px">Case study · Simulation and RL</p>
-      <h1>CrowdSim: early detection of crowd crush risk</h1>
-      <p class="lede" style="margin-top:18px">A crowd simulator where panic is not passed person to person but left in the environment, like a scent trail. That shared "affect field" turns out to be a map of where a crowd will crush, and the basis for a tool that tests safety fixes on a floor plan.</p>
-      <div class="links">
-        <a class="btn main" href="https://github.com/aysesimsek/crowdsim">Code on GitHub</a>
-      </div>
-    </div>
-    <div class="facts">
-      <div><b>Role</b><span>Designed the model, built the simulator, ran every study</span></div>
-      <div><b>Status</b><span>Ongoing research, workshop paper in draft</span></div>
-      <div><b>Stack</b><span>Python, NumPy, PyTorch (multi-agent PPO)</span></div>
-      <div><b>Speed</b><span>Each experiment runs in seconds, no game engine</span></div>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:18px">Hell is other people.<cite>Jean-Paul Sartre, No Exit, 1944. A play about three people who cannot leave a room. Today we would call it an egress problem.</cite></blockquote>
+      <p class="soft" style="margin:0">CrowdSim is a crowd simulator with one unusual idea: fear is not passed from person to person, it is left in the space, like a scent trail. That trail turns out to be a map of where a crowd will crush. I designed the model, built the simulator and ran every study. Now it is becoming the starting point of something bigger.</p>
     </div>
   </div>
+  <div class="facts">
+    <div><div class="n">28</div><div class="l">benchmark layouts, from bottlenecks to stadium funnels</div></div>
+    <div><div class="n">×9.8</div><div class="l">rise in an early warning signal before panic tips</div></div>
+    <div><div class="n">−58%</div><div class="l">fewer agents stuck, with a precision gate at inference</div></div>
+  </div>
+  <p style="margin-top:22px"><a class="go" href="https://github.com/aysesimsek/crowdsim">Code on GitHub</a></p>
 </div></header>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-  <figure>
-    <img src="../img/crowd_itaewon.jpg" alt="Two density maps of the Itaewon alley: counter-flow produces a crush of 11.1 people per square metre in the middle; a one-way rule lowers the peak to 5.1" width="1400" height="718">
-    <figcaption class="cap">The 2022 Itaewon alley, real geometry. Two opposing streams reproduce the crush in the middle (peak 11.1 people/m², documented 9.95). Making the alley one-way halves the peak to 5.1.</figcaption>
-  </figure>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="kpis">
-    <div><div class="n">28</div><div class="l">benchmark layouts, from bottlenecks to stadium funnels</div></div>
-    <div><div class="n">0.87–0.93</div><div class="l">spatial structure of stress (Moran's I) with the field, 0 without</div></div>
-    <div><div class="n">×9.8</div><div class="l">rise in an early-warning signal before panic tips</div></div>
-    <div><div class="n">−58%</div><div class="l">stuck agents with an inference-time precision gate</div></div>
+<section class="band chapter" id="field"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. Stigmergy</span><h2>Fear has a footprint</h2></div>
+    <blockquote>Go to the ant, thou sluggard; consider her ways, and be wise.<cite>Proverbs 6:6, King James Version. Ants coordinate by leaving traces in the ground. So, it turns out, does panic.</cite></blockquote>
   </div>
-</div></section>
-
-<section class="band alt"><div class="wrap">
-  <div class="two">
-    <div>
-      <h2>The model</h2>
-      <ol class="steps">
-        <li><b>Emotion lives in the environment</b>Stressed agents deposit "affect" on a grid; it spreads and fades by reaction-diffusion. Others sense the local pressure. It keeps its shape after the people who made it have left.</li>
-        <li><b>Validated locomotion</b>Free walking speed matches the empirical 1.34 m/s, and speed falls with density as real pedestrian data shows.</li>
-        <li><b>Dual-process control</b>Each agent blends a physics controller with a learned policy through a gate driven by stress and field pressure, trained with multi-agent PPO.</li>
-      </ol>
+  <div class="body">
+    <div class="piece-wrap">
+      <p class="scene">Ninety people, one door. Each stressed person leaves a trace of stress on the floor. Watch where it pools.</p>
+      <div class="piece tall" role="img" aria-label="Simulated people walk to a door on the right; a red glow builds up where they are crowded, and stays after they leave"><canvas id="room-c"></canvas></div>
+      <div class="controls">
+        <button id="room-run" type="button">Run again</button>
+        <button id="room-wide" type="button" aria-pressed="false">Widen the door</button>
+        <button id="room-panic" type="button" aria-pressed="true" class="on">People feel the field</button>
+        <button id="room-empty" type="button">Empty the room</button>
+      </div>
+      <p class="read" id="room-read" style="margin-top:12px"></p>
+      <p class="cap">A browser sketch of the model: Social Force walking, a reaction diffusion field, stress from local crowding. The real simulator is validated against measured walking speeds; this one is for intuition.</p>
     </div>
     <div>
-      <h2>The design clinic</h2>
-      <p>Average the affect field over a run and you get a congestion risk map. Feed in a layout and the tool finds the hotspots, proposes fixes such as widening the binding exit, adding a flow pillar or guiding people to another exit, simulates each, and ranks them.</p>
-      <figure style="margin-top:16px">
-        <img src="../img/crowd_design_clinic.jpg" alt="Risk map of a room with a hotspot near one exit, and a bar chart where widening the binding exit evacuates the most people" width="1400" height="538" loading="lazy">
-        <figcaption class="cap">One layout: the hotspot sits at the near exit. Widening it evacuates all 45 people in 50 s, against under 20 at baseline.</figcaption>
-      </figure>
+      <p class="lede">Most crowd models spread emotion from person to person, like a cold. CrowdSim puts it in the environment: stressed people deposit "affect" on a grid, where it spreads and fades by reaction diffusion, and everyone nearby feels the local pressure.</p>
+      <p class="soft">Two things follow. The field has a shape: across all 28 layouts its spatial structure is strong (Moran's I 0.87 to 0.93), and exactly zero without it. And it outlives the people who made it. Press <i>Empty the room</i>: the glow stays, then fades at its own pace. Averaged over a run, it is a risk map.</p>
+      <p class="soft">Try the panic switch, too. When people feel the field they hurry, and the door jams harder. Crowd researchers call this "faster is slower". Every fire drill teaches it, and nobody believes it until they see it.</p>
+      <div class="facts">
+        <div><div class="n">0.87 to 0.93</div><div class="l">spatial structure of stress with the field, 0 without</div></div>
+        <div><div class="n">1.34 m/s</div><div class="l">free walking speed, matching the measured average</div></div>
+      </div>
+      <p><span class="pill">Python</span><span class="pill">NumPy</span><span class="pill">Reaction diffusion</span><span class="pill">Social Force</span><span class="pill">Multi-agent PPO</span></p>
     </div>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <div class="two wide-left">
-    <figure>
-      <img src="../img/crowd_early_warning.jpg" alt="Line chart: ensemble susceptibility peaks just before the panic tipping point" width="1200" height="613" loading="lazy">
-      <figcaption class="cap">Panic behaves like a phase transition. Before the tipping point, the spread across simulation runs climbs sharply: a warning that comes before the crush.</figcaption>
-    </figure>
+<section class="band chapter" id="alley"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">II. The alley</span><h2>Itaewon, 2022</h2></div>
+    <blockquote>Life, uh, finds a way.<cite>Dr Ian Malcolm, Jurassic Park. So do crowds, which is why you test the fix on a computer before anyone builds it.</cite></blockquote>
+  </div>
+  <div class="body flip">
+    <div class="piece-wrap">
+      <p class="scene">A narrow sloping alley, two streams of people walking into each other. Then one simple rule.</p>
+      <div class="piece alley" role="img" aria-label="An alley seen from above; two streams of people meet in the middle and the density there turns bright, until the alley is made one way"><canvas id="alley-c"></canvas></div>
+      <div class="controls">
+        <button id="alley-one" type="button" aria-pressed="false">Make it one way</button>
+        <span class="read" id="alley-read"></span>
+      </div>
+      <p class="cap">Illustration. The numbers in the text come from CrowdSim run on the real geometry of the alley.</p>
+    </div>
     <div>
-      <h2>Early warning</h2>
-      <p>Treating collective panic as a phase transition gave a practical signal. As the crowd nears the tipping point, small differences between runs grow, the same "critical slowing down" seen in ecosystems and climate. That gives a measurable warning before density alone looks dangerous.</p>
-      <p>Using the field as a control signal also works, but only in closed loop: open-loop steering overshoots, while feedback balanced exit use from all at one door to 77% at most.</p>
+      <p class="lede">On 29 October 2022, 159 people died in an alley in Seoul's Itaewon district, a few metres wide, during Halloween celebrations. The crowd was pushing in from both ends at once.</p>
+      <p class="soft">Run on the alley's real geometry, CrowdSim reproduces the crush where it happened, with a peak of 11.1 people per square metre against the 9.95 documented. Making the alley one way halves the peak to 5.1.</p>
+      <p class="soft">This is the idea behind the <i>design clinic</i>: give it a floor plan, it finds the hotspots, proposes fixes such as widening the binding exit, adding a pillar to split the flow or guiding people to another door, simulates each one and ranks them. In one layout, widening the hotspot exit evacuated all 45 people in 50 seconds, against fewer than 20 before.</p>
+      <div class="facts">
+        <div><div class="n">11.1</div><div class="l">people per m² in the model; 9.95 documented</div></div>
+        <div><div class="n">5.1</div><div class="l">peak once the alley is one way</div></div>
+      </div>
     </div>
   </div>
 </div></section>
 
-<section class="band alt"><div class="wrap narrow">
-  <h2>Limitations and negative results</h2>
-  <p>The original Unity version reported a 2.5× gain in evacuation from reinforcement learning. Rebuilding it, I found the gain came from a weak baseline: a weak walking controller against a strong one gives a 2.85× gap with no learning at all. With validated physics, the learned gate correctly defers to physics and the policy does not beat it.</p>
-  <p class="muted">The affect field is the main contribution. Reinforcement learning would need a harder task or a better-shaped reward to add value.</p>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <div class="pager">
-    <a href="thesis.html"><span>Previous case study</span><b>Seed variability</b></a>
-    <a href="asklepion.html"><span>Next case study</span><b>Stroke CT triage</b></a>
+<section class="band chapter" id="tip"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">III. The tipping point</span><h2>Gradually, then suddenly</h2></div>
+    <blockquote>“How did you go bankrupt?” “Two ways. Gradually, then suddenly.”<cite>Ernest Hemingway, The Sun Also Rises, 1926. Also how a crowd turns into a crush.</cite></blockquote>
+  </div>
+  <div class="body">
+    <div class="piece-wrap">
+      <p class="scene">Drag time forward. Panic creeps up, then jumps. One signal jumps first.</p>
+      <div class="piece tall" role="img" aria-label="Two curves over time: the crowd's panic rises smoothly then tips; the warning signal peaks before the tipping point"><canvas id="tip-c"></canvas></div>
+      <div class="controls">
+        <label for="tt" class="read">Seconds into the event</label><input id="tt" type="range" min="0" max="440" value="120">
+      </div>
+      <p class="read" id="tip-read" style="margin-top:12px"></p>
+      <p class="cap">Redrawn from the CrowdSim early warning experiment: mean stress across the crowd, and the spread between repeated runs of the same scenario.</p>
+    </div>
+    <div>
+      <p class="lede">Collective panic behaves like a phase transition, the way water becomes ice. Physicists know a trick for those: just before a system tips, small differences start to matter more and more.</p>
+      <p class="soft">So I ran the same scenario many times and watched how far the runs drifted apart. As the crowd approached the tipping point, that spread climbed nearly tenfold, before the average stress looked alarming. It is the same "critical slowing down" used to warn of collapsing ecosystems and climate tipping points. It is also the thread to my PhD: if you want to know when a system is about to surprise you, measure how much it disagrees with itself.</p>
+      <div class="side">
+        <h3>What did not work, and why that mattered</h3>
+        <p class="soft" style="margin:0">You must not fool yourself, and you are the easiest person to fool. (Feynman, 1974.) The original Unity version reported a 2.5× evacuation gain from reinforcement learning. Rebuilding it, I found the gain came from a weak baseline: a weak walking controller against a strong one gives a 2.85× gap with no learning at all. With validated physics, the learned policy sensibly defers to the physics. The field is the contribution; the RL was the mirage.</p>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">
-  <p style="margin:0">Ayşe Şimşek · asimsek92@gmail.com · <a href="https://www.linkedin.com/in/ayse-simsk">LinkedIn</a> · <a href="https://github.com/aysesimsek">GitHub</a></p>
+<section class="band chapter" id="next"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">IV. Next</span><h2>A world model for the worst five minutes</h2></div>
+    <blockquote>Two roads diverged in a wood, and I, I took the one less traveled by.<cite>Robert Frost, 1916. A world model has to walk both, and tell you which one ends in a crush.</cite></blockquote>
+  </div>
+  <p class="lede" style="max-width:860px">Crowd disasters happen above about four people per square metre, where a crowd stops behaving like people and starts behaving like a fluid. Today's generative models, from video generators to trajectory predictors, are rarely tested there. The next step asks whether a model can see the dangerous moment coming, and simulate which intervention would prevent it.</p>
+  <div class="legs">
+    <div><span class="y">One</span><b>A benchmark at crush density</b><span class="v">Physics simulators, trajectory models, video models and LLM-driven crowds, all tested against the physical signatures of real high-density experiments. CrowdSim goes in as the first baseline, including an honest record of where it breaks.</span></div>
+    <div><span class="y">Two</span><b>“What if I close this door?”</b><span class="v">A field-level, physics-informed world model that answers counterfactuals, not just forecasts: open a gate, slow the inflow, add a barrier, and see the futures that follow.</span></div>
+    <div><span class="y">Three</span><b>A warning that knows its limits</b><span class="v">Early warning with calibrated uncertainty, measured as a trade-off between seconds of warning and false alarms. When it says 30% risk, it should be right 30% of the time.</span></div>
+  </div>
+  <p class="soft" style="margin-top:22px;max-width:860px">The common thread with everything else on this site: a forecast is only useful if it is honest about how sure it is. That matters most when the people on the receiving end are standing in a crowd.</p>
+</div></section>
+
+<footer class="band chapter"><div class="wrap">
+  <p><a class="go" href="../index.html">Back to all work</a><a class="go" href="thesis.html">The PhD</a><a class="go" href="https://github.com/aysesimsek/crowdsim">Code on GitHub</a></p>
 </div></footer>
+
+<script src="crowdsim.js"></script>
+<script src="../flair.js"></script>
 </body>
 </html>
