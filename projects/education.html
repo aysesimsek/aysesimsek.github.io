@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayşe Şimşek Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../night.css">
+<style>
+.scene{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:14px}
+.piece.tall{height:clamp(360px,42vw,480px)}
+.degrees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.degrees a,.degrees div{display:block;padding:20px 18px 20px 0;text-decoration:none}
+.degrees>*+*{padding-left:18px;border-left:1px solid var(--line)}
+.degrees .y{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--red);font-size:18px}
+.degrees b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:22px;line-height:1.15;margin:4px 0 6px}
+.degrees span.v{font-size:14px;color:var(--soft)}
+.side{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-top:22px}
+.side h3{margin-bottom:6px}
+.pill{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+@media(max-width:820px){.degrees{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.degrees>*:nth-child(3){border-left:0;padding-left:0}.degrees>*:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:520px){.degrees{grid-template-columns:minmax(0,1fr)}.degrees>*,.degrees>*+*{border-left:0;padding-left:0}.degrees>*+*{border-top:1px solid var(--line)}}
+</style>
+<link rel="stylesheet" href="../flair.css">
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <b><a href="../index.html" style="text-decoration:none;color:inherit;padding:0">Ayşe Şimşek</a></b>
+  <a href="#ncl">Newcastle MSc</a>
+  <a href="#deu">Dokuz Eylül MSc</a>
+  <a href="../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero-top" style="margin-bottom:36px">
+    <div><h1 class="kinetic">Education.</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">From falling balls to falling seeds.</p></div>
+    <div>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:18px">Live as if you were to die tomorrow. Learn as if you were to live forever.<cite>Often credited to Mahatma Gandhi</cite></blockquote>
+      <p class="soft" style="margin:0">Two engineering degrees in İzmir, an MSc with Distinction and a PhD in Newcastle. The thread is the same throughout: build the thing, then measure honestly how well it works.</p>
+    </div>
+  </div>
+  <div class="degrees">
+    <a href="thesis.html"><span class="y">2021 to 2027</span><b>PhD, Computing</b><span class="v">Newcastle University. The structure of stochasticity in deep learning.</span></a>
+    <a href="#ncl"><span class="y">2020 to 2021</span><b>MSc Advanced Computer Science</b><span class="v">Newcastle University, with Distinction. Deep learning on edge devices.</span></a>
+    <a href="#deu"><span class="y">2020</span><b>MSc Computer Engineering</b><span class="v">Dokuz Eylül University. A virtual reality physics laboratory.</span></a>
+    <div><span class="y">Earlier</span><b>BSc Computer Engineering</b><span class="v">Dokuz Eylül University, İzmir.</span></div>
+  </div>
+</div></header>
+
+<section class="band chapter" id="ncl"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. Less is more</span><h2>An orchestra on a Raspberry Pi</h2></div>
+    <blockquote>Less is more.<cite>Robert Browning, Andrea del Sarto, 1855. Later the motto of modernist architecture.</cite></blockquote>
+  </div>
+  <p class="paper"><i>High Performance and Real-Time Analysis for Human Activity Recognition Models in Edge Datacentres.</i> MSc dissertation, Newcastle University, 2021.</p>
+  <div class="body">
+    <div class="piece-wrap">
+      <p class="scene">A camera in a music school recognises which instrument someone is playing, on a credit-card computer, with no cloud. Which version of the model keeps the tempo?</p>
+      <div class="piece tall" role="img" aria-label="Three versions of the same model play notes on a stave at the speed they classify video frames; the smallest model plays fastest, with a few wrong notes"><canvas id="orch-c"></canvas></div>
+      <div class="controls">
+        <button id="orch-play" type="button" aria-pressed="true">Pause</button>
+        <span class="read">Each note is one video frame classified on the Raspberry Pi. Red notes are wrong answers.</span>
+      </div>
+      <p class="cap">Speeds, sizes and accuracies are the measured averages from the dissertation. Mistakes are drawn at the measured error rates.</p>
+    </div>
+    <div>
+      <p class="lede">Big models live in the cloud; cameras in care homes and classrooms often cannot. I trained a ResNet-50 to recognise people playing nine instruments in UCF101 videos, then squeezed it onto a Raspberry Pi 4.</p>
+      <p class="soft">The path was PyTorch to ONNX to Alibaba's MNN inference engine, then 8-bit quantisation calibrated on a separate set of frames. I tested four quantisation recipes; the best kept 94% accuracy where the worst fell to 63%. The final model is a quarter of the size and five times faster, and its new mistakes are the ones a person might make: guitar for sitar, cello for viola.</p>
+      <div class="facts">
+        <div><div class="n">98 → 24.6 MB</div><div class="l">model size after quantisation</div></div>
+        <div><div class="n">1.73 → 0.34 s</div><div class="l">per frame on the Raspberry Pi</div></div>
+        <div><div class="n">99.7 → 94.8%</div><div class="l">accuracy on 1,800 test frames</div></div>
+      </div>
+      <p><span class="pill">ResNet-50</span><span class="pill">Transfer learning</span><span class="pill">ONNX</span><span class="pill">MNN</span><span class="pill">INT8 quantisation</span><span class="pill">Raspberry Pi 4</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band chapter" id="deu"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">II. The language of nature</span><h2>A physics lab you can step into</h2></div>
+    <blockquote>The book of nature is written in the language of mathematics.<cite>After Galileo Galilei, The Assayer, 1623. In 1638 he showed that a thrown ball draws a parabola, if you ignore the air.</cite></blockquote>
+  </div>
+  <p class="paper"><i>Solving and Visualizing the Mechanical Problems in Physics by Computer.</i> MSc thesis, Dokuz Eylül University, 2020.</p>
+  <div class="body flip">
+    <div class="piece-wrap">
+      <p class="scene">Textbooks ignore the air because the maths is hard. Real labs cannot ignore it. Throw the ball and see what Galileo left out.</p>
+      <div class="piece tall" role="img" aria-label="Projectile thrown from the left: a dashed parabola without air and a solid shorter path with air friction"><canvas id="proj-c"></canvas></div>
+      <div class="controls">
+        <label for="ang" class="read">Angle</label><input id="ang" type="range" min="10" max="80" value="60">
+        <label for="spd" class="read">Speed</label><input id="spd" type="range" min="10" max="90" value="80">
+      </div>
+      <div class="controls" style="margin-top:4px">
+        <button id="throw" type="button">Throw</button>
+        <button id="air" type="button" aria-pressed="true" class="on">Air friction on</button>
+      </div>
+      <p class="read" id="proj-read" style="margin-top:12px"></p>
+      <p class="cap">A browser re-implementation of the thesis model: quadratic drag with coefficient 0.005, solved step by step with Euler's method every 8 ms, as in the VR lab.</p>
+    </div>
+    <div>
+      <p class="lede">Students learn projectile motion from printed parabolas. I built a virtual reality laboratory where they throw the ball themselves, change the angle, mass and speed, pause it mid-flight to read its velocity vector, and switch the air on and off.</p>
+      <p class="soft">The equations without air have a closed form. With air friction they do not, so the lab solves them numerically with Euler's method at Unity's update rate of about 130 steps a second, and renders the result in an Oculus Rift S headset. Air is not a detail: at 80 m/s and 60 degrees, the ball lands at 565 m without it and about 174 m with it.</p>
+      <div class="facts">
+        <div><div class="n">565 vs 174 m</div><div class="l">range without and with air friction, 80 m/s at 60°</div></div>
+        <div><div class="n">8 ms</div><div class="l">simulation step, matched to Unity's frame rate</div></div>
+        <div><div class="n">3</div><div class="l">ways to set up a throw, including working back from the range</div></div>
+      </div>
+      <p><span class="pill">Unity</span><span class="pill">C#</span><span class="pill">Oculus Rift S</span><span class="pill">Numerical methods</span><span class="pill">Physics education</span></p>
+      <div class="side">
+        <h3>Also from this period: a journal paper</h3>
+        <p class="soft" style="margin:0">Can a network tell which programming language a screenshot of code is written in? We compared reading code as an image with a CNN against reading it as text. <i>Comparison of Image-Based and Text-Based Source Code Classification Using Deep Learning</i>, SN Computer Science (Springer), 2020. Second author. <a href="https://doi.org/10.1007/s42979-020-00281-1">Read the paper</a></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band chapter"><div class="wrap">
+  <p><a class="go" href="../index.html">Back to all work</a><a class="go" href="thesis.html">The PhD</a></p>
+</div></footer>
+
+<script src="education.js"></script>
+<script src="../flair.js"></script>
+</body>
+</html>
