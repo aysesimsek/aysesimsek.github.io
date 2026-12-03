@@ -3,89 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seed variability thesis</title>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<title>The Structure of Stochasticity</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../night.css">
 </head>
 <body>
-<nav aria-label="Site"><div class="wrap">
-  <a class="home" href="../index.html">Ayşe Şimşek</a>
-  <a href="../index.html#work">Work</a>
-  <a href="../index.html#research">Research</a>
-  <a href="../index.html#contact">Contact</a>
+
+<nav aria-label="Sections"><div class="wrap">
+  <b><a href="../index.html" style="text-decoration:none;color:inherit;padding:0">Ayşe Şimşek</a></b>
+  <a href="#ssa">How many seeds</a>
+  <a href="#bsa">Where seeds disagree</a>
+  <a href="#asa">Augmentation</a>
+  <a href="#papers">Papers</a>
 </div></nav>
 
 <header class="band"><div class="wrap">
-  <div class="case-head">
+  <div class="hero-top" style="margin-bottom:36px">
+    <h1>The structure of stochasticity.</h1>
     <div>
-      <p class="muted" style="margin-bottom:10px">Case study · PhD research</p>
-      <h1>The structure of stochasticity in deep learning</h1>
-      <p class="lede" style="margin-top:18px">Train the same network twice with a different random seed and you get a different model. My PhD asks how different, where the difference comes from, and how many runs a researcher needs before a result can be trusted.</p>
-      <div class="links">
-        <a class="btn" href="https://github.com/aysesimsek/StochasticStructure">Framework on GitHub</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=w0BhHVEAAAAJ">Google Scholar</a>
-      </div>
+      <p class="who"><b>PhD thesis, Newcastle University</b>Supervised by Dr A. Stephen McGough. Viva passed July 2026.</p>
+      <p class="soft" style="margin:0">Change only the random seed and a network can land tens of points away. The thesis turns that nuisance into something you can measure, explain and budget for, in three papers built on tens of thousands of trained models.</p>
     </div>
-    <div class="facts">
-      <div><b>Degree</b><span>PhD, Newcastle University, 2021 to 2027</span></div>
-      <div><b>Status</b><span>Viva passed July 2026; journal papers in preparation</span></div>
-      <div><b>Scale</b><span>Tens of thousands of trained models</span></div>
-      <div><b>Domains</b><span>Natural images and medical imaging, with and without pretraining</span></div>
-    </div>
+  </div>
+  <div class="tri">
+    <a href="#ssa"><span class="num">I.</span><b>How many seeds are enough?</b><span class="v">The statistics of the seed. 31,600 runs.</span></a>
+    <a href="#bsa"><span class="num">II.</span><b>Where seeds disagree</b><span class="v">The behaviour behind the score. 28,800 models.</span></a>
+    <a href="#asa"><span class="num">III.</span><b>One run, or many?</b><span class="v">Augmentation across seeds. 29,400 models.</span></a>
   </div>
 </div></header>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="fig" role="img" aria-label="Forty training curves of the same model from different seeds, spreading apart at the end"><svg id="seedsvg"></svg></div>
-  <p class="cap">Same model, same data, forty seeds. Illustrative curves showing the kind of spread the thesis measures.</p>
+<section class="band chapter" id="ssa"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. The law of large numbers</span><h2>How many seeds are enough?</h2></div>
+    <blockquote>Jacob Bernoulli proved that averages settle as trials pile up, then asked how many trials are enough. For his example, the answer was 25,550.<cite>After Ars Conjectandi, 1713</cite></blockquote>
+  </div>
+  <p class="paper"><i>Seed Sensitivity Analysis: how many seeds are enough, and how far can a few-seed result be trusted?</i> Cengiz and McGough. Preprint submitted to Neural Networks.</p>
+  <div class="body">
+    <div class="piece-wrap">
+      <div class="piece" role="img" aria-label="Curve of how much single-seed variability remains as seeds are averaged, with a marker at the chosen budget"><canvas id="law-c"></canvas></div>
+      <div class="controls">
+        <label for="kk" class="read">Seeds you average</label>
+        <input id="kk" type="range" min="1" max="60" value="5">
+        <span class="read" id="kk-read"></span>
+      </div>
+      <p class="cap">The exact law from the paper, for a 100-seed design. All 316 configurations fall on this line.</p>
+    </div>
+    <div>
+      <p class="lede">With the data, the order and the code fixed, one configuration's test accuracy ranged from 17% to 95% across seeds. Most papers report one to five runs.</p>
+      <p class="soft">I showed that how fast that spread shrinks is not an empirical mystery: an exact finite-population law fixes it, and all 316 configurations obey it. 21 seeds cut it to 20% of the single-seed level, 25 for a fresh experiment. What the law cannot tell you is how big the spread is, or how lopsided. That I measured: it varies by more than a hundredfold, halves with pretraining, and most seed distributions have a long unlucky tail.</p>
+      <div class="facts">
+        <div><div class="n">78 pts</div><div class="l">between the best and worst seed of one configuration</div></div>
+        <div><div class="n">21</div><div class="l">seeds to reach 20% of single-seed variability</div></div>
+        <div><div class="n">8.9 pts</div><div class="l">worst-case deviation with 5 seeds, down from 14.6 with one</div></div>
+      </div>
+    </div>
+  </div>
+  <h3 style="margin:34px 0 10px">A seed budget you can quote</h3>
+  <div class="scroll">
+    <table id="levels">
+      <thead><tr><th>Assurance level</th><th class="r">Seeds</th><th class="r">Best-case gain</th><th class="r">Worst-case drop</th><th class="r">Cannot inflate by 15+ pts</th><th>Use it for</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="cap">Averages over all 316 configurations, in percentage points of test accuracy. Cherry-picking exposure shrinks more slowly than variance: stable variance is not the same as an honest result.</p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
-  <h2>Three ways to look at the same randomness</h2>
-  <div class="two" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="lenses">
-    <div>
-      <h3>Statistical</h3>
-      <p class="muted" style="margin-top:8px">How much do results vary across seeds, and how many runs does it take to report them honestly? I built a resampling framework that separates the variability curve from its confidence interval.</p>
+<section class="band chapter" id="bsa"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">II. The Rashomon effect</span><h2>Where seeds disagree</h2></div>
+    <blockquote>Leo Breiman named it after Kurosawa's film, where four witnesses tell four true-sounding stories of one event: many equally good models, telling the data differently.<cite>After Breiman, Statistical Modeling: The Two Cultures, 2001</cite></blockquote>
+  </div>
+  <p class="paper"><i>Where seeds disagree: the behavioural structure of seed-induced variability in deep image classifiers.</i> Cengiz and McGough. Preprint submitted to Neurocomputing.</p>
+  <div class="body flip">
+    <div class="piece-wrap">
+      <div class="piece" role="img" aria-label="Grid of 100 seeds by test images, coloured by predicted class, grouped into stable, transitional and unstable regions"><canvas id="votes-c"></canvas></div>
+      <div class="controls">
+        <button id="sortv" type="button" aria-pressed="false">Sort images by agreement</button>
+        <span class="read">Rows: 100 seeds. Columns: test images. Colour: the class each seed predicts.</span>
+      </div>
+      <p class="cap">Schematic grid using the paper's region shares over all 288 configurations.</p>
     </div>
     <div>
-      <h3>Geometric</h3>
-      <p class="muted" style="margin-top:8px">Where do different seeds end up in weight space and function space? Do they land in one basin or several, and how far apart are they?</p>
-    </div>
-    <div>
-      <h3>Behavioural</h3>
-      <p class="muted" style="margin-top:8px">Which individual predictions flip between seeds, and how do data augmentation and pretraining change that churn?</p>
+      <p class="lede">Two seeds with the same accuracy can disagree on many images. So does seed randomness change what a model does, or only its score?</p>
+      <p class="soft">With the full outputs of 100 seeds for 288 configurations, I sorted every test image by how much the seeds agree on it, without using any labels. The answer is clear: correctness follows the image, not the seed. Where a seed sits in weight space tells you nothing; how contested an image is tells you which predictions not to trust, before deployment.</p>
+      <div class="facts">
+        <div><div class="n">63%</div><div class="l">of images contested by at least one seed</div></div>
+        <div><div class="n">16%</div><div class="l">of correctness explained by the image's region; the seed's cluster explains 0.01%</div></div>
+        <div><div class="n">+6.0 pts</div><div class="l">for a seed ensemble on contested images; 5 seeds get two thirds of it</div></div>
+      </div>
     </div>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <h2>What the experiments showed</h2>
-  <div class="two">
-    <div class="note"><b>Pretraining tames the worst cases.</b> Medical imaging models trained from scratch were the most fragile: in about a quarter of those set-ups some seeds collapsed while others trained well. With pretraining that dropped to about 1%.</div>
-    <div class="note"><b>Small pilot studies mislead.</b> Choosing a seed budget from a few pilot runs gave intervals that held only about 54% of the time when they promised 90%. A calibrated empirical Bayes approach brought coverage back to 85 to 90% at about 30% lower cost.</div>
-    <div class="note"><b>Augmentation is a trade-off, not a free win.</b> Data augmentation makes individual predictions flip more between seeds, yet the ensemble of seeds gets better.</div>
-    <div class="note"><b>Clean atlases matter.</b> An earlier analysis that mixed augmented and plain configurations overstated some effects. I rebuilt the study on a canonical atlas of 316 configurations.</div>
+<section class="band chapter" id="asa"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">III. Vox populi</span><h2>One run, or many?</h2></div>
+    <blockquote>In 1907 Francis Galton found that the middle guess of 787 fairgoers missed an ox's weight by less than one percent. Crowds are wise when their errors differ.<cite>After Galton, Vox Populi, Nature, 1907</cite></blockquote>
+  </div>
+  <p class="paper"><i>Augmentation Sensitivity Analysis: evaluating data augmentation across random seeds.</i> Cengiz and McGough. Preprint submitted to Neurocomputing.</p>
+  <div class="body">
+    <div class="piece-wrap">
+      <div class="piece" role="img" aria-label="Grid of 100 seeds by 33 X-ray images showing correct and wrong predictions, and the majority vote below"><canvas id="aug-c"></canvas></div>
+      <div class="controls">
+        <button id="augb" type="button" aria-pressed="false">Train with augmentation</button>
+        <span class="read" id="aug-read"></span>
+      </div>
+      <p class="cap">Schematic of one Tuberculosis configuration from the paper (ResNet-50, 33 test images). Pale: correct. Red: wrong. Bottom strip: the vote of all 100 seeds.</p>
+    </div>
+    <div>
+      <p class="lede">Augmentation strategies are judged by the mean accuracy of a few runs. I showed that the verdict can flip sign depending on whether you look at one model or many.</p>
+      <p class="soft">Across 42 configurations and seven strategies, including two cheap train-free strategies I introduced, ProxyAug and ContextAug, every strategy lowered the accuracy of single models on average. Yet augmentation made seeds err on different images, so their vote improved, by up to 12 points on one medical domain. Galton's crowd, rebuilt from neural networks.</p>
+      <div class="facts">
+        <div><div class="n">+12.1 pts</div><div class="l">for the vote in the example, while one model lost 0.5</div></div>
+        <div><div class="n">89%</div><div class="l">of cases where augmentation decorrelated the seeds' errors</div></div>
+        <div><div class="n">38%</div><div class="l">chance that one seed names the true best strategy</div></div>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<section class="band alt"><div class="wrap narrow">
-  <h2>Why it matters</h2>
-  <p>Many papers report a single run, or the best of a few. When the gap between methods is smaller than the gap between seeds, the ranking is noise. The thesis gives practitioners a way to budget runs, report variability, and spot when a reported gain is just a lucky seed.</p>
-  <p class="muted">Related publication: "How much data do I need? A case study on medical data", IEEE BigData 2023, BDA4HM workshop.</p>
+<section class="band chapter" id="papers"><div class="wrap">
+  <h2 style="margin-bottom:20px">Papers</h2>
+  <ul class="pubs">
+    <li><b>Seed Sensitivity Analysis: how many seeds are enough, and how far can a few-seed result be trusted?</b><br><span class="soft">A. B. Cengiz, A. S. McGough. Submitted to Neural Networks.</span></li>
+    <li><b>Where seeds disagree: the behavioural structure of seed-induced variability in deep image classifiers.</b><br><span class="soft">A. B. Cengiz, A. S. McGough. Submitted to Neurocomputing.</span></li>
+    <li><b>Augmentation Sensitivity Analysis: evaluating data augmentation across random seeds.</b><br><span class="soft">A. B. Cengiz, A. S. McGough. Submitted to Neurocomputing.</span></li>
+    <li><b>How much data do I need? A case study on medical data.</b><br><span class="soft">A. B. Cengiz, A. S. McGough. IEEE BigData 2023, BDA4HM workshop, pp. 3688–3697.</span></li>
+  </ul>
+  <p class="soft" style="margin-top:18px">The per-seed results of every training run, and the analysis code, will be released with publication.</p>
+  <p style="margin-top:26px"><a class="go" href="../index.html">Back to all work</a><a class="go" href="https://scholar.google.com/citations?user=w0BhHVEAAAAJ">Google Scholar</a></p>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <div class="pager">
-    <a href="heatcast.html"><span>Previous case study</span><b>Heatcast</b></a>
-    <a href="crowdsim.html"><span>Next case study</span><b>CrowdSim</b></a>
-  </div>
-</div></section>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const C = { ink: css('--ink'), soft: css('--soft'), red: css('--red'), sage: css('--sage') };
+  const rng = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+  const fit = cv => {
+    const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+    return { g, W, H };
+  };
 
-<footer class="band"><div class="wrap">
-  <p style="margin:0">Ayşe Şimşek · asimsek92@gmail.com · <a href="https://www.linkedin.com/in/ayse-simsk">LinkedIn</a> · <a href="https://github.com/aysesimsek">GitHub</a></p>
-</div></footer>
+  /* I. The exact law and the assurance levels */
+  const LV = [
+    ['Bronze', '1–2', '+8.3', '−13.0', '82.3%', 'Exploratory runs', 1, 2],
+    ['Silver', '3–4', '+6.8', '−10.1', '85.4%', 'Ablations, internal comparisons', 3, 4],
+    ['Gold', '5–11', '+5.2', '−6.9', '92.0%', 'Standard publications', 5, 11],
+    ['Platinum', '12–31', '+3.3', '−3.8', '95.8%', 'High-stakes claims (default 21)', 12, 31],
+    ['Diamond', '32+', '+2.6', '−2.7', '97.2%', 'Safety or regulation critical', 32, 100]
+  ];
+  const tb = document.querySelector('#levels tbody');
+  tb.innerHTML = LV.map(r => `<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+  const lc = document.getElementById('law-c'), kk = document.getElementById('kk');
+  let L = fit(lc);
+  const S = 100, law = k => Math.sqrt((S - k) / (k * (S - 1)));
+  const drawLaw = () => {
+    const { g, W, H } = L, k = +kk.value, ml = 44, mr = 18, top = 18, bot = H - 34;
+    const x = v => ml + (v - 1) / 59 * (W - ml - mr), y = v => bot - v * (bot - top);
+    g.clearRect(0, 0, W, H);
+    g.font = '13px "Schibsted Grotesk",system-ui';
+    [0, 0.2, 0.5, 1].forEach(v => { g.fillStyle = 'rgba(38,52,58,1)'; g.fillRect(ml, y(v), W - ml - mr, 1); g.fillStyle = C.soft; g.fillText(Math.round(v * 100) + '%', 6, y(v) + 4); });
+    [1, 10, 21, 40, 60].forEach(v => { g.fillStyle = C.soft; g.fillText(v, x(v) - 6, H - 10); });
+    g.setLineDash([4, 4]); g.strokeStyle = C.sage; g.beginPath(); g.moveTo(x(21), y(0)); g.lineTo(x(21), y(0.2)); g.stroke(); g.setLineDash([]);
+    g.beginPath(); for (let i = 1; i <= 60; i += 0.25) { const v = law(i); i === 1 ? g.moveTo(x(i), y(v)) : g.lineTo(x(i), y(v)); }
+    g.strokeStyle = C.ink; g.lineWidth = 2.2; g.stroke();
+    const v = law(k);
+    g.beginPath(); g.arc(x(k), y(v), 7, 0, 6.29); g.fillStyle = C.red; g.fill();
+    if (W > 380) { g.fillStyle = C.sage; g.fillText('k = 21 reaches 20%', x(21) + 8, y(0.2) - 8); }
+    const lv = LV.find(r => k >= r[6] && k <= r[7]);
+    [...tb.rows].forEach((tr, i) => tr.classList.toggle('on', LV[i] === lv));
+    document.getElementById('kk-read').innerHTML = `<b>${k}</b> seed${k > 1 ? 's' : ''} keep <b>${Math.round(v * 100)}%</b> of single-seed variability · ${lv[0]}`;
+  };
+  kk.addEventListener('input', drawLaw);
 
-<style>@media(max-width:760px){#lenses{grid-template-columns:minmax(0,1fr)!important}}</style>
-<script src="../seeds.js"></script>
+  /* II. Where seeds disagree */
+  const vc = document.getElementById('votes-c'), sb = document.getElementById('sortv');
+  let V = fit(vc), sorted = false;
+  const vr = rng(2026), NS = 100, NI = 60, cols = [];
+  const pal = ['#8fb3a5', '#ece6dc', '#ff5b3a', '#5f7f8c'];
+  for (let i = 0; i < NI; i++) {
+    const u = vr(), maj = Math.floor(vr() * 4);
+    let f = u < 0.368 ? 1 : u < 0.641 ? 0.76 + vr() * 0.23 : 0.3 + vr() * 0.45;
+    const cells = [];
+    for (let s = 0; s < NS; s++) cells.push(vr() < f ? maj : (maj + 1 + Math.floor(vr() * 3)) % 4);
+    const agree = Math.max(...[0, 1, 2, 3].map(c => cells.filter(x => x === c).length)) / NS;
+    cols.push({ cells, agree });
+  }
+  const order0 = cols.map((_, i) => i), order1 = [...order0].sort((a, b) => cols[b].agree - cols[a].agree);
+  let shown = order0.slice(), anim = 1, from = order0.slice();
+  const drawVotes = () => {
+    const { g, W, H } = V, top = 30, ml = 4, cw = (W - ml * 2) / NI, ch = (H - top - 8) / NS;
+    g.clearRect(0, 0, W, H);
+    const ord = sorted ? order1 : order0;
+    ord.forEach((ci, pos) => {
+      const c = cols[ci];
+      for (let s = 0; s < NS; s++) { g.fillStyle = pal[c.cells[s]]; g.globalAlpha = 0.85; g.fillRect(ml + pos * cw, top + s * ch, Math.max(1, cw - 1), Math.max(1, ch)); }
+    });
+    g.globalAlpha = 1;
+    if (sorted) {
+      const nS = cols.filter(c => c.agree === 1).length, nT = cols.filter(c => c.agree < 1 && c.agree > 0.75).length;
+      const seg = [['Stable 36.8%', 0, nS], ['Transitional 27.3%', nS, nS + nT], ['Unstable 35.9%', nS + nT, NI]];
+      g.font = '600 13px "Schibsted Grotesk",system-ui';
+      seg.forEach(([t, a, b], i) => {
+        const x0 = ml + a * cw, x1 = ml + b * cw;
+        g.fillStyle = i === 2 ? C.red : C.ink; g.fillRect(x0, 18, x1 - x0 - 2, 2);
+        if (x1 - x0 > 90 || W > 520) g.fillText(W < 520 ? t.split(' ')[0] : t, x0, 13);
+      });
+    } else { g.font = '13px "Schibsted Grotesk",system-ui'; g.fillStyle = C.soft; g.fillText('Images in random order', ml, 16); }
+  };
+  sb.addEventListener('click', () => { sorted = !sorted; sb.classList.toggle('on', sorted); sb.setAttribute('aria-pressed', sorted); sb.textContent = sorted ? 'Shuffle again' : 'Sort images by agreement'; drawVotes(); });
+
+  /* III. One run or many */
+  const ac = document.getElementById('aug-c'), ab = document.getElementById('augb');
+  let A = fit(ac), aug = false;
+  const build = (probs, seed) => {
+    const r = rng(seed), m = probs.map(p => Array.from({ length: 100 }, () => r() < p ? 1 : 0));
+    const accS = Array.from({ length: 100 }, (_, s) => m.reduce((a, col) => a + col[s], 0));
+    const order = accS.map((v, i) => i).sort((a, b) => accS[b] - accS[a]);
+    return { m, order, vote: m.map(col => col.reduce((a, b) => a + b, 0) > 50 ? 1 : 0) };
+  };
+  const hard0 = [27, 28, 29, 30, 31, 32];
+  const p0 = Array.from({ length: 33 }, (_, i) => hard0.includes(i) ? 0.2 : 0.95);
+  const p1 = Array.from({ length: 33 }, (_, i) => i === 31 || i === 32 ? 0.38 : 0.84);
+  const M0 = build(p0, 11), M1 = build(p1, 12);
+  const drawAug = () => {
+    const { g, W, H } = A, M = aug ? M1 : M0, ml = 6, top = 8, stripH = 16, gap = 10;
+    const cw = (W - ml * 2) / 33, ch = (H - top - stripH - gap - 30) / 100;
+    g.clearRect(0, 0, W, H);
+    M.order.forEach((s, row) => {
+      for (let i = 0; i < 33; i++) { g.fillStyle = M.m[i][s] ? 'rgba(143,179,165,.55)' : C.red; g.fillRect(ml + i * cw, top + row * ch, cw - 1, Math.max(1, ch)); }
+    });
+    const ys = top + 100 * ch + gap;
+    for (let i = 0; i < 33; i++) { g.fillStyle = M.vote[i] ? C.ink : C.red; g.fillRect(ml + i * cw, ys, cw - 1, stripH); }
+    g.font = '13px "Schibsted Grotesk",system-ui'; g.fillStyle = C.soft;
+    g.fillText('vote of 100 seeds', ml, ys + stripH + 18);
+    document.getElementById('aug-read').innerHTML = aug
+      ? 'With augmentation: one model <b>81.0%</b>, the vote <b>93.9%</b>'
+      : 'No augmentation: one model <b>81.5%</b>, the vote <b>81.8%</b>';
+  };
+  ab.addEventListener('click', () => { aug = !aug; ab.classList.toggle('on', aug); ab.setAttribute('aria-pressed', aug); ab.textContent = aug ? 'Back to no augmentation' : 'Train with augmentation'; drawAug(); });
+
+  const all = () => { L = fit(lc); V = fit(vc); A = fit(ac); drawLaw(); drawVotes(); drawAug(); };
+  const ro = new ResizeObserver(all);
+  [lc, vc, ac].forEach(c => ro.observe(c));
+  all();
+}
+</script>
 </body>
 </html>
