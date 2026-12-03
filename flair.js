@@ -98,3 +98,24 @@
     requestAnimationFrame(step);
   }
 }
+
+/* Easter eggs: type 42, or "seed" */
+{
+  let buf = '', t = null;
+  const eggs = {
+    '42': 'Don’t panic. But seed 42 is not a strategy.',
+    'seed': 'Rerolling the universe... it is still 0.3 points better. Probably noise.',
+    'phd': 'Permanent head damage, now with minor corrections.'
+  };
+  const toast = msg => {
+    let el = document.querySelector('.toast');
+    if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add('in'); clearTimeout(t); t = setTimeout(() => el.classList.remove('in'), 3600);
+    window.reseedTitle && window.reseedTitle();
+  };
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    buf = (buf + e.key.toLowerCase()).slice(-8);
+    for (const k in eggs) if (buf.endsWith(k)) { toast(eggs[k]); buf = ''; }
+  });
+}

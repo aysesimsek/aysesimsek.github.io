@@ -23,7 +23,7 @@
   <div class="hero-top" style="margin-bottom:36px">
     <div><h1 class="kinetic">The structure of stochasticity.</h1><p class="motto">Even chaos serves a purpose.</p></div>
     <div>
-      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:22px">No man ever steps in the same river twice.<cite>Heraclitus</cite></blockquote>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:22px">Forty-two.<cite>Deep Thought, after seven and a half million years of computing, in The Hitchhiker’s Guide to the Galaxy. Also the most popular random seed in machine learning.</cite></blockquote>
       <p class="who"><b>PhD thesis, Newcastle University</b>Supervised by Dr A. Stephen McGough. Viva passed July 2026.</p>
       <p class="soft" style="margin:0">Change only the random seed and a network can land tens of points away. The thesis turns that nuisance into something you can measure, explain and budget for, in three papers built on tens of thousands of trained models.</p>
     </div>
@@ -43,6 +43,21 @@
     <a href="#asa"><span class="num">III.</span><b>One run, or many?</b><span class="v">Augmentation across seeds. 29,400 models.</span></a>
   </div>
 </div></header>
+
+<section class="band chapter" id="river"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">Prologue. The river</span><h2>You cannot train the same network twice.</h2></div>
+    <blockquote>No man ever steps in the same river twice.<cite>Heraclitus. He never had to rerun a training script, but he would have understood.</cite></blockquote>
+  </div>
+</div>
+  <div class="stage" role="img" aria-label="Forty training runs of the same network start from one point and fork apart like a river delta"><canvas id="river-c"></canvas></div>
+  <div class="wrap">
+    <div class="controls">
+      <button id="retrain" type="button">Train it again</button>
+      <span class="read" id="river-read">Same model, same data, forty random seeds.</span>
+    </div>
+  </div>
+</section>
 
 <section class="band chapter" id="ssa"><div class="wrap">
   <div class="ch-head">
