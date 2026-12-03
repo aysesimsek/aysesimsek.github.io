@@ -125,44 +125,75 @@
   new ResizeObserver(() => { O = fit(oc); P = fit(pc); }).observe(document.body);
 }
 
-/* PhD: same network, many seeds */
+/* PhD: forty runs forking like a river */
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const C = { ink: css('--ink'), soft: css('--soft'), red: css('--red'), sage: css('--sage') };
+  const rng = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+  const gauss = r => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * r()); };
   const fit = cv => { const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, W, H }; };
-  const cv = document.getElementById('phd-c'), read = document.getElementById('phd-read');
-  let S = fit(cv), runs = [], fin = [], ghosts = [], queue = 12, last = 0, seed = (() => { try { let s = +JSON.parse(localStorage.getItem('siteSeed') || '0'); if (!s) { s = 1 + Math.floor(Math.random() * 99998); localStorage.setItem('siteSeed', JSON.stringify(s)); } return s; } catch (e) { return 1 + Math.floor(Math.random() * 99998); } })() % 9973 + 3;
-  const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const gauss = () => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * r()); };
-  const spawn = () => { const end = r() < 0.1 ? 0.76 + r() * 0.05 : 0.86 + gauss() * 0.014, tau = 0.12 + r() * 0.12, pts = []; let w = 0; for (let k = 0; k <= 60; k++) { const t = k / 60; w = w * 0.75 + gauss() * 0.012 * (1 - t); pts.push(0.6 + (end - 0.6) * (1 - Math.exp(-t / tau)) + w); } pts[60] = end; runs.push({ pts, t: 0, end }); };
-  const draw = now => {
-    const { g, W, H } = S, split = W * 0.62, T = 18, B = H - 26, y = v => B - (v - 0.6) / 0.35 * (B - T);
-    g.clearRect(0, 0, W, H);
-    if (queue > 0 && now - last > (still ? 0 : 260) && runs.length < 6) { spawn(); queue--; last = now; }
-    ghosts.forEach(P => { g.beginPath(); P.forEach((v, k) => { const x = 10 + k / 60 * (split - 30); k ? g.lineTo(x, y(v)) : g.moveTo(x, y(v)); }); g.strokeStyle = 'rgba(143,179,165,.14)'; g.lineWidth = 1; g.stroke(); });
-    runs.forEach(R => {
-      R.t = Math.min(60, R.t + (still ? 60 : 0.9));
-      const n = Math.floor(R.t);
-      g.beginPath(); for (let k = 0; k <= n; k++) { const x = 10 + k / 60 * (split - 30); k ? g.lineTo(x, y(R.pts[k])) : g.moveTo(x, y(R.pts[k])); }
-      g.strokeStyle = R.end < 0.82 ? C.red : 'rgba(143,179,165,.8)'; g.lineWidth = 1.6; g.stroke();
-      if (n >= 60 && !R.done) { R.done = true; fin.push(R.end); ghosts.push(R.pts); if (ghosts.length > 40) ghosts.shift(); }
-    });
-    runs = runs.filter(R => !R.done || R.t < 60);
-    runs = runs.filter(R => !R.done);
-    g.strokeStyle = 'rgba(236,230,220,.2)'; g.beginPath(); g.moveTo(split, T); g.lineTo(split, B); g.stroke();
-    const bins = 16, lo = 0.74, hi = 0.92, cnt = new Array(bins).fill(0);
-    fin.forEach(v => { const b = Math.max(0, Math.min(bins - 1, Math.floor((v - lo) / (hi - lo) * bins))); cnt[b]++; });
-    const mx = Math.max(4, ...cnt), bh = (B - T) * (hi - lo) / 0.35 / bins;
-    cnt.forEach((c, i) => { const yy = y(lo + (i + 0.5) / bins * (hi - lo)); g.fillStyle = lo + (i + 0.5) / bins * (hi - lo) < 0.82 ? 'rgba(255,91,58,.85)' : 'rgba(143,179,165,.75)'; g.fillRect(split + 6, yy - bh / 2 + 1, c / mx * (W - split - 16), Math.max(2, bh - 2)); });
-    g.font = '500 11px "Schibsted Grotesk",system-ui'; g.fillStyle = C.soft; g.textAlign = 'left';
-    g.fillText('training', 10, H - 8); g.fillText('final accuracy', split + 6, H - 8);
-    if (fin.length) { const a = Math.min(...fin), b = Math.max(...fin); read.innerHTML = `<b>${fin.length}</b> runs, same network, same data. Best <b>${(b * 100).toFixed(1)}%</b>, worst <b>${(a * 100).toFixed(1)}%</b>. Only ${Math.max(0, 31600 - fin.length).toLocaleString('en')} to go.`; }
-  };
-  const loop = now => { draw(now); requestAnimationFrame(loop); };
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); requestAnimationFrame(loop); } }).observe(cv);
-  document.getElementById('phd-more').addEventListener('click', () => { queue += 20; window.reseedTitle && window.reseedTitle(); });
-  new ResizeObserver(() => { S = fit(cv); }).observe(cv);
+  const font = (w, px) => `${w} ${px}px "Schibsted Grotesk",system-ui,sans-serif`;
+  const frames = new Set();
+  const tick = now => { frames.forEach(f => f(now)); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+
+    const rc = document.getElementById('river-c'), CL = 'rgba(143,179,165,.38)';
+    let R = fit(rc), runs = [], born = 0, seedN = (() => { try { let s = +JSON.parse(localStorage.getItem('siteSeed') || '0'); if (!s) { s = 1 + Math.floor(Math.random() * 99998); localStorage.setItem('siteSeed', JSON.stringify(s)); } return s; } catch (e) { return 1 + Math.floor(Math.random() * 99998); } })() % 9973, best = 0, vis = true;
+    let once = false;
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !once) { once = true; born = performance.now(); } }).observe(rc);
+    new ResizeObserver(() => { R = fit(rc); }).observe(rc);
+    const makeRuns = () => {
+      const r = rng(seedN * 7919 + 1);
+      runs = [];
+      for (let i = 0; i < 40; i++) {
+        const fin = 0.78 + r() * 0.12, tau = 0.10 + r() * 0.16, pts = [];
+        let w = 0;
+        for (let k = 0; k <= 90; k++) {
+          const t = k / 90;
+          w = w * 0.8 + gauss(r) * 0.012 * (1 - 0.7 * t);
+          pts.push([t, 0.12 + (fin - 0.12) * (1 - Math.exp(-t / tau)) + w]);
+        }
+        pts[90][1] = fin;
+        runs.push({ fin, pts, ph: r() });
+      }
+      best = runs.reduce((b, x, i) => x.fin > runs[b].fin ? i : b, 0);
+      born = performance.now();
+      const f = runs.map(x => x.fin), lo = Math.min(...f), hi = Math.max(...f);
+      document.getElementById('river-read').innerHTML = `Same model, same data, forty seeds. Best run <b>${(hi * 100).toFixed(1)}%</b>, worst <b>${(lo * 100).toFixed(1)}%</b>. Which one would you report?`;
+    };
+    const drawRiver = now => {
+      if (!vis) return;
+      const { g, W, H } = R, narrow = W < 560;
+      const ml = narrow ? 16 : 40, mr = narrow ? 92 : 150, top = H * 0.1, bot = H * 0.92;
+      const x = t => ml + t * (W - ml - mr), y = v => bot - (v - 0.1) / 0.82 * (bot - top);
+      const grow = still ? 1 : Math.min(1, (now - born) / 2400), n = Math.max(2, Math.round(grow * 90));
+      g.clearRect(0, 0, W, H);
+      runs.forEach((r, i) => {
+        if (i === best) return;
+        g.beginPath(); r.pts.slice(0, n + 1).forEach(([t, v], k) => k ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v)));
+        g.strokeStyle = CL; g.lineWidth = 1.1; g.stroke();
+      });
+      const b = runs[best];
+      g.beginPath(); b.pts.slice(0, n + 1).forEach(([t, v], k) => k ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v)));
+      g.strokeStyle = C.red; g.lineWidth = 2.4; g.shadowColor = C.red; g.shadowBlur = 12; g.stroke(); g.shadowBlur = 0;
+      if (grow >= 1) {
+        runs.forEach((r, i) => {
+          const p = ((now / 5200 + r.ph) % 1), k = Math.floor(p * 90), [t, v] = r.pts[k];
+          g.beginPath(); g.arc(x(t), y(v), i === best ? 3 : 1.8, 0, 6.29);
+          g.fillStyle = i === best ? C.red : 'rgba(236,230,220,.7)'; g.fill();
+        });
+        const f = runs.map(r => r.fin), lo = Math.min(...f), hi = Math.max(...f), bx = W - mr + 14;
+        g.strokeStyle = C.ink; g.lineWidth = 1.4;
+        g.beginPath(); g.moveTo(bx - 5, y(hi)); g.lineTo(bx, y(hi)); g.lineTo(bx, y(lo)); g.lineTo(bx - 5, y(lo)); g.stroke();
+        g.font = font(600, 14); g.fillStyle = C.ink; g.textAlign = 'left';
+        g.fillText(((hi - lo) * 100).toFixed(1) + ' pts', bx + 8, (y(hi) + y(lo)) / 2);
+        if (!narrow) { g.font = font(400, 13); g.fillStyle = C.soft; g.fillText('apart, by chance', bx + 8, (y(hi) + y(lo)) / 2 + 18); }
+      }
+    };
+    makeRuns();
+    frames.add(drawRiver);
+    document.getElementById('retrain').addEventListener('click', () => { seedN++; makeRuns(); window.reseedTitle && window.reseedTitle(); });
 }
 
 /* BSc: Turkish as Lego */

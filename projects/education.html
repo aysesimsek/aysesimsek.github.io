@@ -63,15 +63,15 @@
 
 <section class="band chapter" id="phd"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">I. The structure of stochasticity</span><h2>A PhD about rolling the dice</h2></div>
-    <blockquote>God does not play dice. <span class="mine">Neural networks do.</span><cite>Albert Einstein, as popularly quoted. The reply is mine.</cite></blockquote>
+    <div><span class="num">I. The structure of stochasticity</span><h2>You cannot train the same network twice.</h2></div>
+    <blockquote>No man ever steps in the same river twice.<cite>Heraclitus. He never had to rerun a training script, but he would have understood.</cite></blockquote>
   </div>
   <p class="paper">PhD in Computing, Newcastle University, 2021 to 2027. Supervised by Dr A. Stephen McGough. Viva passed in July 2026.</p>
   <div class="body">
     <div>
       <p class="lede">Train the same network twice, changing only the random seed, and it can land points apart. Most papers report one run. My PhD measured what hides behind that choice, across tens of thousands of trained models.</p>
       <p class="soft"><b style="color:var(--ink)">How many seeds are enough?</b> An exact law for the seed budget, and a price list for trustworthy results. <b style="color:var(--ink)">Where do seeds disagree?</b> Correctness follows the image, not the seed. <b style="color:var(--ink)">One run, or many?</b> Augmentation can hurt one model and still make the crowd of models wiser.</p>
-      <p><a class="go" href="thesis.html">Explore the PhD: a Galton board, a river and three games</a></p>
+      <p><a class="go" href="thesis.html">Explore the PhD: a Galton board and three games</a></p>
     </div>
     <div>
       <div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
@@ -80,8 +80,8 @@
         <div><div class="n">1</div><div class="l">IEEE BigData paper on how much data is enough</div></div>
         <div><div class="n">2026</div><div class="l">viva passed</div></div>
       </div>
-      <div class="piece" style="height:clamp(260px,24vw,320px)" role="img" aria-label="Training runs of the same network with different seeds; each finished run drops its final accuracy into a histogram"><canvas id="phd-c"></canvas></div>
-      <div class="controls"><button id="phd-more" type="button">Train 20 more</button><span class="read" id="phd-read"></span></div>
+      <div class="piece" style="height:clamp(280px,26vw,340px)" role="img" aria-label="Forty training runs of the same network start from one point and fork apart like a river delta"><canvas id="river-c"></canvas></div>
+      <div class="controls"><button id="retrain" type="button">Train it again</button><span class="read" id="river-read">Same model, same data, forty random seeds.</span></div>
     </div>
   </div>
 </div></section>

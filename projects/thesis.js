@@ -188,65 +188,6 @@
   const ro = new ResizeObserver(() => { L = fit(lc); T = fit(tc); AC = fit(ac); });
   [lc, tc, ac].forEach(c => ro.observe(c));
 
-  /* Prologue: forty runs forking like a river */
-  {
-    const rc = document.getElementById('river-c'), CL = 'rgba(143,179,165,.38)';
-    let R = fit(rc), runs = [], born = 0, seedN = (() => { try { let s = +JSON.parse(localStorage.getItem('siteSeed') || '0'); if (!s) { s = 1 + Math.floor(Math.random() * 99998); localStorage.setItem('siteSeed', JSON.stringify(s)); } return s; } catch (e) { return 1 + Math.floor(Math.random() * 99998); } })() % 9973, best = 0, vis = true;
-    new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(rc);
-    new ResizeObserver(() => { R = fit(rc); }).observe(rc);
-    const makeRuns = () => {
-      const r = rng(seedN * 7919 + 1);
-      runs = [];
-      for (let i = 0; i < 40; i++) {
-        const fin = 0.78 + r() * 0.12, tau = 0.10 + r() * 0.16, pts = [];
-        let w = 0;
-        for (let k = 0; k <= 90; k++) {
-          const t = k / 90;
-          w = w * 0.8 + gauss(r) * 0.012 * (1 - 0.7 * t);
-          pts.push([t, 0.12 + (fin - 0.12) * (1 - Math.exp(-t / tau)) + w]);
-        }
-        pts[90][1] = fin;
-        runs.push({ fin, pts, ph: r() });
-      }
-      best = runs.reduce((b, x, i) => x.fin > runs[b].fin ? i : b, 0);
-      born = performance.now();
-      const f = runs.map(x => x.fin), lo = Math.min(...f), hi = Math.max(...f);
-      document.getElementById('river-read').innerHTML = `Same model, same data, forty seeds. Best run <b>${(hi * 100).toFixed(1)}%</b>, worst <b>${(lo * 100).toFixed(1)}%</b>. Which one would you report?`;
-    };
-    const drawRiver = now => {
-      if (!vis) return;
-      const { g, W, H } = R, narrow = W < 560;
-      const ml = narrow ? 16 : 40, mr = narrow ? 92 : 150, top = H * 0.1, bot = H * 0.92;
-      const x = t => ml + t * (W - ml - mr), y = v => bot - (v - 0.1) / 0.82 * (bot - top);
-      const grow = still ? 1 : Math.min(1, (now - born) / 2400), n = Math.max(2, Math.round(grow * 90));
-      g.clearRect(0, 0, W, H);
-      runs.forEach((r, i) => {
-        if (i === best) return;
-        g.beginPath(); r.pts.slice(0, n + 1).forEach(([t, v], k) => k ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v)));
-        g.strokeStyle = CL; g.lineWidth = 1.1; g.stroke();
-      });
-      const b = runs[best];
-      g.beginPath(); b.pts.slice(0, n + 1).forEach(([t, v], k) => k ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v)));
-      g.strokeStyle = C.red; g.lineWidth = 2.4; g.shadowColor = C.red; g.shadowBlur = 12; g.stroke(); g.shadowBlur = 0;
-      if (grow >= 1) {
-        runs.forEach((r, i) => {
-          const p = ((now / 5200 + r.ph) % 1), k = Math.floor(p * 90), [t, v] = r.pts[k];
-          g.beginPath(); g.arc(x(t), y(v), i === best ? 3 : 1.8, 0, 6.29);
-          g.fillStyle = i === best ? C.red : 'rgba(236,230,220,.7)'; g.fill();
-        });
-        const f = runs.map(r => r.fin), lo = Math.min(...f), hi = Math.max(...f), bx = W - mr + 14;
-        g.strokeStyle = C.ink; g.lineWidth = 1.4;
-        g.beginPath(); g.moveTo(bx - 5, y(hi)); g.lineTo(bx, y(hi)); g.lineTo(bx, y(lo)); g.lineTo(bx - 5, y(lo)); g.stroke();
-        g.font = font(600, 14); g.fillStyle = C.ink; g.textAlign = 'left';
-        g.fillText(((hi - lo) * 100).toFixed(1) + ' pts', bx + 8, (y(hi) + y(lo)) / 2);
-        if (!narrow) { g.font = font(400, 13); g.fillStyle = C.soft; g.fillText('apart, by chance', bx + 8, (y(hi) + y(lo)) / 2 + 18); }
-      }
-    };
-    makeRuns();
-    frames.add(drawRiver);
-    document.getElementById('retrain').addEventListener('click', () => { seedN++; makeRuns(); window.reseedTitle && window.reseedTitle(); });
-  }
-
 }
 
 /* Galton board: one ball per seed */
