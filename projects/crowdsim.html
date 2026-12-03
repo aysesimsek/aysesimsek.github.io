@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrowdSim case study</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="home" href="../index.html">Ayşe Şimşek</a>
+  <a href="../index.html#work">Work</a>
+  <a href="../index.html#research">Research</a>
+  <a href="../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <p class="muted" style="margin-bottom:10px">Case study · Simulation and RL</p>
+      <h1>CrowdSim: early detection of crowd crush risk</h1>
+      <p class="lede" style="margin-top:18px">A crowd simulator where panic is not passed person to person but left in the environment, like a scent trail. That shared "affect field" turns out to be a map of where a crowd will crush, and the basis for a tool that tests safety fixes on a floor plan.</p>
+      <div class="links">
+        <a class="btn main" href="https://github.com/aysesimsek/crowdsim">Code on GitHub</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>Role</b><span>Designed the model, built the simulator, ran every study</span></div>
+      <div><b>Status</b><span>Ongoing research, workshop paper in draft</span></div>
+      <div><b>Stack</b><span>Python, NumPy, PyTorch (multi-agent PPO)</span></div>
+      <div><b>Speed</b><span>Each experiment runs in seconds, no game engine</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <figure>
+    <img src="../img/crowd_itaewon.jpg" alt="Two density maps of the Itaewon alley: counter-flow produces a crush of 11.1 people per square metre in the middle; a one-way rule lowers the peak to 5.1" width="1400" height="718">
+    <figcaption class="cap">The 2022 Itaewon alley, real geometry. Two opposing streams reproduce the crush in the middle (peak 11.1 people/m², documented 9.95). Making the alley one-way halves the peak to 5.1.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="kpis">
+    <div><div class="n">28</div><div class="l">benchmark layouts, from bottlenecks to stadium funnels</div></div>
+    <div><div class="n">0.87–0.93</div><div class="l">spatial structure of stress (Moran's I) with the field, 0 without</div></div>
+    <div><div class="n">×9.8</div><div class="l">rise in an early-warning signal before panic tips</div></div>
+    <div><div class="n">−58%</div><div class="l">stuck agents with an inference-time precision gate</div></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>The model</h2>
+      <ol class="steps">
+        <li><b>Emotion lives in the environment</b>Stressed agents deposit "affect" on a grid; it spreads and fades by reaction-diffusion. Others sense the local pressure. It keeps its shape after the people who made it have left.</li>
+        <li><b>Validated locomotion</b>Free walking speed matches the empirical 1.34 m/s, and speed falls with density as real pedestrian data shows.</li>
+        <li><b>Dual-process control</b>Each agent blends a physics controller with a learned policy through a gate driven by stress and field pressure, trained with multi-agent PPO.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>The design clinic</h2>
+      <p>Average the affect field over a run and you get a congestion risk map. Feed in a layout and the tool finds the hotspots, proposes fixes such as widening the binding exit, adding a flow pillar or guiding people to another exit, simulates each, and ranks them.</p>
+      <figure style="margin-top:16px">
+        <img src="../img/crowd_design_clinic.jpg" alt="Risk map of a room with a hotspot near one exit, and a bar chart where widening the binding exit evacuates the most people" width="1400" height="538" loading="lazy">
+        <figcaption class="cap">One layout: the hotspot sits at the near exit. Widening it evacuates all 45 people in 50 s, against under 20 at baseline.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="two wide-left">
+    <figure>
+      <img src="../img/crowd_early_warning.jpg" alt="Line chart: ensemble susceptibility peaks just before the panic tipping point" width="1200" height="613" loading="lazy">
+      <figcaption class="cap">Panic behaves like a phase transition. Before the tipping point, the spread across simulation runs climbs sharply: a warning that comes before the crush.</figcaption>
+    </figure>
+    <div>
+      <h2>Early warning</h2>
+      <p>Treating collective panic as a phase transition gave a practical signal. As the crowd nears the tipping point, small differences between runs grow, the same "critical slowing down" seen in ecosystems and climate. That gives a measurable warning before density alone looks dangerous.</p>
+      <p>Using the field as a control signal also works, but only in closed loop: open-loop steering overshoots, while feedback balanced exit use from all at one door to 77% at most.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap narrow">
+  <h2>Limitations and negative results</h2>
+  <p>The original Unity version reported a 2.5× gain in evacuation from reinforcement learning. Rebuilding it, I found the gain came from a weak baseline: a weak walking controller against a strong one gives a 2.85× gap with no learning at all. With validated physics, the learned gate correctly defers to physics and the policy does not beat it.</p>
+  <p class="muted">The affect field is the main contribution. Reinforcement learning would need a harder task or a better-shaped reward to add value.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="pager">
+    <a href="thesis.html"><span>Previous case study</span><b>Seed variability</b></a>
+    <a href="asklepion.html"><span>Next case study</span><b>Stroke CT triage</b></a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p style="margin:0">Ayşe Şimşek · asimsek92@gmail.com · <a href="https://www.linkedin.com/in/ayse-simsk">LinkedIn</a> · <a href="https://github.com/aysesimsek">GitHub</a></p>
+</div></footer>
+</body>
+</html>

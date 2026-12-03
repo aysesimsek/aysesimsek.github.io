@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed variability thesis</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="home" href="../index.html">Ayşe Şimşek</a>
+  <a href="../index.html#work">Work</a>
+  <a href="../index.html#research">Research</a>
+  <a href="../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <p class="muted" style="margin-bottom:10px">Case study · PhD research</p>
+      <h1>The structure of stochasticity in deep learning</h1>
+      <p class="lede" style="margin-top:18px">Train the same network twice with a different random seed and you get a different model. My PhD asks how different, where the difference comes from, and how many runs a researcher needs before a result can be trusted.</p>
+      <div class="links">
+        <a class="btn" href="https://github.com/aysesimsek/StochasticStructure">Framework on GitHub</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=w0BhHVEAAAAJ">Google Scholar</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>Degree</b><span>PhD, Newcastle University, 2021 to 2027</span></div>
+      <div><b>Status</b><span>Viva passed July 2026; journal papers in preparation</span></div>
+      <div><b>Scale</b><span>Tens of thousands of trained models</span></div>
+      <div><b>Domains</b><span>Natural images and medical imaging, with and without pretraining</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="fig" role="img" aria-label="Forty training curves of the same model from different seeds, spreading apart at the end"><svg id="seedsvg"></svg></div>
+  <p class="cap">Same model, same data, forty seeds. Illustrative curves showing the kind of spread the thesis measures.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Three ways to look at the same randomness</h2>
+  <div class="two" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="lenses">
+    <div>
+      <h3>Statistical</h3>
+      <p class="muted" style="margin-top:8px">How much do results vary across seeds, and how many runs does it take to report them honestly? I built a resampling framework that separates the variability curve from its confidence interval.</p>
+    </div>
+    <div>
+      <h3>Geometric</h3>
+      <p class="muted" style="margin-top:8px">Where do different seeds end up in weight space and function space? Do they land in one basin or several, and how far apart are they?</p>
+    </div>
+    <div>
+      <h3>Behavioural</h3>
+      <p class="muted" style="margin-top:8px">Which individual predictions flip between seeds, and how do data augmentation and pretraining change that churn?</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What the experiments showed</h2>
+  <div class="two">
+    <div class="note"><b>Pretraining tames the worst cases.</b> Medical imaging models trained from scratch were the most fragile: in about a quarter of those set-ups some seeds collapsed while others trained well. With pretraining that dropped to about 1%.</div>
+    <div class="note"><b>Small pilot studies mislead.</b> Choosing a seed budget from a few pilot runs gave intervals that held only about 54% of the time when they promised 90%. A calibrated empirical Bayes approach brought coverage back to 85 to 90% at about 30% lower cost.</div>
+    <div class="note"><b>Augmentation is a trade-off, not a free win.</b> Data augmentation makes individual predictions flip more between seeds, yet the ensemble of seeds gets better.</div>
+    <div class="note"><b>Clean atlases matter.</b> An earlier analysis that mixed augmented and plain configurations overstated some effects. I rebuilt the study on a canonical atlas of 316 configurations.</div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap narrow">
+  <h2>Why it matters</h2>
+  <p>Many papers report a single run, or the best of a few. When the gap between methods is smaller than the gap between seeds, the ranking is noise. The thesis gives practitioners a way to budget runs, report variability, and spot when a reported gain is just a lucky seed.</p>
+  <p class="muted">Related publication: "How much data do I need? A case study on medical data", IEEE BigData 2023, BDA4HM workshop.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="pager">
+    <a href="heatcast.html"><span>Previous case study</span><b>Heatcast</b></a>
+    <a href="crowdsim.html"><span>Next case study</span><b>CrowdSim</b></a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p style="margin:0">Ayşe Şimşek · asimsek92@gmail.com · <a href="https://www.linkedin.com/in/ayse-simsk">LinkedIn</a> · <a href="https://github.com/aysesimsek">GitHub</a></p>
+</div></footer>
+
+<style>@media(max-width:760px){#lenses{grid-template-columns:minmax(0,1fr)!important}}</style>
+<script src="../seeds.js"></script>
+</body>
+</html>

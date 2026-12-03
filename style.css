@@ -1,0 +1,86 @@
+/* VOICE work: a researcher's portfolio for hiring panels and collaborators
+   IDEA a lab notebook: many runs of one experiment plotted together; every claim has its number
+   PICTURE home: forty seed curves fanning out; case pages: each project's own result drawn large
+   COLOUR stone ground, black ink, brick accent, white panels; deep warm night
+   TYPE Schibsted Grotesk 800 titles, Schibsted Grotesk text
+   LAYOUT laptop: title and facts across the top, picture full width beneath; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--soft:light-dark(#5c5650,#a8a098);--panel:light-dark(#ffffff,#211e1b);--line:light-dark(#cfc9c1,#38332e);--brick:light-dark(#c8371e,#ff6a4d);--curve:light-dark(#8a827a,#6e665e);--quiet:light-dark(#b9b2aa,#5a534c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration-color:var(--brick);text-underline-offset:3px}
+a:hover{color:var(--brick)}
+a:focus-visible{outline:2px solid var(--brick);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.narrow{max-width:760px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;min-height:56px}
+nav .home{font-weight:800;margin-right:auto;text-decoration:none;padding:10px 0}
+nav a{text-decoration:none;font-weight:500;padding:10px 0}
+h1{font-size:clamp(38px,5.6vw,60px);line-height:1.03;letter-spacing:-.025em;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0;font-weight:700}
+p{margin:0 0 14px}
+p:last-child{margin-bottom:0}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:64ch}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.main{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn.main:hover{color:#fff;filter:brightness(1.08)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.fig{position:relative;min-height:340px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cap{font-size:14px;color:var(--soft);margin-top:10px}
+figure{margin:0}
+figure img{border:1px solid var(--line);border-radius:6px;background:#fff}
+
+/* case study pages */
+.case-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.facts{display:grid;gap:0;font-size:15px}
+.facts div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.facts b{font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0;background:var(--brick);color:#fff;border-radius:6px;overflow:hidden}
+.kpis>div{padding:22px 24px;border-left:1px solid rgba(255,255,255,.3)}
+.kpis>div:first-child{border-left:0}
+.kpis .n{font-size:clamp(34px,4.4vw,52px);font-weight:800;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.kpis .l{font-size:15px;line-height:1.35;margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.two.wide-left{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{padding:14px 0 14px 0;border-top:1px solid var(--line)}
+.steps b{display:block;margin-bottom:2px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brick);border-radius:6px;padding:18px 22px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:15px}
+.row .bar{height:22px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
+.row .bar i{position:absolute;inset:0 auto 0 0;background:var(--quiet);border-radius:3px}
+.row.win .bar i{background:var(--brick)}
+.row.win{font-weight:700}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);margin-bottom:4px}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pager a{display:block;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.pager a span{display:block;font-size:14px;color:var(--soft)}
+.pager a b{font-size:18px}
+.pager a:last-child{text-align:right}
+footer{background:var(--ink);color:var(--bg)}
+footer a{color:var(--bg)}
+footer .btn{border-color:var(--bg)}
+footer .btn.main{border-color:var(--brick)}
+footer h2{color:var(--bg)}
+@media(max-width:760px){.case-head,.two,.two.wide-left{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
+@media(max-width:560px){nav .home{width:100%}nav .wrap{gap:0 16px}.row{grid-template-columns:minmax(0,1fr) 4em}.row .bar{grid-column:1/-1;grid-row:2}.facts div{grid-template-columns:minmax(0,1fr);gap:0}.pager{grid-template-columns:minmax(0,1fr)}.pager a:last-child{text-align:left}.kpis>div{border-left:0;border-top:1px solid rgba(255,255,255,.3)}.kpis>div:first-child{border-top:0}}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.phones figure{flex:0 0 clamp(170px,22vw,220px);scroll-snap-align:start}
+.phones img{border-radius:22px;border:6px solid var(--ink);background:#f4f1ec;aspect-ratio:400/860;width:100%;height:auto}
+.phones figcaption{font-size:14px;color:var(--soft);margin-top:8px}

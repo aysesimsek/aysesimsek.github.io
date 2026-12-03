@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heatcast case study</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav aria-label="Site"><div class="wrap">
+  <a class="home" href="../index.html">Ayşe Şimşek</a>
+  <a href="../index.html#work">Work</a>
+  <a href="../index.html#research">Research</a>
+  <a href="../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <p class="muted" style="margin-bottom:10px">Case study · Applied ML</p>
+      <h1>Heatcast: forecasting heat pump demand for homes the model has never seen</h1>
+      <p class="lede" style="margin-top:18px">A homeowner types a postcode and a few facts about their house. Heatcast tells them how much electricity a heat pump would use there tomorrow, with a likely range and the cost on each tariff. I led the modelling, the evaluation framework, the forecast service and the app.</p>
+      <div class="links">
+        <a class="btn main" href="https://heatcast-88ba4.web.app">Open the live app</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>Role</b><span>Applied ML Research Engineer. Led modelling, evaluation, deployment and the app</span></div>
+      <div><b>Team</b><span>Data collection and exploratory analysis by project colleagues</span></div>
+      <div><b>When</b><span>Jan 2026 to now</span></div>
+      <div><b>Where</b><span>Newcastle University, with NNZA</span></div>
+      <div><b>Stack</b><span>Python, LightGBM, PyTorch, NeuralForecast, Chronos-2, FastAPI, Flutter, Firebase</span></div>
+      <div><b>Code</b><span>Private (NNZA fleet data)</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="kpis">
+    <div><div class="n">615</div><div class="l">UK heat pump homes in the modelling fleet</div></div>
+    <div><div class="n">15.6M</div><div class="l">half-hourly readings of demand and weather</div></div>
+    <div><div class="n">18</div><div class="l">model configurations across 5 families, scored on the same homes</div></div>
+    <div><div class="n">−51%</div><div class="l">forecast error within 24 hours of smart meter consent</div></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="two wide-left">
+    <div>
+      <h2>Deployment-honest evaluation</h2>
+      <p>The initial cold-start result was 0.235 kW mean absolute error on homes held out of training. But those test rows still carried lag features computed from each home's own heat meter. A real new user has no heat meter. At deployment those features are empty.</p>
+      <p>So I rebuilt the evaluation to replay the app's exact feature pipeline: postcode-derived facts, the weather forecast, nothing the user could not give us. On 123 unseen homes and 2.89 million rows, the honest error is about 0.32 kW. That became the baseline every model had to beat.</p>
+          </div>
+    <div>
+      <div class="rows-head"><span>Cold-start error, same homes</span><span>MAE, kW</span></div>
+      <div class="rows" id="honest"></div>
+      <p class="cap">Lower is better. Same model, same 123 held-out homes; only the inputs change.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Model comparison across deployment phases</h2>
+  <p class="lede muted" style="margin-bottom:28px">I framed deployment as phases. On day 0 we only know the postcode and the house. From day 1, with smart meter consent, we see the home's own electricity history.</p>
+  <div class="two">
+    <div>
+      <h3 style="margin-bottom:6px">Day 0: no meter data</h3>
+      <div class="rows-head"><span>Model</span><span>MAE, kW</span></div>
+      <div class="rows" id="p0"></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:6px">Day 1 onward: smart meter history</h3>
+      <div class="rows-head"><span>Model</span><span>MAE, kW</span></div>
+      <div class="rows" id="p1"></div>
+    </div>
+  </div>
+  <p class="cap">Lower is better. All rows scored on the same 123 cold-start homes over the full timeline.</p>
+  <div class="two" style="margin-top:28px">
+    <div class="note"><b>Gradient boosting wins day 0.</b> Sequence models and the Chronos-2 foundation model are close to blind without the home's own past, and fine-tuning Chronos-2 did not change that.</div>
+    <div class="note"><b>Day 1 is a tie with a difference.</b> LightGBM and TFT score about the same, but TFT gives calibrated 10 to 90% bands (80% coverage of 0.799), so the app can show a likely range.</div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>What I built</h2>
+      <ol class="steps">
+        <li><b>Data pipeline</b>Built on data collected by the project team: filtered 729 system records to 615 usable homes; joined postcode climate data and weather; split into in-system and never-seen homes.</li>
+        <li><b>Features a homeowner can give</b>54 features: weather, heating degree days, building facts and location compressed from 22 climate variables to 3 with UMAP, at no accuracy cost.</li>
+        <li><b>143 LightGBM ablations</b>To find which inputs matter with and without heat telemetry.</li>
+        <li><b>A KNN-conditioned diffusion model</b>A 6M-parameter 1D U-Net that retrieves the five most similar homes' real demand curves and generates 100 possible days, giving a full range rather than one line.</li>
+        <li><b>A phase router in production</b>LightGBM on day 0, TFT from day 1: one if-statement at the prediction endpoint.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>The app</h2>
+      <p>A Flutter web app over a FastAPI forecast service. Every number on screen is labelled for what it is: a forecast for a home like yours, a measured average over the research cohort, or an assumption the user can edit.</p>
+      <ol class="steps">
+        <li><b>Simulate tomorrow</b>Daily kWh with a likely range, the half-hourly curve, and the cheap and peak hours on live Octopus Agile and Cosy rates for the user's region.</li>
+        <li><b>Choose a tariff</b>With no meter data, the app's pick matched the cheapest of five tariffs for 82 of 100 test homes, against 65 for always choosing Agile. On Agile, 86 to 98% of similar homes paid less than with gas.</li>
+        <li><b>Check against your meter</b>Compare a real day's reading with what a similar home would use, and compute the heat pump's efficiency from two real readings.</li>
+        <li><b>Graceful fallback</b>If the forecast service is unavailable, the app shows one real stored forecast day and labels it clearly.</li>
+      </ol>
+      <div class="links"><a class="btn main" href="https://heatcast-88ba4.web.app">Try it: postcode DE1 2AB</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h3 style="margin-bottom:14px">From postcode to forecast in three steps</h3>
+  <p class="muted small" style="margin-top:-6px">Real screens from the live app, postcode DE1 2AB.</p>
+  <div class="phones" tabindex="0" aria-label="Screens of the Heatcast app">
+    <figure><img src="../img/heatcast/app_welcome.jpg" alt="Welcome screen: about 20 kWh and about 3 pounds for a day like tomorrow" width="400" height="860" loading="lazy"><figcaption>A day like tomorrow, before you type anything</figcaption></figure>
+    <figure><img src="../img/heatcast/app_postcode.jpg" alt="Postcode entry" width="400" height="860" loading="lazy"><figcaption>Postcode, for local weather only</figcaption></figure>
+    <figure><img src="../img/heatcast/app_home.jpg" alt="Floor area slider and property type" width="400" height="860" loading="lazy"><figcaption>Size and property type</figcaption></figure>
+    <figure><img src="../img/heatcast/app_hub.jpg" alt="Home screen: about 11 kWh tomorrow, likely 6 to 17, and a simulated week" width="400" height="860" loading="lazy"><figcaption>Tomorrow and the week ahead, with a likely range</figcaption></figure>
+    <figure><img src="../img/heatcast/app_day.jpg" alt="Half-hourly simulated demand curve with a shaded likely range" width="400" height="860" loading="lazy"><figcaption>The half-hourly curve and its range</figcaption></figure>
+    <figure><img src="../img/heatcast/app_week.jpg" alt="Seven daily bars with likely ranges" width="400" height="860" loading="lazy"><figcaption>Rougher further out, and it says so</figcaption></figure>
+    <figure><img src="../img/heatcast/app_tariffs.jpg" alt="Average yearly cost on five tariffs and share of homes cheaper than gas" width="400" height="860" loading="lazy"><figcaption>Tariffs and heat pump against gas</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap narrow">
+  <h2>Negative result: per-home personalisation</h2>
+  <p>I also prototyped phase 2: learning a per-home correction once 30 days of history exist. It did not beat phase 1. The phase 1 models were already strong, and the remaining errors were too small and noisy for a per-home model to learn. It is reported as a negative result and deferred to future work with a larger held-out cohort.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="pager">
+    <a href="../index.html#work"><span>Back to</span><b>All work</b></a>
+    <a href="thesis.html"><span>Next case study</span><b>Seed variability in deep learning</b></a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p style="margin:0">Ayşe Şimşek · asimsek92@gmail.com · <a href="https://www.linkedin.com/in/ayse-simsk">LinkedIn</a> · <a href="https://github.com/aysesimsek">GitHub</a></p>
+</div></footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const render = (id, rows, max) => {
+    const el = document.getElementById(id);
+    const best = Math.min(...rows.map(r => r[1]));
+    el.innerHTML = rows.map(([n, v]) =>
+      `<div class="row${v === best ? ' win' : ''}"><span>${esc(n)}</span><span class="bar"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="v">${v.toFixed(3)}</span></div>`
+    ).join('');
+  };
+  render('honest', [
+    ['Benchmark, uses own heat meter', 0.235],
+    ['App inputs, empty heat lags', 0.405],
+    ['App inputs, median-lookup heat', 0.322]
+  ], 0.45);
+  const honest = document.querySelectorAll('#honest .row');
+  honest.forEach(r => r.classList.remove('win'));
+  honest[2].classList.add('win');
+  render('p0', [
+    ['LightGBM, median-lookup', 0.322],
+    ['KNN diffusion', 0.333],
+    ['LightGBM, no heat inputs', 0.338],
+    ['Linear baseline', 0.375],
+    ['TFT, masked training', 0.419],
+    ['NHITS', 0.425],
+    ['TFT', 0.439],
+    ['Chronos-2', 0.441]
+  ], 0.45);
+  render('p1', [
+    ['LightGBM, meter lags', 0.193],
+    ['TFT', 0.198],
+    ['TFT, masked training', 0.201],
+    ['NHITS', 0.235],
+    ['Chronos-2, fine-tuned', 0.239],
+    ['Chronos-2, zero-shot', 0.280],
+    ['KNN diffusion + history', 0.335]
+  ], 0.45);
+}
+</script>
+</body>
+</html>
