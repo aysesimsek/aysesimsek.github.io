@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayşe Şimşek Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../night.css">
+<style>
+.piece.gantt{height:clamp(330px,30vw,400px)}
+.roles{border-top:1px solid var(--line);margin-top:10px}
+.role{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,300px);gap:10px 36px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start;text-decoration:none;color:var(--ink);transition:background .3s,padding .3s}
+a.role:hover{background:rgba(255,91,58,.05);padding-left:14px;color:var(--ink)}
+.role .d{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--red);font-size:17px;line-height:1.3}
+.role h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.1;margin:0 0 4px}
+.role .org{color:var(--soft);font-size:15px;margin-bottom:10px}
+.role p{color:var(--soft);margin:0}
+.role .q{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:19px;line-height:1.3;color:var(--ink)}
+.role .q cite{display:block;font:13px "Schibsted Grotesk",system-ui,sans-serif;font-style:normal;color:var(--soft);margin-top:6px}
+.role .go{margin-top:12px}
+.role .tag{display:inline-block;font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:3px}
+@media(max-width:900px){.role{grid-template-columns:minmax(0,1fr)}.role .q{order:3}}
+</style>
+<link rel="stylesheet" href="../flair.css">
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <b><a href="../index.html" style="text-decoration:none;color:inherit;padding:0">Ayşe Şimşek</a></b>
+  <a href="education.html">Education</a>
+  <a href="experience.html" aria-current="page" style="color:var(--ink)">Experience</a>
+  <a href="../papers.html">Papers</a>
+  <a href="../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero-top" style="margin-bottom:30px">
+    <div><h1 class="kinetic">Experience.</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">Where the doubt started paying rent.</p></div>
+    <div>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:18px">Choose a job you love, and you will never have to work a day in your life.<cite>Attributed to Confucius, who never had to debug a CUDA driver at 2 am.</cite></blockquote>
+      <p class="soft" style="margin:0">Research engineering on real problems: heat pumps, strokes, crowds, classrooms and cyber attacks. Before that, three years writing production software. Click any bar or any role to open the full story.</p>
+    </div>
+  </div>
+  <div class="piece gantt" role="img" aria-label="Timeline of roles from 2017 to today; each bar is one role and links to its story"><canvas id="gantt-c"></canvas></div>
+  <p class="read" id="gantt-read" style="margin-top:12px">Hover a bar to see the role, click it to open the story.</p>
+</div></header>
+
+<section class="band chapter" id="roles"><div class="wrap">
+  <div class="roles">
+
+    <a class="role" href="heatcast.html">
+      <div class="d">Jan 2026 to now</div>
+      <div><h3>Applied ML Research Engineer</h3><div class="org">Newcastle University · UK heat pump load forecasting</div>
+        <p>Cold-start forecasting of half-hourly heat pump demand for homes with no meter history, on 635 monitored systems. Daily R² 0.93 on never-seen homes, the right tariff for 97.5% of households, and Heatcast, a free public app.</p><span class="go">Heatcast</span></div>
+      <div class="q">Winter is coming.<cite>House Stark. Also a heat pump's whole business model.</cite></div>
+    </a>
+
+    <a class="role" href="asklepion.html">
+      <div class="d">May 2024 to Jan 2026</div>
+      <div><h3>AI Research Engineer</h3><div class="org">Asklepion.Health · healthcare AI startup</div>
+        <p>AI for CT neuroimaging and emergency triage with neuroscientists and radiologists. A de-identified cohort of 247 patients, CT-only stroke segmentation at Dice 0.687 on the official AISD test set, and a Vertex AI service answering in about 140 seconds.</p><span class="go">Time is brain</span></div>
+      <div class="q">Everybody lies.<cite>Dr House. Including one stroke in three on CT.</cite></div>
+    </a>
+
+    <a class="role" href="crowdsim.html">
+      <div class="d">Ongoing</div>
+      <div><h3>Can AI see a crowd disaster coming?<span class="tag">Research project</span></h3><div class="org">Generative world models for crowd safety</div>
+        <p>CrowdSim, a crowd simulator where panic is left in the environment like a scent trail, and the plan to grow it into a benchmark, a counterfactual world model and a calibrated early warning for crush density.</p><span class="go">CrowdSim</span></div>
+      <div class="q">Pivot! Pivot! Pivot!<cite>Ross Geller, Friends. Television's most famous crowd flow problem.</cite></div>
+    </a>
+
+    <a class="role" href="equity.html">
+      <div class="d">Feb 2025 to Nov 2025</div>
+      <div><h3>Data Scientist</h3><div class="org">Newcastle University · Student Outcome Equity Analytics</div>
+        <p>Looking for attainment gaps between student groups, with tests that do not assume nice distributions, effect sizes, false discovery control and small-group warnings, and the Inclusive Gap Checker, a web tool for the same job.</p><span class="go">Mind the gap</span></div>
+      <div class="q">If you torture the data long enough, it will confess.<cite>Ronald Coase. Not on our watch.</cite></div>
+    </a>
+
+    <a class="role" href="cyber.html">
+      <div class="d">Jan 2024 to Jan 2025</div>
+      <div><h3>Research Assistant</h3><div class="org">Multi-agent RL for autonomous cyber defence · MoD, University of Kent, Newcastle University</div>
+        <p>Playing Cyber Security Games: an AI attacker and an AI defender learning from each other in PrimAITE, with a symptom-based approach that keeps the attacker incapable of real harm.</p><span class="go">Play Red against Blue</span></div>
+      <div class="q">A strange game. The only winning move is not to play.<cite>WOPR, WarGames. Our agents had to play anyway.</cite></div>
+    </a>
+
+    <a class="role" href="thesis.html">
+      <div class="d">Sep 2021 to Feb 2027</div>
+      <div><h3>PhD Researcher</h3><div class="org">Newcastle University · The structure of stochasticity in deep learning</div>
+        <p>Tens of thousands of trained models to measure what a random seed does to a result, and what to do about it. Viva passed in July 2026.</p><span class="go">The PhD</span></div>
+      <div class="q">Forty-two.<cite>Deep Thought. Also the most popular random seed in machine learning.</cite></div>
+    </a>
+
+    <div class="role">
+      <div class="d">Sep 2021 to Sep 2025</div>
+      <div><h3>Teaching Assistant</h3><div class="org">Newcastle University · School of Computing</div>
+        <p>Labs and support for computing students, and supervision of dissertation students on topics such as fairness in federated learning and the calibration of language models.</p></div>
+      <div class="q">Tell me and I forget. Teach me and I remember. Involve me and I learn.<cite>Usually credited to Benjamin Franklin, who probably never said it either. Every quote has a seed.</cite></div>
+    </div>
+
+    <div class="role">
+      <div class="d">Jan 2017 to Jul 2020</div>
+      <div><h3>Software Developer</h3><div class="org">Insoftpro (2018 to 2020) and Yirmibes (2017 to 2018) · Aydın, Türkiye</div>
+        <p>Three years of building and shipping production software before research. It is why the research ships too: Docker, APIs, deployment on every push.</p></div>
+      <div class="q">It works on my machine.<cite>Every developer, eventually. The reason I now containerise everything.</cite></div>
+    </div>
+
+  </div>
+</div></section>
+
+<footer class="band chapter"><div class="wrap">
+  <p><a class="go" href="../index.html">Back home</a><a class="go" href="education.html">Education</a><a class="go" href="../papers.html">Papers</a></p>
+</div></footer>
+
+<script>
+{
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const C = { ink: css('--ink'), soft: css('--soft'), red: css('--red'), sage: css('--sage'), line: css('--line') };
+  const fit = cv => { const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, W, H }; };
+  const NOW = 2026.92;
+  const R = [
+    ['Software developer', 'Yirmibes and Insoftpro, Aydın', 2017.0, 2020.55, null, C.soft],
+    ['PhD researcher', 'Newcastle University', 2021.72, NOW, 'thesis.html', C.sage],
+    ['Teaching assistant', 'Newcastle University', 2021.72, 2025.7, null, C.soft],
+    ['Cyber defence games', 'Research assistant · MoD, Kent, Newcastle', 2024.0, 2025.05, 'cyber.html', C.red],
+    ['Asklepion', 'AI research engineer · stroke on CT', 2024.37, 2026.05, 'asklepion.html', C.red],
+    ['Student equity', 'Data scientist · Newcastle University', 2025.1, 2025.9, 'equity.html', C.red],
+    ['Heatcast', 'Applied ML research engineer · heat pumps', 2026.0, NOW, 'heatcast.html', C.red]
+  ];
+  const cv = document.getElementById('gantt-c'), read = document.getElementById('gantt-read');
+  let S = fit(cv), hover = -1, t0 = performance.now();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const geo = () => { const { W, H } = S, narrow = W < 620, L = 12, Rr = 14, T = 16, B = H - 34, x0 = 2016.8, x1 = 2027.3; return { narrow, x: v => L + (v - x0) / (x1 - x0) * (W - L - Rr), rowH: (B - T) / R.length, T, B }; };
+  const draw = now => {
+    const { g, W, H } = S, { narrow, x, rowH, T, B } = geo(), grow = still ? 1 : Math.min(1, (now - t0) / 1400);
+    g.clearRect(0, 0, W, H);
+    g.font = '400 11px "Schibsted Grotesk",system-ui'; g.fillStyle = C.soft; g.textAlign = 'center';
+    for (let y = 2017; y <= 2027; y++) { if (narrow && y % 2) continue; g.strokeStyle = 'rgba(236,230,220,.06)'; g.beginPath(); g.moveTo(x(y), T); g.lineTo(x(y), B); g.stroke(); g.fillText(y, x(y), B + 18); }
+    g.setLineDash([3, 4]); g.strokeStyle = 'rgba(236,230,220,.45)'; g.beginPath(); g.moveTo(x(NOW), T - 6); g.lineTo(x(NOW), B); g.stroke(); g.setLineDash([]);
+    R.forEach(([lab, , a, b, link, col], i) => {
+      const y = T + i * rowH + rowH * 0.18, h = rowH * 0.64, xa = x(a), xb = xa + (x(b) - xa) * grow, on = i === hover;
+      g.globalAlpha = on ? 1 : link ? 0.85 : 0.45;
+      g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(xa, y, Math.max(2, xb - xa), h, 4) : g.rect(xa, y, xb - xa, h); g.fill();
+      g.globalAlpha = 1;
+      if (on) { g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke(); }
+      g.font = `${on ? 700 : 500} ${narrow ? 11 : 13}px "Schibsted Grotesk",system-ui`; g.textAlign = 'left';
+      const tw = g.measureText(lab).width, inside = xb - xa > tw + 16;
+      g.fillStyle = inside ? '#0d1517' : C.ink;
+      g.fillText(lab, inside ? xa + 8 : (xa - tw - 8 > 4 ? xa - tw - 8 : xb + 8), y + h / 2 + 4);
+    });
+    g.textAlign = 'right'; g.font = '600 11px "Schibsted Grotesk",system-ui'; g.fillStyle = C.ink; g.fillText('now', x(NOW) - 4, T - 2);
+    return grow < 1;
+  };
+  const anim = now => { if (draw(now)) requestAnimationFrame(anim); };
+  requestAnimationFrame(anim);
+  const at = e => { const b = cv.getBoundingClientRect(), { x, rowH, T } = geo(), mx = e.clientX - b.left, my = e.clientY - b.top, i = Math.floor((my - T) / rowH); if (i < 0 || i >= R.length) return -1; const [, , a, bb] = R[i]; return mx >= x(a) - 6 && mx <= x(bb) + 6 ? i : -1; };
+  cv.addEventListener('pointermove', e => { const i = at(e); if (i !== hover) { hover = i; cv.style.cursor = i >= 0 && R[i][4] ? 'pointer' : 'default'; read.innerHTML = i >= 0 ? `<b>${R[i][0]}.</b> ${R[i][1]}.${R[i][4] ? ' Click to open the story.' : ''}` : 'Hover a bar to see the role, click it to open the story.'; draw(performance.now() + 1e6); } });
+  cv.addEventListener('click', e => { const i = at(e); if (i >= 0 && R[i][4]) location.href = R[i][4]; });
+  new ResizeObserver(() => { S = fit(cv); draw(performance.now() + 1e6); }).observe(cv);
+}
+</script>
+<script src="../flair.js"></script>
+</body>
+</html>

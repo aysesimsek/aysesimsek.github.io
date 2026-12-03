@@ -27,8 +27,8 @@
 
 <nav aria-label="Sections"><div class="wrap">
   <b><a href="../index.html" style="text-decoration:none;color:inherit;padding:0">Ayşe Şimşek</a></b>
-  <a href="#ncl">Newcastle MSc</a>
-  <a href="#deu">Dokuz Eylül MSc</a>
+  <a href="education.html" aria-current="page" style="color:var(--ink)">Education</a>
+  <a href="experience.html">Experience</a>
   <a href="../papers.html">Papers</a>
   <a href="../index.html#contact">Contact</a>
 </div></nav>
@@ -42,16 +42,39 @@
     </div>
   </div>
   <div class="degrees">
-    <a href="thesis.html"><span class="y">2021 to 2027</span><b>PhD, Computing</b><span class="v">Newcastle University. The structure of stochasticity in deep learning.</span></a>
+    <a href="#phd"><span class="y">2021 to 2027</span><b>PhD, Computing</b><span class="v">Newcastle University. The structure of stochasticity in deep learning.</span></a>
     <a href="#ncl"><span class="y">2020 to 2021</span><b>MSc Advanced Computer Science</b><span class="v">Newcastle University, with Distinction. Deep learning on edge devices.</span></a>
     <a href="#deu"><span class="y">2020</span><b>MSc Computer Engineering</b><span class="v">Dokuz Eylül University. A virtual reality physics laboratory.</span></a>
-    <div><span class="y">Earlier</span><b>BSc Computer Engineering</b><span class="v">Dokuz Eylül University, İzmir.</span></div>
+    <a href="#bsc"><span class="y">Earlier</span><b>BSc Computer Engineering</b><span class="v">Dokuz Eylül University, İzmir.</span></a>
   </div>
 </div></header>
 
+<section class="band chapter" id="phd"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. The structure of stochasticity</span><h2>A PhD about rolling the dice</h2></div>
+    <blockquote>God does not play dice. <span class="mine">Neural networks do.</span><cite>Albert Einstein, as popularly quoted. The reply is mine.</cite></blockquote>
+  </div>
+  <p class="paper">PhD in Computing, Newcastle University, 2021 to 2027. Supervised by Dr A. Stephen McGough. Viva passed in July 2026.</p>
+  <div class="body">
+    <div>
+      <p class="lede">Train the same network twice, changing only the random seed, and it can land points apart. Most papers report one run. My PhD measured what hides behind that choice, across tens of thousands of trained models.</p>
+      <p class="soft"><b style="color:var(--ink)">How many seeds are enough?</b> An exact law for the seed budget, and a price list for trustworthy results. <b style="color:var(--ink)">Where do seeds disagree?</b> Correctness follows the image, not the seed. <b style="color:var(--ink)">One run, or many?</b> Augmentation can hurt one model and still make the crowd of models wiser.</p>
+      <p><a class="go" href="thesis.html">Explore the PhD: a Galton board, a river and three games</a></p>
+    </div>
+    <div>
+      <div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><div class="n">31,600</div><div class="l">training runs in the largest study</div></div>
+        <div><div class="n">3</div><div class="l">journal papers in preparation</div></div>
+        <div><div class="n">1</div><div class="l">IEEE BigData paper on how much data is enough</div></div>
+        <div><div class="n">2026</div><div class="l">viva passed</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section class="band chapter" id="ncl"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">I. Less is more</span><h2>An orchestra on a Raspberry Pi</h2></div>
+    <div><span class="num">II. Less is more</span><h2>An orchestra on a Raspberry Pi</h2></div>
     <blockquote>Less is more.<cite>Robert Browning, 1855. Later the motto of modernist architecture, and the Raspberry Pi’s opinion of ResNet-50.</cite></blockquote>
   </div>
   <p class="paper"><i>High Performance and Real-Time Analysis for Human Activity Recognition Models in Edge Datacentres.</i> MSc dissertation, Newcastle University, 2021.</p>
@@ -80,7 +103,7 @@
 
 <section class="band chapter" id="deu"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">II. The language of nature</span><h2>A physics lab you can step into</h2></div>
+    <div><span class="num">III. The language of nature</span><h2>A physics lab you can step into</h2></div>
     <blockquote>The book of nature is written in the language of mathematics.<cite>After Galileo Galilei, The Assayer, 1623. In 1638 he showed that a thrown ball draws a parabola, if you ignore the air. My lab did not ignore the air.</cite></blockquote>
   </div>
   <p class="paper"><i>Solving and Visualizing the Mechanical Problems in Physics by Computer.</i> MSc thesis, Dokuz Eylül University, 2020.</p>
@@ -109,15 +132,29 @@
       </div>
       <p><span class="pill">Unity</span><span class="pill">C#</span><span class="pill">Oculus Rift S</span><span class="pill">Numerical methods</span><span class="pill">Physics education</span></p>
       <div class="side">
-        <h3>Also from this period: a journal paper</h3>
-        <p class="soft" style="margin:0">Can a network tell which programming language a screenshot of code is written in? We compared reading code as an image with a CNN against reading it as text. <i>Comparison of Image-Based and Text-Based Source Code Classification Using Deep Learning</i>, SN Computer Science (Springer), 2020. Second author. <a href="https://doi.org/10.1007/s42979-020-00281-1">Read the paper</a></p>
+        <h3>Also from this period: two journal papers</h3>
+        <p class="soft" style="margin:0">Can a network tell which programming language a screenshot of code is written in (SN Computer Science, 2020)? Can it tell walking from jogging by looking at a picture of an accelerometer signal (Symmetry, 2022)? Both papers turn data into pictures. <a href="pictures.html">Play both guessing games</a></p>
       </div>
     </div>
   </div>
 </div></section>
 
+<section class="band chapter" id="bsc"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">IV. Where it started</span><h2>BSc Computer Engineering</h2></div>
+    <blockquote>Kitaplarımdan.<cite>"From my books", four Turkish pieces in one word. My first paper, in 2016, taught a computer to take sentences like that apart. Turkish is a Lego set.</cite></blockquote>
+  </div>
+  <div class="body">
+    <div>
+      <p class="lede">Dokuz Eylül University, İzmir. Then three years writing production software in Aydın, and a first paper on finding the elements of Turkish sentences, presented in Rome in 2016.</p>
+      <p><a class="go" href="experience.html">The jobs</a><a class="go" href="../papers.html">The papers</a></p>
+    </div>
+    <div></div>
+  </div>
+</div></section>
+
 <footer class="band chapter"><div class="wrap">
-  <p><a class="go" href="../index.html">Back to all work</a><a class="go" href="thesis.html">The PhD</a></p>
+  <p><a class="go" href="../index.html">Back home</a><a class="go" href="experience.html">Experience</a><a class="go" href="../papers.html">Papers</a></p>
 </div></footer>
 
 <script src="education.js"></script>
