@@ -1,6 +1,6 @@
-/* Site-wide background music: an 8-bit jukebox of film and AI classics, all public domain,
-   (all composed before 1929), played live with Web Audio. No audio files.
-   Off until the visitor presses the button; the choice is remembered across pages. */
+/* Site-wide background music: an 8-bit jukebox of film, sci-fi, AI and old-game tunes,
+   public-domain pieces (composed before 1929) plus original tunes, played live with Web Audio. No audio files.
+   On by default (starts on the first tap if the browser holds sound); pausing is remembered across pages. */
 (function () {
   /* Songs: "note:duration" with duration in sixteenth notes, R = rest. */
   var SONGS = [
@@ -16,26 +16,25 @@
       dying: true
     },
     {
-      title: 'Also sprach Zarathustra',
-      by: 'Richard Strauss, 1896',
-      note: 'The sunrise from 2001: A Space Odyssey. Play it whenever a loss curve finally goes down.',
-      bpm: 60,
-      lead: 'C4:12 G4:12 C5:12 E5:4 D#5:20 R:12 C4:12 G4:12 C5:12 D#5:4 E5:20 R:12 ' +
-            'C4:12 G4:12 C5:12 A5:8 B5:8 C6:16 D6:28 R:12',
-      bass: 'C2:2 G1:2',
-      times: 1
+      title: 'Korobeiniki',
+      by: 'Russian folk song, 1860s',
+      note: 'Better known as the Tetris theme (Game Boy, 1989). Speeds up every level. Lines cleared: 0. Papers submitted: several.',
+      bpm: 150,
+      speedup: 1.15,
+      lead: 'E5:4 B4:2 C5:2 D5:4 C5:2 B4:2 A4:4 A4:2 C5:2 E5:4 D5:2 C5:2 B4:6 C5:2 D5:4 E5:4 C5:4 A4:4 A4:8 ' +
+            'R:2 D5:4 F5:2 A5:4 G5:2 F5:2 E5:6 C5:2 E5:4 D5:2 C5:2 B4:4 B4:2 C5:2 D5:4 E5:4 C5:4 A4:4 A4:8',
+      bass: 'E2:2 E3:2 E2:2 E3:2 E2:2 E3:2 E2:2 E3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 G#2:2 G#3:2 G#2:2 G#3:2 E2:2 E3:2 E2:2 E3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 D2:2 D3:2 D2:2 D3:2 D2:2 D3:2 D2:2 D3:2 C2:2 C3:2 C2:2 C3:2 C2:2 C3:2 C2:2 C3:2 G#2:2 G#3:2 G#2:2 G#3:2 E2:2 E3:2 E2:2 E3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2',
+      times: 3
     },
     {
-      title: 'The Blue Danube',
-      by: 'Johann Strauss II, 1866',
-      note: 'Kubrick used it to dock a spaceship. I use it to wait for GPU jobs.',
-      bpm: 160,
-      lead: 'D4:4 D4:4 F#4:4 A4:4 A4:12 R:4 A5:4 A5:4 R:4 F#5:4 F#5:4 ' +
-            'D4:4 D4:4 F#4:4 A4:4 A4:12 R:4 A5:4 A5:4 R:4 G5:4 G5:4 ' +
-            'C#4:4 C#4:4 E4:4 B4:4 B4:12 R:4 B5:4 B5:4 R:4 G5:4 G5:4 ' +
-            'C#4:4 C#4:4 E4:4 B4:4 B4:12 R:4 B5:4 B5:4 R:4 F#5:4 F#5:4 D5:12 R:8',
-      bass: 'D3:4 A3:4 A3:4',
-      times: 1
+      title: 'Fascinating',
+      by: 'an original tune for Mr Spock',
+      note: 'A theremin, a minor key and no unnecessary emotion. Live long and converge.',
+      bpm: 84,
+      voice: 'theremin',
+      lead: 'D4:8 A4:8 G4:4 F4:4 E4:8 F4:4 G4:4 A4:16 R:8 D5:8 C5:4 A4:4 F4:8 G4:8 E4:4 F4:4 D4:24 R:8',
+      bass: 'D2:8 A2:8 F2:8 C3:8',
+      times: 2
     },
     {
       title: 'In the Hall of the Mountain King',
@@ -49,6 +48,17 @@
       times: 4
     },
     {
+      title: 'Bigger on the Inside',
+      by: 'an original tune for the Doctor',
+      note: 'A galloping bass and a wobbly 1960s oscillator. Like a neural network: bigger on the inside.',
+      bpm: 132,
+      voice: 'theremin',
+      lead: 'E5:12 D5:4 C5:8 A4:8 B4:12 G4:4 A4:16 C5:12 D5:4 E5:8 G5:8 F5:12 E5:4 D5:16 ' +
+            'E5:12 D5:4 C5:8 A4:8 B4:12 G4:4 A4:8 E4:8 C5:12 D5:4 E5:8 B4:8 A4:24 R:8',
+      bass: 'A2:1 A2:1 C3:2 A2:1 A2:1 E3:2',
+      times: 2
+    },
+    {
       title: 'Ride of the Valkyries',
       by: 'Wagner, 1870',
       note: 'The helicopters in Apocalypse Now. Also the soundtrack of every paper deadline.',
@@ -59,14 +69,14 @@
       times: 2
     },
     {
-      title: 'The Entertainer',
-      by: 'Scott Joplin, 1902',
-      note: 'The Sting made it a hit again in 1973, seventy years late. Ragtime, for code that finally runs on time.',
-      bpm: 92,
-      lead: 'D4:1 D#4:1 E4:1 C5:2 E4:1 C5:2 E4:1 C5:7 C5:1 D5:1 D#5:1 E5:1 C5:1 D5:1 E5:2 B4:1 D5:2 C5:6 R:2 ' +
-            'D4:1 D#4:1 E4:1 C5:2 E4:1 C5:2 E4:1 C5:7 A4:1 G4:1 F#4:1 A4:1 C5:1 E5:2 D5:1 C5:1 A4:1 D5:6 R:2',
-      bass: 'C3:2 G3:2 E3:2 G3:2',
-      times: 2
+      title: 'Insert Coin',
+      by: 'an original arcade loop',
+      note: 'For the arcade cabinets of the 80s. Game over is just early stopping.',
+      bpm: 140,
+      lead: 'C5:2 E5:2 G5:2 C6:2 B5:2 G5:2 E5:2 G5:2 A5:2 F5:2 D5:2 F5:2 G5:4 R:4 ' +
+            'C5:2 E5:2 G5:2 C6:2 D6:2 C6:2 B5:2 A5:2 G5:2 E5:2 F5:2 D5:2 C5:8',
+      bass: 'C3:2 C4:2 C3:2 C4:2 C3:2 C4:2 C3:2 C4:2 F2:2 F3:2 F2:2 F3:2 G2:2 G3:2 G2:2 G3:2',
+      times: 3
     }
   ];
 
@@ -111,7 +121,7 @@
   box.innerHTML =
     '<div class="cap" aria-live="polite"></div>' +
     '<div class="row"><button type="button" class="skip" hidden aria-label="Next song" title="Next song">&#9197;</button>' +
-    '<button type="button" class="tog" aria-pressed="false" title="An 8-bit jukebox of film and AI classics, all public domain"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Play music</span></button></div>';
+    '<button type="button" class="tog" aria-pressed="false" title="An 8-bit jukebox of film, sci-fi, AI and old-game tunes"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Play music</span></button></div>';
   document.body.appendChild(box);
   var tog = box.querySelector('.tog'), skip = box.querySelector('.skip'), lbl = box.querySelector('.lbl'), cap = box.querySelector('.cap');
   var capTimer;
@@ -142,11 +152,22 @@
     return true;
   }
 
-  function blip(m, t, dur, type, vol, cents) {
+  function blip(m, t, dur, type, vol, cents, theremin) {
     var o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type;
     o.frequency.value = hz(m);
     if (cents) o.detune.value = cents;
+    if (theremin) {
+      o.frequency.setValueAtTime(hz(m - 1), t);
+      o.frequency.exponentialRampToValueAtTime(hz(m), t + 0.09);
+      var lfo = ctx.createOscillator(), lg = ctx.createGain();
+      lfo.frequency.value = 5.5;
+      lg.gain.value = 28;
+      lfo.connect(lg);
+      lg.connect(o.detune);
+      lfo.start(t);
+      lfo.stop(t + dur + 0.1);
+    }
     var len = Math.max(0.05, dur * 0.85);
     g.gain.setValueAtTime(0.0001, t);
     g.gain.linearRampToValueAtTime(vol, t + 0.008);
@@ -180,7 +201,10 @@
     while (tLead < ahead && li < song.l.length) {
       k = dying ? li / song.l.length : 0;
       var n = song.l[li++], d = n[1] * step * (1 + 1.6 * k * k);
-      if (n[0] !== null) blip(n[0], tLead, d, 'square', 0.07, -900 * k * k);
+      if (n[0] !== null) {
+        if (song.voice === 'theremin') blip(n[0], tLead, d, 'sine', 0.16, 0, true);
+        else blip(n[0], tLead, d, 'square', 0.07, -900 * k * k);
+      }
       tLead += d;
     }
     while (song.b.length && tBass < ahead && tBass < tLead - 0.001) {
