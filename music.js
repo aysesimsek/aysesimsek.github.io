@@ -16,6 +16,15 @@
       dying: true
     },
     {
+      title: 'Mars, the Bringer of War',
+      by: 'Gustav Holst, 1914',
+      note: 'The grandfather of every space-villain march in sci-fi cinema. In 5/4, because the Empire never counts in fours.',
+      bpm: 100,
+      lead: 'G3:1.3333 G3:1.3333 G3:1.3333 G3:4 G3:4 G3:2 G3:2 G3:4 G3:1.3333 G3:1.3333 G3:1.3333 G3:4 G3:4 G3:2 G3:2 G3:4 G3:1.3333 G3:1.3333 G3:1.3333 G3:4 G3:4 G3:2 G3:2 G3:4 G3:1.3333 G3:1.3333 G3:1.3333 G3:4 G3:4 G3:2 G3:2 G3:4 G#3:1.3333 G#3:1.3333 G#3:1.3333 G#3:4 G#3:4 G#3:2 G#3:2 G#3:4 G#3:1.3333 G#3:1.3333 G#3:1.3333 G#3:4 G#3:4 G#3:2 G#3:2 G#3:4 G3:1.3333 G3:1.3333 G3:1.3333 G3:4 G3:4 G3:2 G3:2 G3:4 G3:1.3333 G3:1.3333 G3:1.3333 G3:4 G3:4 G3:2 G3:2 G3:4 G3:20 R:8',
+      bass: 'G2:20 G2:20 G2:20 G2:20 G#2:20 G#2:20 G2:20 G2:20 G2:28',
+      times: 1
+    },
+    {
       title: 'Korobeiniki',
       by: 'Russian folk song, 1860s',
       note: 'Better known as the Tetris theme (Game Boy, 1989). Speeds up every level. Lines cleared: 0. Papers submitted: several.',
@@ -25,6 +34,15 @@
             'R:2 D5:4 F5:2 A5:4 G5:2 F5:2 E5:6 C5:2 E5:4 D5:2 C5:2 B4:4 B4:2 C5:2 D5:4 E5:4 C5:4 A4:4 A4:8',
       bass: 'E2:2 E3:2 E2:2 E3:2 E2:2 E3:2 E2:2 E3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 G#2:2 G#3:2 G#2:2 G#3:2 E2:2 E3:2 E2:2 E3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 D2:2 D3:2 D2:2 D3:2 D2:2 D3:2 D2:2 D3:2 C2:2 C3:2 C2:2 C3:2 C2:2 C3:2 C2:2 C3:2 G#2:2 G#3:2 G#2:2 G#3:2 E2:2 E3:2 E2:2 E3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2 A2:2 A3:2',
       times: 3
+    },
+    {
+      title: 'William Tell Overture',
+      by: 'Rossini, 1829',
+      note: 'Every cartoon chase scene ever made. Also how fast I left the room after my viva.',
+      bpm: 152,
+      lead: 'G4:1 G4:1 G4:2 G4:1 G4:1 G4:2 G4:1 G4:1 C5:2 D5:2 E5:2 G4:1 G4:1 G4:2 G4:1 G4:1 G4:2 G4:1 G4:1 C5:2 E5:2 D5:2 B4:2 G4:2 G4:1 G4:1 G4:2 G4:1 G4:1 G4:2 G4:1 G4:1 C5:2 D5:2 E5:2 E5:1 E5:1 E5:2 D5:1 D5:1 D5:2 C5:4 G4:4 C5:4 R:4',
+      bass: 'C3:2 G2:2',
+      times: 2
     },
     {
       title: 'Fascinating',
@@ -46,6 +64,16 @@
             'B3:2 C#4:2 D4:2 E4:2 F#4:2 D4:2 F#4:2 B4:2 A4:2 F#4:2 D4:2 F#4:2 A4:8',
       bass: 'B2:4 F#2:4',
       times: 4
+    },
+    {
+      title: 'Can-Can',
+      by: 'Offenbach, 1858',
+      note: 'Cartoon characters have kicked their legs to this for a century. So do I when a model finally beats the baseline.',
+      bpm: 150,
+      lead: 'C5:4 D5:2 F5:2 E5:2 D5:2 G5:4 G5:4 G5:2 A5:2 E5:2 F5:2 D5:4 D5:4 D5:2 F5:2 E5:2 D5:2 C5:2 C6:2 B5:2 A5:2 G5:2 F5:2 E5:2 D5:2 ' +
+            'C5:4 D5:2 F5:2 E5:2 D5:2 G5:4 G5:4 G5:2 A5:2 E5:2 F5:2 D5:4 D5:4 D5:2 G5:2 E5:2 D5:2 C5:8 R:4',
+      bass: 'C3:2 G3:2 C3:2 G3:2 G2:2 D3:2 G2:2 D3:2',
+      times: 2
     },
     {
       title: 'Bigger on the Inside',
@@ -274,6 +302,7 @@
     if (ctx && ctx.state !== 'running') {
       blocked = true;
       lbl.textContent = 'Music on, tap anywhere';
+      skip.hidden = true;
       cap.classList.remove('on');
       var wake = function () {
         ctx.resume();
@@ -283,7 +312,7 @@
         if (!blocked) return;
         blocked = false;
         ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { removeEventListener(ev, wake, true); });
-        if (playing) { lbl.textContent = song.title; caption('<b>' + song.title + '</b>, ' + song.by + '.<br>' + song.note); }
+        if (playing) { skip.hidden = false; lbl.textContent = song.title; caption('<b>' + song.title + '</b>, ' + song.by + '.<br>' + song.note); }
       };
       ctx.resume().then(unblock);
       ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { addEventListener(ev, wake, true); });

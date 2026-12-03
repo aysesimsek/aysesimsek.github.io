@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- og -->
+<meta name="description" content="Off the clock: racket sports, snowboarding and the gym, narrated by a robot with a die for a head.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hobbies · Ayse SIMSEK">
+<meta property="og:description" content="Off the clock: racket sports, snowboarding and the gym, narrated by a robot with a die for a head.">
+<meta property="og:url" content="https://aysesimsek.github.io/hobbies.html">
+<meta property="og:image" content="https://aysesimsek.github.io/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1517">
+<!-- /og -->
+<title>Hobbies · Ayse SIMSEK</title>
+<link rel="icon" href="/favicon.svg?v=20261203210347" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="night.css?v=20261203210347">
+<style>
+.bot-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.bubble{position:relative;max-width:360px;min-height:72px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-family:"Fraunces",Georgia,serif;font-size:clamp(18px,1.6vw,21px);line-height:1.35;color:var(--ink);transition:border-color .3s}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:16px;height:16px;background:var(--bg2);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.bubble.pop{border-color:var(--red)}
+.bot{width:min(240px,60vw);height:auto;cursor:pointer;overflow:visible}
+.bot:focus{outline:none}
+.bot:focus-visible{outline:2px solid var(--red);outline-offset:6px;border-radius:12px}
+.bot .head{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bot.roll .head{transform:rotate(360deg) scale(1.08)}
+.bot .wave{transform-box:fill-box;transform-origin:0% 100%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-22deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-16deg)}}
+.bot .blink{animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{opacity:1}96%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.bot .wave,.bot .blink{animation:none}.bot .head{transition:none}}
+.bot-name{font-size:13px;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
+.hobbies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hob{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.hob:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--red)}
+.hob svg{width:64px;height:64px;color:var(--sage)}
+.hob:hover svg{color:var(--red)}
+.hob b{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:28px;line-height:1.1}
+.hob .st{align-self:flex-start;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--soft)}
+.hob .st.on{color:var(--red);border-color:var(--red)}
+.hob .t{font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--red);font-size:18px;line-height:1.3}
+.hob p{margin:0;color:var(--soft);font-size:15px}
+.shelf{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:0 10px;border-bottom:10px solid #2a3a40;min-height:250px}
+.book{position:relative;width:54px;border-radius:3px 3px 0 0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:12px 0;border:0;font:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.book span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Fraunces",Georgia,serif;font-size:15px;color:#0d1517;white-space:nowrap}
+.book:hover,.book.on{transform:translateY(-14px)}
+.book:hover{background-image:none}
+.shelf-read{min-height:56px;margin-top:20px;font-size:17px}
+.shelf-read b{font-family:"Fraunces",Georgia,serif;font-weight:400;color:var(--ink)}
+@media(max-width:1000px){.hobbies{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.hobbies{grid-template-columns:minmax(0,1fr)}.book{width:44px}}
+</style>
+<link rel="stylesheet" href="flair.css?v=20261203210347">
+</head>
+<body>
+
+<nav aria-label="Site"><div class="wrap">
+  <b><a href="/" style="text-decoration:none;color:inherit;padding:0">Ayse SIMSEK</a></b>
+  <a href="/projects/education.html">Education</a>
+  <a href="/projects/experience.html">Experience</a>
+  <a href="/papers.html">Papers</a>
+  <a href="/hobbies.html" aria-current="page">Hobbies</a>
+  <a href="/#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero-top">
+    <div>
+      <h1 class="kinetic">Off the clock.</h1>
+      <p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">Hyperparameters I tune for fun.</p>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin:36px 0 18px">Don’t Panic.<cite>The cover of The Hitchhiker’s Guide to the Galaxy. Also my approach to every new hobby.</cite></blockquote>
+      <p class="soft" style="margin:0">Models need regularisation and so do researchers. This page is narrated by Unit 42, a robot with a die for a head. Tap it for its opinions, which are random by design.</p>
+    </div>
+    <div class="bot-wrap">
+      <div class="bubble" id="bubble" aria-live="polite">Hello, meatbag. Tap me and I will roll for an opinion.</div>
+      <svg class="bot" id="bot" viewBox="0 0 240 300" role="button" tabindex="0" aria-label="Unit 42, a small robot with a die for a head. Activate to hear a random opinion.">
+        <!-- antenna -->
+        <path d="M120 38 L114 26 L126 18 L118 6" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- head: a die -->
+        <g class="head">
+          <rect x="70" y="38" width="100" height="100" rx="18" fill="#ece6dc" stroke="var(--red)" stroke-width="3"/>
+          <g id="pips" class="blink" fill="#0d1517"></g>
+        </g>
+        <!-- neck -->
+        <rect x="108" y="138" width="24" height="12" fill="#26343a"/>
+        <!-- body -->
+        <rect x="62" y="150" width="116" height="96" rx="14" fill="#1f2d32" stroke="var(--red)" stroke-width="3"/>
+        <rect x="80" y="166" width="80" height="36" rx="5" fill="#0d1517" stroke="#26343a"/>
+        <text id="screen" x="120" y="190" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#8fb3a5">seed 42</text>
+        <circle cx="92" cy="224" r="6" fill="var(--red)"/><circle cx="112" cy="224" r="6" fill="#8fb3a5"/>
+        <rect x="128" y="219" width="34" height="10" rx="5" fill="#26343a"/>
+        <!-- arms -->
+        <path d="M62 172 Q36 196 40 226" fill="none" stroke="#a39d93" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="40" cy="230" r="9" fill="#a39d93"/>
+        <g class="wave"><path d="M178 172 Q204 150 206 120" fill="none" stroke="#a39d93" stroke-width="7" stroke-linecap="round"/><circle cx="206" cy="114" r="9" fill="#a39d93"/></g>
+        <!-- legs -->
+        <rect x="84" y="246" width="18" height="34" rx="6" fill="#26343a"/><rect x="138" y="246" width="18" height="34" rx="6" fill="#26343a"/>
+        <rect x="76" y="278" width="34" height="12" rx="6" fill="#a39d93"/><rect x="130" y="278" width="34" height="12" rx="6" fill="#a39d93"/>
+      </svg>
+      <span class="bot-name">Unit 42 · rolls 1 to 6, opinions unbounded</span>
+    </div>
+  </div>
+</div></header>
+
+<section class="band chapter"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. Training runs</span><h2>Three ways I leave the desk.</h2></div>
+    <blockquote>Do. Or do not. There is no try.<cite>Yoda. Clearly never played a tiebreak.</cite></blockquote>
+  </div>
+  <div class="hobbies">
+    <div class="hob">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><ellipse cx="24" cy="22" rx="14" ry="17" transform="rotate(-35 24 22)"/><path d="M14 14l20 16M12 24l18 -12M20 33l16 -14M34 34l14 14"/><circle cx="50" cy="16" r="6"/></g></svg>
+      <span class="st on">Racket sports</span>
+      <b>Anything with a racket</b>
+      <span class="t">Self-taught: unsupervised learning, with strings attached.</span>
+      <p>Tennis first, and any other game where a ball comes back faster than it left. My serve has a high variance and a promising mean.</p>
+    </div>
+    <div class="hob">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l24 14 32 16"/><rect x="14" y="36" width="40" height="9" rx="4.5" transform="rotate(24 34 40)"/><circle cx="34" cy="14" r="4"/><path d="M34 18l-2 10 6 6M32 28l-8 2M36 22l8-2"/></g></svg>
+      <span class="st on">Snowboarding</span>
+      <b>Snowboarding</b>
+      <span class="t">Gradient descent, performed on an actual gradient.</span>
+      <p>Pick a line, commit, and trust the edge. The loss landscape is white, steep and very honest about mistakes.</p>
+    </div>
+    <div class="hob">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 32h36"/><rect x="8" y="20" width="6" height="24" rx="2"/><rect x="50" y="20" width="6" height="24" rx="2"/><rect x="3" y="25" width="5" height="14" rx="2"/><rect x="56" y="25" width="5" height="14" rx="2"/></g></svg>
+      <span class="st on">The gym</span>
+      <b>The gym</b>
+      <span class="t">Training weights I can actually lift.</span>
+      <p>Progressive overload is a learning-rate schedule with sore legs. Rest days are early stopping.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band chapter"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">II. The training data</span><h2>What I was trained on.</h2></div>
+    <blockquote>So long, and thanks for all the fish.<cite>The dolphins, The Hitchhiker’s Guide to the Galaxy. Pull a spine off the shelf.</cite></blockquote>
+  </div>
+  <div class="shelf" id="shelf"></div>
+  <p class="shelf-read soft" id="shelf-read">Pick a book or a box set. Each one left a gradient somewhere.</p>
+</div></section>
+
+<footer class="band chapter site-foot"><div class="wrap">
+  <div class="foot-row"><div class="foot-links"><a class="go" href="/">Home</a><a class="go" href="/projects/education.html">Education</a><a class="go" href="/projects/experience.html">Experience</a><a class="go" href="/papers.html">Papers</a><a class="go" href="/hobbies.html">Hobbies</a></div><a class="foot-mail" href="mailto:asimsek92@gmail.com">asimsek92@gmail.com</a></div>
+</div></footer>
+
+<script>
+{
+  /* Unit 42: the die head shows a face, and each face picks an opinion */
+  const PIPS = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[28, 28], [50, 50], [72, 72]], 4: [[30, 30], [70, 30], [30, 70], [70, 70]], 5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]], 6: [[30, 26], [70, 26], [30, 50], [70, 50], [30, 74], [70, 74]] };
+  const LINES = [
+    'Bite my shiny metal dice.',
+    'Good news, everyone! She booked a court.',
+    'Shut up and take my gym membership.',
+    'First Law of Robotics: a robot may not allow a human to skip leg day.',
+    'Self-taught tennis is just reinforcement learning with more shouting.',
+    'I am not a hobby. I am a regulariser.',
+    'The answer to life, the universe and everything is 42. The question was "which seed?"',
+    'There is no spoon. There is, however, a protein shaker.',
+    'Statistically, one of these hobbies will converge. My money is on tennis.',
+    'That is what she said. About the backhand.',
+    'Snowboarding: the only place where going downhill is the goal.',
+    'I tried snowboarding once. My centre of mass is a die. It did not go well.',
+    'Different rackets, same overconfidence.'
+  ];
+  const bot = document.getElementById('bot'), pips = document.getElementById('pips'), bubble = document.getElementById('bubble'), screen = document.getElementById('screen');
+  const face = n => { pips.innerHTML = PIPS[n].map(([x, y]) => `<circle cx="${70 + x}" cy="${38 + y}" r="9"/>`).join(''); };
+  face(2);
+  let last = -1, busy = false;
+  const roll = () => {
+    if (busy) return; busy = true;
+    window.reseedTitle && window.reseedTitle();
+    bot.classList.add('roll');
+    let k = 0;
+    const spin = setInterval(() => { face(1 + Math.floor(Math.random() * 6)); if (++k > 6) clearInterval(spin); }, 80);
+    setTimeout(() => {
+      const n = 1 + Math.floor(Math.random() * 6);
+      face(n);
+      let i; do { i = Math.floor(Math.random() * LINES.length); } while (i === last);
+      last = i;
+      bubble.textContent = LINES[i];
+      screen.textContent = 'seed ' + (1 + Math.floor(Math.random() * 99998));
+      bubble.classList.add('pop'); setTimeout(() => bubble.classList.remove('pop'), 500);
+      bot.classList.remove('roll'); busy = false;
+    }, 650);
+  };
+  bot.addEventListener('click', roll);
+  bot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); roll(); } });
+
+  /* The shelf */
+  const BOOKS = [
+    ['Star Wars', '#ff5b3a', 236, 'A farm kid learns that the noisy signal was the Force all along. Also: never trust a 1-in-3,720 asteroid field estimate.'],
+    ['The Lord of the Rings', '#c9a76a', 250, 'One ring to rule them all. One seed to rule them all, if your paper only reports one run.'],
+    ["Hitchhiker's Guide", '#8fb3a5', 244, 'A computer ran for 7.5 million years and answered 42. Nobody asked for the confidence interval.'],
+    ['I, Robot', '#a39d93', 214, 'Asimov wrote three laws for robots and a whole book about how they go wrong. The original AI safety paper.'],
+    ['Asimov, the rest', '#6f8c82', 196, 'Foundation is psychohistory: forecasting a whole galaxy with error bars. Basically Heatcast, with more empires.'],
+    ['The Matrix', '#4f9e6a', 228, 'Red pill or blue pill is a binary classifier with very high stakes. I would ask for a third seed.'],
+    ['The Office', '#d9d3c7', 206, 'Dwight would have a spreadsheet for every hobby on this page. Michael would have a quote for each, wrongly attributed.'],
+    ['Futurama', '#e0884f', 222, 'The reason this page has a robot narrator. Unit 42 denies any resemblance to anyone in particular.']
+  ];
+  const shelf = document.getElementById('shelf'), read = document.getElementById('shelf-read');
+  BOOKS.forEach(([t, c, h, line]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'book'; b.style.background = c; b.style.height = h + 'px';
+    b.innerHTML = `<span>${t}</span>`;
+    b.setAttribute('aria-label', t);
+    b.title = t;
+    const show = () => { shelf.querySelectorAll('.book').forEach(x => x.classList.toggle('on', x === b)); read.innerHTML = `<b>${t}.</b> ${line}`; };
+    b.addEventListener('click', show); b.addEventListener('mouseenter', show); b.addEventListener('focus', show);
+    shelf.appendChild(b);
+  });
+}
+</script>
+<script src="flair.js?v=20261203210347"></script>
+<script src="/music.js?v=20261203230500"></script>
+</body>
+</html>
