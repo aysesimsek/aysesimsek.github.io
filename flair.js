@@ -99,23 +99,98 @@
   }
 }
 
-/* Easter eggs: type 42, or "seed" */
+/* Easter eggs: typed anywhere, or in the terminal on the home page */
 {
-  let buf = '', t = null;
-  const eggs = {
-    '42': 'Don’t panic. But seed 42 is not a strategy.',
-    'seed': 'Rerolling the universe... it is still 0.3 points better. Probably noise.',
-    'phd': 'Permanent head damage, now with minor corrections.'
-  };
-  const toast = msg => {
+  const EGGS = ['42', 'seed', 'winter', 'panic', 'phd', 'coffee', 'sudo'];
+  let buf = '', tt = null;
+  const found = () => { try { return new Set(JSON.parse(localStorage.getItem('eggs') || '[]')); } catch (e) { return new Set(); } };
+  const mark = k => { const f = found(); f.add(k); try { localStorage.setItem('eggs', JSON.stringify([...f])); } catch (e) {} return f.size; };
+  const toast = (msg, k) => {
     let el = document.querySelector('.toast');
     if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-    el.textContent = msg; el.classList.add('in'); clearTimeout(t); t = setTimeout(() => el.classList.remove('in'), 3600);
+    const n = k ? mark(k) : 0;
+    el.innerHTML = msg + (k ? `<small>Secret ${n} of ${EGGS.length} found</small>` : '');
+    el.classList.add('in'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('in'), 4200);
     window.reseedTitle && window.reseedTitle();
   };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const overlay = (ms, frame) => {
+    if (still) return;
+    const c = document.createElement('canvas'); c.className = 'egg-layer'; document.body.appendChild(c);
+    const d = devicePixelRatio || 1, W = innerWidth, H = innerHeight; c.width = W * d; c.height = H * d;
+    const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+    const t0 = performance.now();
+    const go = now => { const t = now - t0; g.clearRect(0, 0, W, H); frame(g, W, H, t); if (t < ms) requestAnimationFrame(go); else c.remove(); };
+    requestAnimationFrame(go);
+  };
+  const pip = (g, x, y, s, n, red) => {
+    g.fillStyle = red ? '#ff5b3a' : 'rgba(13,21,23,.92)'; g.strokeStyle = red ? '#ff5b3a' : 'rgba(236,230,220,.8)'; g.lineWidth = 1.5;
+    g.beginPath(); g.roundRect ? g.roundRect(-s / 2, -s / 2, s, s, s * 0.22) : g.rect(-s / 2, -s / 2, s, s); g.fill(); g.stroke();
+    const P = { 2: [[-1, -1], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]] }[n];
+    g.fillStyle = red ? '#120a08' : '#ece6dc'; P.forEach(([a, b]) => { g.beginPath(); g.arc(a * s * 0.24, b * s * 0.24, s * 0.08, 0, 6.29); g.fill(); });
+  };
+  const ACT = {
+    '42': () => {
+      const D = Array.from({ length: 42 }, (_, i) => ({ x: Math.random() * innerWidth, y: -40 - Math.random() * 400, vx: (Math.random() - 0.5) * 3, vy: 0, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, n: i % 2 ? 2 : 4, red: i % 7 === 0, s: 18 + Math.random() * 14 }));
+      overlay(5200, (g, W, H, t) => { D.forEach(d => { d.vy += 0.35; d.x += d.vx; d.y += d.vy; d.r += d.vr; if (d.y > H - d.s / 2) { d.y = H - d.s / 2; d.vy *= -0.45; d.vx *= 0.8; d.vr *= 0.6; } g.save(); g.globalAlpha = t > 4200 ? Math.max(0, 1 - (t - 4200) / 1000) : 1; g.translate(d.x, d.y); g.rotate(d.r); pip(g, 0, 0, d.s, d.n, d.red); g.restore(); }); });
+      return 'Don’t panic. 42 dice, every one a 4 or a 2. Still not a valid seed strategy.';
+    },
+    'seed': () => {
+      const h = Math.floor(Math.random() * 360), sd = Math.floor(Math.random() * 99999);
+      document.documentElement.style.setProperty('--red', `hsl(${h} 95% 62%)`);
+      return `Universe re-seeded with seed ${sd}. Same site, different run. Refresh to go back to the original.`;
+    },
+    'winter': () => {
+      const F = Array.from({ length: 160 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * -innerHeight, r: 1 + Math.random() * 2.6, v: 0.6 + Math.random() * 1.4, ph: Math.random() * 6 }));
+      overlay(7000, (g, W, H, t) => { F.forEach(f => { f.y += f.v; f.x += Math.sin(t / 700 + f.ph) * 0.6; if (f.y > H) f.y = -5; g.globalAlpha = t > 6000 ? 1 - (t - 6000) / 1000 : 0.85; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.29); g.fillStyle = '#ece6dc'; g.fill(); }); g.globalAlpha = 1; });
+      return 'Winter is coming. Heat pump demand forecast: up, with a likely range.';
+    },
+    'panic': () => {
+      const cx = innerWidth / 2, cy = innerHeight / 2, A = Array.from({ length: 140 }, () => { const a = Math.random() * 6.28, r = Math.random() * 60; return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, vx: 0, vy: 0, red: Math.random() < 0.15 }; });
+      overlay(5200, (g, W, H, t) => { A.forEach(p => { const ex = p.x < cx ? 0 : W, dx = ex - p.x, dy = H / 2 - p.y, d = Math.hypot(dx, dy) || 1; p.vx += dx / d * 0.25 + (Math.random() - 0.5) * 0.6; p.vy += dy / d * 0.08 + (Math.random() - 0.5) * 0.6; p.vx *= 0.94; p.vy *= 0.94; p.x += p.vx; p.y += p.vy; g.globalAlpha = t > 4400 ? 1 - (t - 4400) / 800 : 1; g.beginPath(); g.arc(p.x, p.y, 3.2, 0, 6.29); g.fillStyle = p.red ? '#ff5b3a' : '#ece6dc'; g.fill(); }); g.globalAlpha = 1; });
+      return 'Please walk calmly to the nearest exit. Faster is slower.';
+    },
+    'phd': () => {
+      const C = Array.from({ length: 36 }, () => ({ x: innerWidth * (0.2 + Math.random() * 0.6), y: innerHeight + 20, vx: (Math.random() - 0.5) * 6, vy: -12 - Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.25 }));
+      overlay(4600, (g, W, H, t) => { C.forEach(c => { c.vy += 0.3; c.x += c.vx; c.y += c.vy; c.r += c.vr; g.save(); g.translate(c.x, c.y); g.rotate(c.r); g.globalAlpha = t > 3800 ? 1 - (t - 3800) / 800 : 1; g.fillStyle = '#ece6dc'; g.beginPath(); g.moveTo(-16, 0); g.lineTo(0, -7); g.lineTo(16, 0); g.lineTo(0, 7); g.closePath(); g.fill(); g.fillStyle = '#26343a'; g.fillRect(-8, 2, 16, 8); g.strokeStyle = '#ff5b3a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, 0); g.lineTo(12, 10); g.stroke(); g.restore(); }); });
+      return 'Permanent head damage, now with minor corrections.';
+    },
+    'coffee': () => 'Error 418: I’m a teapot. Try çay instead.',
+    'sudo': () => 'Nice try. You do not have root on this portfolio. You do have my email.'
+  };
+  window.__egg = k => { if (ACT[k]) { toast(ACT[k](), k); return true; } return false; };
   addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
-    buf = (buf + e.key.toLowerCase()).slice(-8);
-    for (const k in eggs) if (buf.endsWith(k)) { toast(eggs[k]); buf = ''; }
+    if (e.key.length !== 1) return;
+    buf = (buf + e.key.toLowerCase()).slice(-10);
+    for (const k of EGGS) if (buf.endsWith(k)) { window.__egg(k); buf = ''; break; }
   });
+
+  /* The terminal */
+  const term = document.getElementById('term');
+  if (term) {
+    const out = term.querySelector('.tout'), inp = term.querySelector('input');
+    const print = h => { const d = document.createElement('div'); d.innerHTML = h; out.appendChild(d); while (out.children.length > 9) out.firstChild.remove(); out.scrollTop = out.scrollHeight; };
+    const esc = x => x.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const PAGES = { education: 'projects/education.html', experience: 'projects/experience.html', papers: 'papers.html', heatcast: 'projects/heatcast.html', asklepion: 'projects/asklepion.html', crowdsim: 'projects/crowdsim.html', phd: 'projects/thesis.html' };
+    const CMD = {
+      help: () => 'Try: <b>whoami</b>, <b>ls</b>, <b>cd</b> &lt;place&gt;, <b>contact</b>, <b>hint</b>, <b>clear</b>. Some commands are not on this list.',
+      whoami: () => 'Ayse SIMSEK. ML researcher and engineer. Teaches machines to say “I’m not sure”. Based in Istanbul.',
+      ls: () => 'education/  experience/  papers/  heatcast/  asklepion/  crowdsim/  phd/',
+      contact: () => 'asimsek92@gmail.com. Or type <b>sudo hire ayse</b>.',
+      hint: () => { const left = EGGS.filter(k => !found().has(k)); const H = { '42': 'the answer to everything', seed: 'what every training run starts from', winter: 'what is coming, according to House Stark', panic: 'what you should not do in a crowd', phd: 'three letters, six years', coffee: 'what fuels a PhD, in HTTP terms', sudo: 'the command that grants everything, almost' }; return left.length ? `A hint: ${H[left[0]]}. ${left.length} secrets left.` : 'You found them all. Email me; you clearly read things to the end.'; },
+      clear: () => { out.innerHTML = ''; return null; }
+    };
+    inp.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const raw = inp.value.trim(), v = raw.toLowerCase(); inp.value = ''; if (!raw) return;
+      print(`<span class="pr">$</span> ${esc(raw)}`);
+      if (v === 'sudo hire ayse') { print('Permission granted. Opening your email...'); mark('sudo'); setTimeout(() => { location.href = 'mailto:asimsek92@gmail.com?subject=Hello%20Ayse'; }, 700); return; }
+      if (v.startsWith('cd ')) { const k = v.slice(3).replace(/\/$/, ''); if (PAGES[k]) { print(`Entering ${k}...`); setTimeout(() => { location.href = PAGES[k]; }, 500); } else print(`cd: ${esc(k)}: no such place. Try <b>ls</b>.`); return; }
+      if (CMD[v]) { const r = CMD[v](); if (r) print(r); return; }
+      if (window.__egg(v)) { print('<span class="hot">Something happened.</span>'); return; }
+      print(`${esc(v.split(' ')[0])}: command not found. Not everything that counts can be counted, but <b>help</b> can.`);
+    });
+    term.addEventListener('click', () => inp.focus());
+  }
 }

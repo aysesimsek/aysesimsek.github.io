@@ -31,3 +31,17 @@ button:active{transform:scale(.97)}
 h1,h2{cursor:default}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--bg2);border:1px solid var(--red);color:var(--ink);font:500 15px "Schibsted Grotesk",system-ui,sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.5);opacity:0;transition:opacity .35s,transform .35s;z-index:40;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
 .toast.in{opacity:1;transform:translate(-50%,0)}
+.toast small{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.egg-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:35}
+.term{grid-column:1/-1;margin-top:26px;background:#0a1113;border:1px solid var(--line);border-radius:6px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--soft);overflow:hidden;cursor:text}
+.term .bar{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#26343a}
+.term .bar i:first-child{background:var(--red)}
+.term .bar span{margin-left:8px;font-size:12px}
+.term .tout{padding:12px 14px 0;max-height:220px;overflow:auto}
+.term .tout b{color:var(--ink);font-weight:600}
+.term .pr{color:var(--red)}
+.term .hot{color:var(--red)}
+.term label{display:flex;gap:8px;align-items:center;padding:8px 14px 14px}
+.term label span{color:var(--sage);white-space:nowrap}
+.term input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;caret-color:var(--red)}
