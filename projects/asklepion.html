@@ -3,59 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stroke CT triage</title>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<title>Ayşe Şimşek Stroke on CT</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../night.css">
+<style>
+.scene{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:14px}
+.piece.sq{height:auto;aspect-ratio:1/1;max-width:560px;background:#000;border-radius:4px}
+.piece.tall{height:clamp(380px,40vw,500px)}
+.piece.mid{height:clamp(250px,24vw,300px)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;margin:0}
+.seg button+button{border-left:1px solid var(--line)}
+.pill{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.side{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-top:22px}
+.side h3{margin-bottom:6px}
+#ct-read{min-height:3.2em}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:18px}
+.levels>div{padding:14px 18px 6px 0}
+.levels>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.levels b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:26px}
+.levels span{font-size:14px;color:var(--soft)}
+.levels .hot b{color:var(--red)}
+@media(max-width:620px){.levels{grid-template-columns:1fr 1fr}.levels>div:nth-child(3){border-left:0;padding-left:0}.levels>div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<link rel="stylesheet" href="../flair.css">
 </head>
 <body>
-<nav aria-label="Site"><div class="wrap">
-  <a class="home" href="../index.html">Ayşe Şimşek</a>
-  <a href="../index.html#work">Work</a>
-  <a href="../index.html#research">Research</a>
+
+<nav aria-label="Sections"><div class="wrap">
+  <b><a href="../index.html" style="text-decoration:none;color:inherit;padding:0">Ayşe Şimşek</a></b>
+  <a href="#invisible">Invisible</a>
+  <a href="#glass">Through a glass</a>
+  <a href="#observe">Where to look</a>
   <a href="../index.html#contact">Contact</a>
 </div></nav>
 
 <header class="band"><div class="wrap">
-  <div class="case-head">
+  <div class="hero-top" style="margin-bottom:36px">
+    <div><h1 class="kinetic">Time is brain.</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">Finding a stroke the eye cannot see.</p></div>
     <div>
-      <p class="muted" style="margin-bottom:10px">Case study · Clinical AI</p>
-      <h1>Clinical AI for brain imaging and emergency triage</h1>
-      <p class="lede" style="margin-top:18px">In a stroke, every minute of delay costs brain tissue. The first scan in the emergency room is usually a CT. I worked on models that segment stroke lesions on CT so that emergency teams can triage faster.</p>
-      <div class="links"><a class="btn" href="https://asklepion.health">asklepion.health</a></div>
-    </div>
-    <div class="facts">
-      <div><b>Project</b><span>Healthcare AI startup</span></div>
-      <div><b>When</b><span>May 2024 to Jan 2026</span></div>
-      <div><b>Team</b><span>Engineers working with neuroscientists and radiologists</span></div>
-      <div><b>Stack</b><span>Python, PyTorch, medical image segmentation</span></div>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:18px">Life is short, and Art long; the crisis fleeting; experience perilous, and decision difficult.<cite>Hippocrates, Aphorisms 1.1, translated by Francis Adams, 1849</cite></blockquote>
+      <p class="soft" style="margin:0">Asklepion is a health AI company named after the Greek god of medicine. In its research arm, Asklepion Labs, I work with neuroscientists and radiologists on acute stroke in brain CT: the scan almost every stroke patient gets first, and the one where the damage is hardest to see.</p>
     </div>
   </div>
+  <div class="facts">
+    <div><div class="n">233</div><div class="l">patients with a CT and an MRI of the same stroke</div></div>
+    <div><div class="n">1 in 3</div><div class="l">lesions that are not darker on CT at all</div></div>
+    <div><div class="n">60%</div><div class="l">found in the model's top 3 of 18 brain regions</div></div>
+  </div>
+  <p style="margin-top:22px"><a class="go" href="https://asklepion.health">asklepion.health</a></p>
 </div></header>
 
-<section class="band alt"><div class="wrap">
-  <div class="two">
-    <div>
-      <h2>The problem</h2>
-      <p>CT is fast and available in almost every emergency department, but early stroke signs on CT are subtle and easy to miss under time pressure. A model that highlights the affected region can help a clinician decide sooner.</p>
+<section class="band chapter" id="invisible"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. Invisible</span><h2>Find the stroke</h2></div>
+    <blockquote>What is essential is invisible to the eye.<cite>Antoine de Saint-Exupéry, The Little Prince, 1943</cite></blockquote>
+  </div>
+  <div class="body">
+    <div class="piece-wrap">
+      <p class="scene">Somewhere in this brain, tissue is dying. Click where you think it is. Then try the tools a radiologist would use.</p>
+      <div class="piece sq" role="img" aria-label="A simulated brain CT slice with a hidden stroke lesion. Clicking marks a guess."><canvas id="ct-c" style="cursor:crosshair"></canvas></div>
+      <div class="controls">
+        <span class="read">How visible</span>
+        <span class="seg" role="group" aria-label="Lesion visibility level">
+          <button type="button" data-l="1">L1</button><button type="button" data-l="2" class="on" aria-pressed="true">L2</button><button type="button" data-l="3">L3</button><button type="button" data-l="4">L4</button>
+        </span>
+        <button id="ct-new" type="button">Next patient</button>
+      </div>
+      <div class="controls" style="margin-top:4px">
+        <button id="ct-win" type="button" aria-pressed="false">Stroke window</button>
+        <button id="ct-mir" type="button" aria-pressed="false">Mirror</button>
+        <button id="ct-mri" type="button" aria-pressed="false">Show the MRI</button>
+      </div>
+      <p class="read" id="ct-read" style="margin-top:12px"></p>
+      <p class="cap">A simulated slice, not a patient. Tissue values, noise and the four visibility levels follow the real cohort; no patient images are shown on this site.</p>
     </div>
     <div>
-      <h2>What I did</h2>
-      <ol class="steps">
-        <li><b>Segmentation models</b>Built and evaluated deep learning models for lesion segmentation on brain CT.</li>
-        <li><b>Clinical collaboration</b>Worked with neuroscientists and radiologists on what the model should find and how its output is read.</li>      </ol>
+      <p class="lede">CT measures density in Hounsfield units: water is 0, bone about 1000, healthy brain about 25 to 40. A fresh stroke makes the tissue swell with water and pull a few units towards zero. A few units is about the size of the scanner's own noise.</p>
+      <p class="soft">Radiologists fight this with two tricks, and the demo has both. A narrow <i>stroke window</i> stretches 10 to 60 HU across the whole grey scale instead of 0 to 80. And because the brain is nearly symmetric, they compare each region with its <i>mirror</i> on the other side. Our models do the same: every lesion is measured as its difference from the mirrored healthy tissue.</p>
+      <p class="soft">The four levels come from that measurement. L1 lesions are at least 4 HU darker than their mirror, and an attentive eye can find them. L4 lesions are not darker at all. The MRI of the same patient shows them clearly, the CT does not.</p>
+      <div class="levels">
+        <div><b>30%</b><span>L1 · 4 HU or more darker</span></div>
+        <div><b>19%</b><span>L2 · 2 to 4 HU</span></div>
+        <div><b>20%</b><span>L3 · 0 to 2 HU</span></div>
+        <div class="hot"><b>32%</b><span>L4 · not darker</span></div>
+      </div>
     </div>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <div class="pager">
-    <a href="crowdsim.html"><span>Previous case study</span><b>CrowdSim</b></a>
-    <a href="heatcast.html"><span>Next case study</span><b>Heatcast</b></a>
+<section class="band chapter" id="glass"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">II. Through a glass</span><h2>What the CT knows</h2></div>
+    <blockquote>For now we see through a glass, darkly; but then face to face.<cite>1 Corinthians 13:12, King James Version</cite></blockquote>
+  </div>
+  <div class="body flip">
+    <div class="piece-wrap">
+      <p class="scene">Every dot is one patient's stroke, placed by how much darker it looks on CT than the same spot on the other side.</p>
+      <div class="piece mid" role="img" aria-label="Dot plot of 205 lesions by their CT density difference from the mirrored side; most sit between minus 4 and plus 2 HU, and a third are above zero"><canvas id="hu-c"></canvas></div>
+      <p class="cap">205 lesions from 233 patients (28 had no lesion). Each value is the mean HU inside the MRI lesion minus the mean of its mirrored region on the same CT.</p>
+    </div>
+    <div>
+      <p class="lede">To teach a model where a stroke is on CT, you need someone who knows. CT cannot tell you, so we ask the MRI of the same patient, where the lesion is bright and unambiguous.</p>
+      <p class="soft">The MRI lesion is segmented, then carried onto the CT by rigid registration, slice by slice. That gives every CT a label it could never have produced itself. It also gives an honest picture of the problem: half of the lesions differ from healthy tissue by less than 2 HU, and the median is 1.7 HU. A third are, by this measure, not darker at all.</p>
+      <p class="soft">This changed what we asked the model for. Drawing a precise outline works when the lesion is visible; on L1 lesions the outline partly overlaps the MRI label, on L4 it is close to zero, as it would be for any reader. So the question became: when the outline is impossible, can the model still tell a doctor <i>where to look</i>?</p>
+      <p><span class="pill">PyTorch</span><span class="pill">3D lesion segmentation</span><span class="pill">CT to MRI registration</span><span class="pill">Hounsfield analysis</span><span class="pill">Leave-one-patient-out</span></p>
+    </div>
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">
-  <p style="margin:0">Ayşe Şimşek · asimsek92@gmail.com · <a href="https://www.linkedin.com/in/ayse-simsk">LinkedIn</a> · <a href="https://github.com/aysesimsek">GitHub</a></p>
+<section class="band chapter" id="observe"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">III. Observe</span><h2>Where to look</h2></div>
+    <blockquote>You see, but you do not observe.<cite>Sherlock Holmes, in Arthur Conan Doyle's A Scandal in Bohemia, 1891</cite></blockquote>
+  </div>
+  <div class="body">
+    <div class="piece-wrap">
+      <p class="scene">The brain, cut into 18 regions. The detector ranks them by how likely each is to hold the stroke. How many would you check?</p>
+      <div class="piece tall" role="img" aria-label="Eighteen brain regions shaded by detector probability above a curve of how often the lesion is among the top k regions, compared with chance"><canvas id="reg-c"></canvas></div>
+      <div class="controls">
+        <label for="k" class="read">Regions checked</label><input id="k" type="range" min="1" max="18" value="3">
+        <button id="reg-new" type="button">Next patient</button>
+      </div>
+      <p class="read" id="reg-read" style="margin-top:12px"></p>
+      <p class="cap">The curve is the real result for 162 lesion patients, each scored by a detector that never saw them (leave one patient out). The shaded brain is a simulated patient whose rank is drawn from the same results.</p>
+    </div>
+    <div>
+      <p class="lede">The detector combines the segmentation model's heat map with a texture comparison between each region and its mirror, then scores 18 regions: left and right, front, middle and back, at three heights.</p>
+      <p class="soft">Its first guess is right for 41% of patients, against 6% for a random pick. Its top three hold the lesion 60% of the time, against 17%. That is not a diagnosis, and it should not be. It is a second pair of eyes that says: look here first. In a stroke, where every minute costs about two million neurons, the order in which you look matters.</p>
+      <div class="facts">
+        <div><div class="n">41%</div><div class="l">lesion in the first region named (chance 6%)</div></div>
+        <div><div class="n">60%</div><div class="l">in the top 3 of 18 (chance 17%)</div></div>
+        <div><div class="n">80%</div><div class="l">in the top 7</div></div>
+      </div>
+      <div class="side">
+        <h3>A note on honesty</h3>
+        <p class="soft" style="margin:0">The model never replaces a radiologist, and Asklepion says so too. The numbers here are from leave-one-patient-out evaluation on our own cohort. They show where the signal is, not a clinical claim.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band chapter"><div class="wrap">
+  <blockquote style="max-width:760px">Crito, I owe a cock to Asclepius; will you remember to pay the debt?<cite>The last words of Socrates, in Plato's Phaedo, translated by Benjamin Jowett. Asclepius gave the company its name.</cite></blockquote>
+  <p style="margin-top:28px"><a class="go" href="../index.html">Back to all work</a><a class="go" href="https://asklepion.health">asklepion.health</a></p>
 </div></footer>
+
+<script src="asklepion.js"></script>
+<script src="../flair.js"></script>
 </body>
 </html>
