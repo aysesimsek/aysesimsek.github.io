@@ -35,6 +35,7 @@
   <a href="#invisible">Invisible</a>
   <a href="#glass">Through a glass</a>
   <a href="#observe">Where to look</a>
+  <a href="#ship">Ship it</a>
   <a href="../index.html#contact">Contact</a>
 </div></nav>
 
@@ -43,13 +44,13 @@
     <div><h1 class="kinetic">Time is brain.</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">Finding a stroke the eye cannot see.</p></div>
     <div>
       <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:18px">Everybody lies.<cite>Dr Gregory House, House M.D. Brain CT scans included: one stroke in three looks perfectly healthy.</cite></blockquote>
-      <p class="soft" style="margin:0">Asklepion is a health AI company named after the Greek god of medicine. In its research arm, Asklepion Labs, I work with neuroscientists and radiologists on acute stroke in brain CT: the scan almost every stroke patient gets first, and the one where the damage is hardest to see.</p>
+      <p class="soft" style="margin:0">Asklepion is a health AI company named after the Greek god of medicine. As AI Research Engineer there from May 2024 to January 2026, I delivered AI for two clinical product lines, CT neuroimaging (acute ischaemic stroke and aneurysm detection) and emergency triage support, working directly with neuroscientists, radiologists and clinicians. This page is about stroke on CT: the scan almost every stroke patient gets first, and the one where the damage is hardest to see.</p>
     </div>
   </div>
   <div class="facts">
-    <div><div class="n">233</div><div class="l">patients with a CT and an MRI of the same stroke</div></div>
-    <div><div class="n">1 in 3</div><div class="l">lesions that are not darker on CT at all</div></div>
-    <div><div class="n">60%</div><div class="l">found in the model's top 3 of 18 brain regions</div></div>
+    <div><div class="n">0.687</div><div class="l">Dice on the official AISD test set; best published baseline 0.62</div></div>
+    <div><div class="n">51 / 51</div><div class="l">visible acute infarcts detected</div></div>
+    <div><div class="n">~140 s</div><div class="l">per study, served on Google Cloud</div></div>
   </div>
   <p style="margin-top:22px"><a class="go" href="https://asklepion.health">asklepion.health</a></p>
 </div></header>
@@ -107,7 +108,7 @@
       <p class="lede">To teach a model where a stroke is on CT, you need someone who knows. CT cannot tell you, so we ask the MRI of the same patient, where the lesion is bright and unambiguous.</p>
       <p class="soft">The MRI lesion is segmented, then carried onto the CT by rigid registration, slice by slice. That gives every CT a label it could never have produced itself. It also gives an honest picture of the problem: half of the lesions differ from healthy tissue by less than 2 HU, and the median is 1.7 HU. A third are, by this measure, not darker at all.</p>
       <p class="soft">This changed what we asked the model for. Drawing a precise outline works when the lesion is visible; on L1 lesions the outline partly overlaps the MRI label, on L4 it is close to zero, as it would be for any reader. So the question became: when the outline is impossible, can the model still tell a doctor <i>where to look</i>?</p>
-      <p><span class="pill">PyTorch</span><span class="pill">3D lesion segmentation</span><span class="pill">CT to MRI registration</span><span class="pill">Hounsfield analysis</span><span class="pill">Leave-one-patient-out</span></p>
+      <p><span class="pill">PyTorch</span><span class="pill">3D nnU-Net</span><span class="pill">CT to MRI registration</span><span class="pill">Hounsfield analysis</span><span class="pill">Leave-one-patient-out</span></p>
     </div>
   </div>
 </div></section>
@@ -140,6 +141,30 @@
         <h3>A note on honesty</h3>
         <p class="soft" style="margin:0">The model never replaces a radiologist, and Asklepion says so too. The numbers here are from leave-one-patient-out evaluation on our own cohort. They show where the signal is, not a clinical claim.</p>
       </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band chapter" id="ship"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">IV. Ship it</span><h2>From four hospitals to one API</h2></div>
+    <blockquote>I'm a doctor, not an escalator.<cite>Dr McCoy, Star Trek, refusing yet another job outside his job description. Getting a model into a hospital involves many such jobs.</cite></blockquote>
+  </div>
+  <div class="body">
+    <div>
+      <p class="lede">A model that only lives in a notebook helps nobody. Most of the work was everything around it.</p>
+      <p class="soft"><b style="color:var(--ink)">The data.</b> A de-identified CT and MRI cohort of 247 patients, about 264,000 DICOM files from four hospital exports, with privacy checks on every file header and an automated pipeline from raw export to labelled case in about three and a half hours.</p>
+      <p class="soft"><b style="color:var(--ink)">The model.</b> A 3D nnU-Net trained on CT, with labels carried over from MRI by registration. On the official AISD test set it reached a per-case Dice of 0.687, ahead of the best published baseline at 0.62, and found all 51 visible acute infarcts. Along the way I found a train and test leak that had been flattering the benchmark, and fixed it before trusting any number.</p>
+      <p class="soft"><b style="color:var(--ink)">The service.</b> A Dockerised REST service on Vertex AI that returns lesion masks, heat maps and localisation in about 140 seconds per study, sped up with CUDA, TensorRT and ONNX, with drift tracking across patient cohorts.</p>
+    </div>
+    <div>
+      <div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><div class="n">247</div><div class="l">patients, de-identified</div></div>
+        <div><div class="n">264k</div><div class="l">DICOM files from 4 hospitals</div></div>
+        <div><div class="n">3.5 h</div><div class="l">from raw export to labelled cohort</div></div>
+        <div><div class="n">1</div><div class="l">leak found and fixed before it fooled anyone</div></div>
+      </div>
+      <p><span class="pill">3D nnU-Net</span><span class="pill">PyTorch</span><span class="pill">DICOM and PHI checks</span><span class="pill">Vertex AI</span><span class="pill">Docker</span><span class="pill">TensorRT</span><span class="pill">ONNX</span><span class="pill">Drift monitoring</span></p>
     </div>
   </div>
 </div></section>
