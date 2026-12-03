@@ -176,7 +176,7 @@
     const PAGES = { education: 'projects/education.html', experience: 'projects/experience.html', papers: 'papers.html', heatcast: 'projects/heatcast.html', asklepion: 'projects/asklepion.html', crowdsim: 'projects/crowdsim.html', phd: 'projects/thesis.html' };
     const CMD = {
       help: () => 'Try: <b>whoami</b>, <b>ls</b>, <b>cd</b> &lt;place&gt;, <b>contact</b>, <b>hint</b>, <b>clear</b>. Some commands are not on this list.',
-      whoami: () => 'Ayse SIMSEK. ML researcher and engineer. Teaches machines to say “I’m not sure”. Based in Istanbul.',
+      whoami: () => 'Ayse SIMSEK. ML researcher and engineer. Teaches machines to say “I’m not sure”. Based in Newcastle.',
       ls: () => 'education/  experience/  papers/  heatcast/  asklepion/  crowdsim/  phd/',
       contact: () => 'asimsek92@gmail.com. Or type <b>sudo hire ayse</b>.',
       hint: () => { const left = EGGS.filter(k => !found().has(k)); const H = { '42': 'the answer to everything', seed: 'what every training run starts from', winter: 'what is coming, according to House Stark', panic: 'what you should not do in a crowd', phd: 'three letters, six years', coffee: 'what fuels a PhD, in HTTP terms', sudo: 'the command that grants everything, almost' }; return left.length ? `A hint: ${H[left[0]]}. ${left.length} secrets left.` : 'You found them all. Email me; you clearly read things to the end.'; },
