@@ -132,7 +132,7 @@
   const C = { ink: css('--ink'), soft: css('--soft'), red: css('--red'), sage: css('--sage') };
   const fit = cv => { const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, W, H }; };
   const cv = document.getElementById('phd-c'), read = document.getElementById('phd-read');
-  let S = fit(cv), runs = [], fin = [], ghosts = [], queue = 12, last = 0, seed = 3;
+  let S = fit(cv), runs = [], fin = [], ghosts = [], queue = 12, last = 0, seed = (() => { try { let s = +JSON.parse(localStorage.getItem('siteSeed') || '0'); if (!s) { s = 1 + Math.floor(Math.random() * 99998); localStorage.setItem('siteSeed', JSON.stringify(s)); } return s; } catch (e) { return 1 + Math.floor(Math.random() * 99998); } })() % 9973 + 3;
   const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const gauss = () => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * r()); };
   const spawn = () => { const end = r() < 0.1 ? 0.76 + r() * 0.05 : 0.86 + gauss() * 0.014, tau = 0.12 + r() * 0.12, pts = []; let w = 0; for (let k = 0; k <= 60; k++) { const t = k / 60; w = w * 0.75 + gauss() * 0.012 * (1 - t); pts.push(0.6 + (end - 0.6) * (1 - Math.exp(-t / tau)) + w); } pts[60] = end; runs.push({ pts, t: 0, end }); };

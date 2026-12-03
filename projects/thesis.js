@@ -191,7 +191,7 @@
   /* Prologue: forty runs forking like a river */
   {
     const rc = document.getElementById('river-c'), CL = 'rgba(143,179,165,.38)';
-    let R = fit(rc), runs = [], born = 0, seedN = 11, best = 0, vis = true;
+    let R = fit(rc), runs = [], born = 0, seedN = (() => { try { let s = +JSON.parse(localStorage.getItem('siteSeed') || '0'); if (!s) { s = 1 + Math.floor(Math.random() * 99998); localStorage.setItem('siteSeed', JSON.stringify(s)); } return s; } catch (e) { return 1 + Math.floor(Math.random() * 99998); } })() % 9973, best = 0, vis = true;
     new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(rc);
     new ResizeObserver(() => { R = fit(rc); }).observe(rc);
     const makeRuns = () => {
@@ -255,7 +255,7 @@
   const cv = document.getElementById('galton-c'), dropB = document.getElementById('drop'), skewB = document.getElementById('skew');
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const RED = css('--red'), INK = css('--ink'), SOFT = css('--soft');
-  let G, ROWS = 12, BINS = ROWS + 1, balls = [], bins = new Array(BINS).fill(0), spawned = 0, medical = false, seed = 5, last = 0, bestIdx = -1;
+  let G, ROWS = 12, BINS = ROWS + 1, balls = [], bins = new Array(BINS).fill(0), spawned = 0, medical = false, seed = (() => { try { let s = +JSON.parse(localStorage.getItem('siteSeed') || '0'); if (!s) { s = 1 + Math.floor(Math.random() * 99998); localStorage.setItem('siteSeed', JSON.stringify(s)); } return s; } catch (e) { return 1 + Math.floor(Math.random() * 99998); } })() % 9973 + 5, last = 0, bestIdx = -1;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const fitG = () => { const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); G = { g, W, H }; };
   fitG();

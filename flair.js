@@ -159,6 +159,7 @@
     'sudo': () => 'Nice try. You do not have root on this portfolio. You do have my email.'
   };
   window.__egg = k => { if (ACT[k]) { toast(ACT[k](), k); return true; } return false; };
+  window.__toast = m => toast(m);
   addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
     if (e.key.length !== 1) return;
@@ -193,4 +194,102 @@
     });
     term.addEventListener('click', () => inp.focus());
   }
+}
+
+/* Visitor seed, rooms explored, error bars, recruiter mode */
+{
+  const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  let seed = +LS.get('siteSeed', 0); if (!seed) { seed = 1 + Math.floor(Math.random() * 99998); LS.set('siteSeed', seed); }
+  window.SITE_SEED = seed;
+  const root = '/';
+  const ROOMS = [
+    ['home', 'Home', 'index.html'], ['education', 'Education', 'projects/education.html'], ['experience', 'Experience', 'projects/experience.html'], ['papers', 'Papers', 'papers.html'],
+    ['thesis', 'The PhD', 'projects/thesis.html'], ['heatcast', 'Heatcast', 'projects/heatcast.html'], ['asklepion', 'Stroke on CT', 'projects/asklepion.html'], ['crowdsim', 'CrowdSim', 'projects/crowdsim.html'],
+    ['cyber', 'Cyber games', 'projects/cyber.html'], ['equity', 'Mind the gap', 'projects/equity.html'], ['pictures', 'Data as pictures', 'projects/pictures.html'], ['teaching', 'Teaching', 'projects/teaching.html']
+  ];
+  const file = location.pathname.split('/').pop().replace('.html', '') || 'index';
+  const here = file === 'index' ? 'home' : file;
+  const seen = new Set(LS.get('rooms', []));
+  const isRoom = ROOMS.some(r => r[0] === here);
+  const fresh = isRoom && !seen.has(here);
+  if (isRoom) { seen.add(here); LS.set('rooms', [...seen]); }
+  const say = (m, k) => { if (window.__toast) window.__toast(m); };
+
+  /* HUD */
+  const hud = document.createElement('div'); hud.className = 'hud';
+  const nRooms = () => ROOMS.filter(r => seen.has(r[0])).length;
+  hud.innerHTML = `<button type="button" class="hud-pill" aria-expanded="false"><span class="hud-dot"></span>Run #${seed}<span class="hud-sep"></span><span class="hud-rooms">${nRooms()}/${ROOMS.length} rooms</span></button>
+  <div class="hud-panel" hidden>
+    <p><b>Your visit is run #${seed} of this website.</b> The rivers, dice and Galton balls you see follow your seed. Other visitors saw something slightly different. That is the whole PhD in one sentence.</p>
+    <button type="button" class="hud-reroll">Re-run me with a new seed</button>
+    <h4>Rooms explored</h4>
+    <ul>${ROOMS.map(r => `<li class="${seen.has(r[0]) ? 'done' : ''}${r[0] === here ? ' here' : ''}"><a href="${root}${r[2]}">${r[1]}</a></li>`).join('')}</ul>
+    <p class="hud-foot">${nRooms() === ROOMS.length ? 'All rooms explored. There is one more, but you only find it by getting lost.' : 'Explore them all. Something happens.'}</p>
+  </div>`;
+  document.body.appendChild(hud);
+  const pill = hud.querySelector('.hud-pill'), panel = hud.querySelector('.hud-panel');
+  pill.addEventListener('click', () => { const open = panel.hidden; panel.hidden = !open; pill.setAttribute('aria-expanded', open); });
+  addEventListener('click', e => { if (!hud.contains(e.target)) { panel.hidden = true; pill.setAttribute('aria-expanded', false); } });
+  hud.querySelector('.hud-reroll').addEventListener('click', () => { LS.set('siteSeed', 1 + Math.floor(Math.random() * 99998)); location.reload(); });
+  if (/^404/.test(document.title)) setTimeout(() => window.__toast && window.__toast('Secret room found: the 404. Statistically, you were always going to end up here eventually.'), 1200);
+  if (fresh && nRooms() === ROOMS.length) setTimeout(() => window.__toast && window.__toast('All 12 rooms explored. You read portfolios to the end. I would like to work with you: asimsek92@gmail.com'), 900);
+
+  /* Nav toggles */
+  const nav = document.querySelector('nav .wrap');
+  if (nav) {
+    const box = document.createElement('span'); box.className = 'modes';
+    box.innerHTML = `<button type="button" class="mode" data-m="eb" aria-pressed="false" title="Show error bars on every number">±</button><button type="button" class="mode" data-m="rec" aria-pressed="false" title="Recruiter mode: the 30-second version">30s</button>`;
+    nav.appendChild(box);
+    box.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m, !document.body.classList.contains(b.dataset.m))));
+  }
+
+  /* Error bars */
+  const JOKES = ['± 1 seed', '± Reviewer 2', '± coffee', '± a rerun', '± noise', '± 2 std', '± Tuesday', '± jet lag', '± a typo', '± p-hacking (none)', '± the weather', '± GPU mood'];
+  const applyEB = on => {
+    document.querySelectorAll('.ebx').forEach(x => x.remove());
+    let bar = document.querySelector('.eb-bar'); if (bar) bar.remove();
+    if (!on) return;
+    let i = seed % JOKES.length;
+    document.querySelectorAll('.facts .n, .cave .n, .trust .n, .levels b, .degrees b, .door b, h1.kinetic').forEach(el => { const s = document.createElement('span'); s.className = 'ebx'; s.textContent = JOKES[i++ % JOKES.length]; el.appendChild(s); });
+    bar = document.createElement('div'); bar.className = 'eb-bar'; bar.innerHTML = 'Error bars on. Every headline number now carries its uncertainty. The real uncertainties are in the text; these ones are for fun. <button type="button">Remove</button>';
+    bar.querySelector('button').addEventListener('click', () => setMode('eb', false));
+    document.body.appendChild(bar);
+  };
+
+  /* Recruiter mode */
+  const TLDR = {
+    home: ['Machine learning researcher and engineer. PhD in Computing, Newcastle University (viva passed 2026). Based in Istanbul.', 'Speciality: models that are honest about uncertainty. Seed variability, probabilistic forecasting, calibration, careful evaluation.', 'Recent: heat pump forecasting (R² 0.93 on unseen homes, public app), CT stroke segmentation (Dice 0.687 on AISD, deployed on GCP), crowd safety simulation.'],
+    education: ['PhD Computing, Newcastle University, 2021 to 2027: The structure of stochasticity in deep learning. Viva passed July 2026.', 'MSc Advanced Computer Science with Distinction, Newcastle University, 2021: deep learning on edge devices.', 'MSc and BSc Computer Engineering, Dokuz Eylül University: a VR physics lab, and the first papers.'],
+    experience: ['Applied ML Research Engineer, Newcastle University, 2026 to now: cold-start heat pump forecasting and the Heatcast app.', 'AI Research Engineer, Asklepion.Health, 2024 to 2026: CT stroke segmentation, de-identified cohort of 247 patients, GCP deployment.', 'Also: Data Scientist (student equity, 2025), Research Assistant (multi-agent RL for cyber defence, 2024), Teaching Assistant (26 module runs), 3 years of software development.'],
+    papers: ['2 journal papers: SN Computer Science (2020), Symmetry (2022, first author).', '4 conference papers, including IEEE BigData 2023 (first author, with Dr A. S. McGough).', '3 journal papers in preparation from the PhD on seed variability, its behavioural structure, and augmentation across seeds.'],
+    thesis: ['Tens of thousands of trained models, including 31,600 runs in the largest study.', 'An exact law for how many seeds are enough, plus assurance levels for reporting results.', 'Correctness follows the image, not the seed; augmentation can hurt single models yet help ensembles.'],
+    heatcast: ['Cold-start forecasting of half-hourly heat pump demand on 635 monitored systems, replicated on the UK Electrification of Heat trial.', 'Daily R² 0.93 on never-seen homes (0.61 without heat telemetry); reporting the predictive mean cut per-step bias 6.3-fold.', 'Public app: Flutter and Firebase front end, Dockerised FastAPI with PyTorch and LightGBM, auto-deployed. Cheapest tariff for 97.5% of households.'],
+    asklepion: ['AI Research Engineer at a healthcare AI startup, 2024 to 2026, with neuroscientists and radiologists.', 'De-identified CT and MRI cohort of 247 patients (about 264k DICOM files); 3D nnU-Net with MRI-transferred labels.', 'Dice 0.687 on the official AISD test set (best published 0.62), 51/51 visible infarcts found; REST service on Vertex AI, about 140 s per study.'],
+    crowdsim: ['Crowd simulator with a stigmergic affect field: panic stored in the environment, which becomes a crush-risk map.', 'Validated walking physics; reproduces the 2022 Itaewon crush location (11.1 vs 9.95 people per m²); a one-way rule halves the peak.', 'Early warning signal rises about 10× before panic tips. Next: world models and calibrated early warning for crowd disasters.'],
+    cyber: ['Research Assistant on Playing Cyber Security Games, with the MoD, University of Kent and Newcastle University.', 'Turned PrimAITE into a two-agent environment where an AI attacker and an AI defender learn from each other.', 'Symptom-based approach that keeps the attacker harmless; PettingZoo, Ray RLlib, PPO.'],
+    equity: ['Data Scientist, Student Outcome Equity Analytics, Newcastle University, 2025.', 'Attainment gap analysis with Mann-Whitney U, Cliff’s delta, Benjamini-Hochberg FDR and small-sample warnings.', 'Built the Inclusive Gap Checker, a Flask web tool for educators: upload, test, warn, plot.'],
+    pictures: ['Two journal papers that turn data into images for CNNs.', 'SN Computer Science 2020: programming language from code screenshots vs text, above 93.5% on all datasets, 99.4% on 40,000 images.', 'Symmetry 2022 (first author): HARSI, activity recognition from signal images, 98% with VGG19 vs 90.9% published average.'],
+    teaching: ['26 module runs across 15 modules at Newcastle University, 2021 to 2026, from first-year programming to MSc deep learning.', '3 runs on the module teaching team.', 'MSc dissertation supervision on language model calibration and fairness in federated learning.']
+  };
+  const applyRec = on => {
+    document.querySelectorAll('.tldr').forEach(x => x.remove());
+    if (!on || !TLDR[here]) return;
+    const sec = document.createElement('section'); sec.className = 'band tldr';
+    sec.innerHTML = `<div class="wrap"><span class="num">Recruiter mode</span><h2>The 30-second version.</h2><p class="soft" style="margin-top:6px">For people with 30 seconds and 200 CVs.</p><ul>${TLDR[here].map(t => `<li>${t}</li>`).join('')}</ul><p><button type="button" class="tl-off">Show me the full story</button> <a class="go" href="mailto:asimsek92@gmail.com">Email Ayse</a></p></div>`;
+    sec.querySelector('.tl-off').addEventListener('click', () => setMode('rec', false));
+    const n = document.querySelector('nav'); n.parentNode.insertBefore(sec, n.nextSibling);
+    scrollTo(0, 0);
+  };
+  const setMode = (m, on) => {
+    document.body.classList.toggle(m, on);
+    document.querySelectorAll(`.mode[data-m="${m}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    LS.set('mode_' + m, on);
+    if (m === 'eb') applyEB(on); else applyRec(on);
+  };
+  if (LS.get('mode_eb', false)) setMode('eb', true);
+  if (LS.get('mode_rec', false)) setMode('rec', true);
+
+  /* CV button, shown once the file exists */
+  const cvSlot = document.getElementById('cv-slot');
+  if (cvSlot) fetch(root + 'cv/Ayse_SIMSEK_CV.pdf', { method: 'HEAD' }).then(r => { if (r.ok) cvSlot.hidden = false; }).catch(() => {});
 }

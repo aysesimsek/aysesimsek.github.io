@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- og -->
+<meta name="description" content="PhD, Newcastle University. Models that are honest about uncertainty: seed variability, probabilistic forecasting, clinical AI and crowd safety. Interactive portfolio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayse SIMSEK, machine learning researcher and engineer">
+<meta property="og:description" content="PhD, Newcastle University. Models that are honest about uncertainty: seed variability, probabilistic forecasting, clinical AI and crowd safety. Interactive portfolio.">
+<meta property="og:url" content="https://aysesimsek.github.io/">
+<meta property="og:image" content="https://aysesimsek.github.io/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1517">
+<!-- /og -->
 <title>Ayse SIMSEK</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -167,6 +179,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
   </div>
   <div>
     <p style="font-size:18px;margin-bottom:6px">asimsek92@gmail.com</p>
+    <p id="cv-slot" hidden style="margin:4px 0 10px"><a class="go" href="cv/Ayse_SIMSEK_CV.pdf" download>Download the deterministic version</a><span class="soft" style="font-size:13px"> My CV, PDF. One seed, no animations, fully reproducible.</span></p>
     <div class="links">
       <a class="ic" href="mailto:asimsek92@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></g></svg><span>Email</span></a>
       <a class="ic" href="https://github.com/aysesimsek"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></g></svg><span>GitHub</span></a>
@@ -204,7 +217,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 
   /* Hero: my career, forecast with error bars */
   const rc = document.getElementById('river-c'), rRead = document.getElementById('river-read');
-  let R = fit(rc), seedN = 3, born = performance.now(), hover = -1, fan = [];
+  let R = fit(rc), seedN = (() => { try { let s = +JSON.parse(localStorage.getItem('siteSeed') || '0'); if (!s) { s = 1 + Math.floor(Math.random() * 99998); localStorage.setItem('siteSeed', JSON.stringify(s)); } return s; } catch (e) { return 1 + Math.floor(Math.random() * 99998); } })() % 9973, born = performance.now(), hover = -1, fan = [];
   const T0 = 2015.6, NOW = 2026.92, T1 = 2029.6;
   const EV = [
     [2016.5, '2016', 'First paper', 'Teaching a computer Turkish grammar. ICAT, Rome.', 'papers.html'],

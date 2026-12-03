@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Ayse SIMSEK</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/night.css">
+<style>
+.lost{min-height:calc(100vh - 57px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.lost .piece{height:clamp(320px,60vh,560px)}
+.big{font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:clamp(90px,16vw,200px);line-height:.9;color:var(--red)}
+@media(max-width:820px){.lost{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="/flair.css">
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <b><a href="/" style="text-decoration:none;color:inherit;padding:0">Ayse SIMSEK</a></b>
+  <a href="/projects/education.html">Education</a>
+  <a href="/projects/experience.html">Experience</a>
+  <a href="/papers.html">Papers</a>
+</div></nav>
+<section class="band"><div class="wrap lost">
+  <div>
+    <div class="big">404</div>
+    <h1 class="kinetic" style="font-size:clamp(34px,4.6vw,60px);margin-top:12px">This page landed in the tail.</h1>
+    <p class="lede" style="margin-top:18px">Most seeds land near the middle. A few fall off the board. You found one of them. It happens to the best runs.</p>
+    <p class="soft">You also found the secret thirteenth room. Nobody puts that on a CV.</p>
+    <p style="margin-top:22px"><a class="go" href="/">Back to the middle of the distribution</a><a class="go" href="/papers.html">Papers</a></p>
+  </div>
+  <div class="piece" role="img" aria-label="A Galton board where one ball bounces off the edge and falls out of the board"><canvas id="lost-c"></canvas></div>
+</div></section>
+<script>
+{
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const RED = css('--red'), INK = css('--ink');
+  const cv = document.getElementById('lost-c');
+  let g, W, H; const fit = () => { const d = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); };
+  fit(); new ResizeObserver(fit).observe(cv);
+  const ROWS = 10, balls = [], bins = new Array(ROWS + 1).fill(0);
+  let t0 = performance.now(), lost = null;
+  const geo = () => { const gap = Math.min(34, (W - 40) / (ROWS + 2)), top = 30; return { gap, top, cx: W / 2 }; };
+  const loop = now => {
+    const { gap, top, cx } = geo();
+    g.clearRect(0, 0, W, H);
+    for (let r = 0; r < ROWS; r++) for (let i = 0; i <= r; i++) { g.beginPath(); g.arc(cx + (i - r / 2) * gap, top + 20 + r * gap * 0.8, 2.2, 0, 6.29); g.fillStyle = 'rgba(236,230,220,.4)'; g.fill(); }
+    if (Math.random() < 0.12 && balls.length < 20) balls.push({ t: 0, path: Array.from({ length: ROWS }, () => Math.random() < 0.5 ? 0 : 1) });
+    balls.forEach(b => {
+      b.t += 0.06; const s = Math.min(ROWS, Math.floor(b.t)), f = b.t - s; let k = 0; for (let i = 0; i < s; i++) k += b.path[i];
+      const kn = s < ROWS ? k + b.path[s] : k, x0 = cx + (k - s / 2) * gap, x1 = cx + (kn - (s + 1) / 2) * gap;
+      const x = s < ROWS ? x0 + (x1 - x0) * f : x0, y = top + 20 + (s + f) * gap * 0.8 - gap * 0.8;
+      if (b.t >= ROWS + 0.5 && !b.done) { b.done = true; bins[k]++; }
+      if (!b.done) { g.beginPath(); g.arc(x, y, 4, 0, 6.29); g.fillStyle = INK; g.fill(); }
+    });
+    for (let i = balls.length - 1; i >= 0; i--) if (balls[i].done) balls.splice(i, 1);
+    const mx = Math.max(8, ...bins), base = H - 20;
+    bins.forEach((c, i) => { const h = c / mx * (H * 0.3); g.fillStyle = 'rgba(143,179,165,.6)'; g.fillRect(cx + (i - ROWS / 2) * gap - gap * 0.38, base - h, gap * 0.76, h); });
+    if (Math.max(...bins) > 60) bins.forEach((c, i) => bins[i] = Math.floor(c / 2));
+    const lt = ((now - t0) / 1000) % 6;
+    if (lt < 4.5) {
+      const p = lt / 4.5, x = cx + (ROWS / 2 + 1) * gap * Math.min(1, p * 1.6) + Math.max(0, p - 0.6) * 260, y = top + 20 + Math.min(1, p * 1.6) * ROWS * gap * 0.55 + Math.max(0, p - 0.6) ** 2 * 900;
+      g.beginPath(); g.arc(x, y, 6, 0, 6.29); g.fillStyle = RED; g.shadowColor = RED; g.shadowBlur = 14; g.fill(); g.shadowBlur = 0;
+      g.font = '600 13px "Schibsted Grotesk",system-ui'; g.fillStyle = RED; g.textAlign = 'left'; if (p > 0.3 && p < 0.8) g.fillText('you are here', Math.min(W - 90, x + 12), y - 10);
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+</script>
+<script src="/flair.js"></script>
+</body>
+</html>
