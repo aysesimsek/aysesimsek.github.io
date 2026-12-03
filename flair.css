@@ -146,3 +146,19 @@ p:has(> .pill) .pill{margin:0!important}
 @media(max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div{min-height:92px;padding:12px!important}.facts .n{font-size:22px!important;white-space:normal!important}}
 .body .facts .n{font-size:clamp(21px,1.75vw,26px)!important;white-space:normal!important;text-wrap:balance}
 .body .facts{grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}
+/* Two equal blocks per chapter: the story card and the demo card */
+.body{align-items:stretch!important;gap:22px!important}
+.body > div:not(.piece-wrap):not(:empty){background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:22px 24px 20px;display:flex;flex-direction:column}
+.body > div:not(.piece-wrap):not(:empty)::before{content:"The story";display:block;font:700 11px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
+.body > div:not(.piece-wrap) .lede{font-size:clamp(17px,1.45vw,19px);line-height:1.5;margin-bottom:12px}
+.body > div:not(.piece-wrap) .soft{font-size:15px;line-height:1.6}
+.body > div:not(.piece-wrap) .facts{margin:16px 0 4px!important}
+.body > div:not(.piece-wrap) .facts>div{background:#0f191c}
+.body > div:not(.piece-wrap) .side{background:transparent;border:0;border-left:2px solid var(--red);border-radius:0;padding:4px 0 4px 16px;margin-top:20px}
+.body > div:not(.piece-wrap) > p:last-child{margin-bottom:0}
+.body > div:not(.piece-wrap) .go{margin-top:6px}
+.piece-wrap{display:flex;flex-direction:column}
+.piece-wrap .cap{margin-top:auto!important}
+.piece-wrap .controls + .cap,.piece-wrap .read + .cap{margin-top:14px!important}
+.paper{margin-bottom:18px!important;padding:10px 14px;border-left:2px solid var(--red);background:rgba(255,255,255,.02);border-radius:0 6px 6px 0}
+.piece-wrap > .piece{width:100%;align-self:center}
