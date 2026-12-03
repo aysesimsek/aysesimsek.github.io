@@ -62,20 +62,6 @@ h1,h2{cursor:default}
 .hud-panel li.here a{color:var(--red)}
 .hud-reroll{min-height:34px;font-size:13px;padding:0 14px;margin-top:4px}
 .hud-foot{margin:12px 0 0;font-size:13px;font-style:italic}
-.modes{display:inline-flex;gap:6px;margin-left:8px}
-.mode{min-height:30px;padding:0 10px;font-size:13px;border-width:1px;border-color:var(--line);color:var(--soft)}
-.mode.on{background:var(--red);border-color:var(--red);color:#120a08}
-.ebx{display:inline-block;margin-left:.35em;font:600 .34em/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--red);vertical-align:.9em;letter-spacing:0;white-space:nowrap;animation:ebj 1.8s ease-in-out infinite}
-h1 .ebx{font-size:.22em}
-@keyframes ebj{50%{transform:translateY(-2px)}}
-.eb-bar{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:30;background:var(--bg2);border:1px solid var(--red);border-radius:999px;padding:6px 8px 6px 16px;font-size:13px;color:var(--soft);display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px)}
-.eb-bar button{min-height:28px;font-size:12px;padding:0 10px}
-.tldr{border-bottom:1px solid var(--line);background:radial-gradient(120% 120% at 0 0,rgba(255,91,58,.10),transparent 60%)}
-.tldr ul{margin:22px 0;padding:0;list-style:none;max-width:900px}
-.tldr li{position:relative;padding:12px 0 12px 34px;border-top:1px solid var(--line);font-size:clamp(17px,1.6vw,20px)}
-.tldr li::before{content:"";position:absolute;left:4px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--red)}
-body.rec header.band,body.rec section.chapter:not(#choose):not(.tldr){display:none}
-@media(max-width:560px){.hud{left:10px;bottom:10px}.hud-pill{min-height:30px;padding:0 10px;font-size:12px}.modes{margin-left:0}.eb-bar{top:110px;border-radius:12px}}
-@media print{.hud,.modes,.eb-bar{display:none}}
+h1 body.rec header.band,body.rec section.chapter:not(#choose):not(@media(max-width:560px){.hud{left:10px;bottom:10px}.hud-pill{min-height:30px;padding:0 10px;font-size:12px}}
+@media print{.hud{display:none}}
 [hidden]{display:none!important}
-@media(max-width:560px){nav .wrap{position:relative}.modes{position:absolute;right:0;top:12px}}
