@@ -70,8 +70,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 @media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}.facts>div{padding:12px 0;border-bottom:1px solid var(--line)}.cave{grid-template-columns:minmax(0,1fr)}.cave>div+div{border-left:0;border-top:1px solid var(--line)}nav b{width:100%;padding-top:10px}nav .wrap{gap:0 18px}}
 
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tri a{display:block;padding:20px 20px 20px 0;text-decoration:none}
-.tri a+a{padding-left:20px;border-left:1px solid var(--line)}
+.tri a{display:block;padding:22px 32px 22px 0;text-decoration:none}
+.tri a+a{padding-left:32px;border-left:1px solid var(--line)}
 .tri .num{margin-bottom:4px}
 .tri b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15}
 .tri span.v{display:block;font-size:14px;color:var(--soft);margin-top:6px}
