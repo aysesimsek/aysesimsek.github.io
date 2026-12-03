@@ -148,12 +148,12 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
     </div>
     <div>
       <p class="lede">Nobody can promise tomorrow, so Heatcast forecasts something more useful: a likely range. From a postcode and a few facts about a house, it tells a UK homeowner what a heat pump would use there tomorrow, and what it would cost on each tariff.</p>
-      <p class="soft">Built with NNZA on 615 real heat pump homes. I led the models, the evaluation, the forecast service and the mobile app.</p>
+      <p class="soft">Trained on 635 monitored heat pump systems and replicated on the public UK Electrification of Heat trial. The models, the evaluation, the forecast service and the app are mine.</p>
       <div class="cave">
-        <div><div class="n">0.235 kW</div><div class="l">The shadow on the wall. The benchmark error, which quietly used each home's own heat meter.</div></div>
-        <div><div class="n">0.32 kW</div><div class="l">Outside the cave. The honest error, using only what a new user can actually give.</div></div>
+        <div><div class="n">R² 0.93</div><div class="l">The shadow on the wall. Daily demand on never-seen homes, using the heat pump's own heat telemetry.</div></div>
+        <div><div class="n">R² 0.61</div><div class="l">Outside the cave. Without that telemetry, which a brand new user does not have.</div></div>
       </div>
-      <p class="cap" style="margin-bottom:18px">Plato's prisoners mistook shadows for the world. I rebuilt the evaluation to measure the world.</p>
+      <p class="cap" style="margin-bottom:18px">Plato's prisoners mistook shadows for the world. Both numbers are reported, because only one of them is what a new user gets.</p>
       <a class="go" href="projects/heatcast.html">Read the case study</a><a class="go" href="https://heatcast-88ba4.web.app">Open the app</a>
     </div>
   </div>

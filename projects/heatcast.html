@@ -3,179 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heatcast case study</title>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<title>Ayşe Şimşek Heatcast</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../night.css">
+<style>
+.scene{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:14px}
+.piece.tall{height:clamp(340px,36vw,460px)}
+.pill{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.side{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-top:22px}
+.side h3{margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;margin:0}
+.seg button+button{border-left:1px solid var(--line)}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.phones figure{flex:0 0 clamp(170px,20vw,210px);scroll-snap-align:start;margin:0}
+.phones img{border-radius:22px;border:5px solid #2a383d;background:#f4f1ec;aspect-ratio:400/860;width:100%;height:auto;display:block;transition:transform .4s}
+.phones figure:hover img{transform:translateY(-6px) rotate(-1deg)}
+.phones figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:24px}
+.trust>div{padding:20px 22px}
+.trust>div+div{border-left:1px solid var(--line);background:rgba(255,91,58,.07)}
+.trust .n{font-family:"Fraunces",Georgia,serif;font-size:clamp(34px,3.6vw,48px);line-height:1}
+.trust b{display:block;margin:10px 0 4px}
+.trust span{font-size:15px;color:var(--soft)}
+@media(max-width:620px){.trust{grid-template-columns:1fr}.trust>div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<link rel="stylesheet" href="../flair.css">
 </head>
 <body>
-<nav aria-label="Site"><div class="wrap">
-  <a class="home" href="../index.html">Ayşe Şimşek</a>
-  <a href="../index.html#work">Work</a>
-  <a href="../index.html#research">Research</a>
-  <a href="../index.html#contact">Contact</a>
+
+<nav aria-label="Sections"><div class="wrap">
+  <b><a href="../index.html" style="text-decoration:none;color:inherit;padding:0">Ayşe Şimşek</a></b>
+  <a href="#price">The price</a>
+  <a href="#cold">Cold start</a>
+  <a href="#median">The mean</a>
+  <a href="#trust">When to trust it</a>
 </div></nav>
 
 <header class="band"><div class="wrap">
-  <div class="case-head">
+  <div class="hero-top" style="margin-bottom:36px">
+    <div><h1 class="kinetic">Heatcast.</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">Tomorrow's heat pump bill, as a range.</p></div>
     <div>
-      <p class="muted" style="margin-bottom:10px">Case study · Applied ML</p>
-      <h1>Heatcast: forecasting heat pump demand for homes the model has never seen</h1>
-      <p class="lede" style="margin-top:18px">A homeowner types a postcode and a few facts about their house. Heatcast tells them how much electricity a heat pump would use there tomorrow, with a likely range and the cost on each tariff. I led the modelling, the evaluation framework, the forecast service and the app.</p>
-      <div class="links">
-        <a class="btn main" href="https://heatcast-88ba4.web.app">Open the live app</a>
-      </div>
-    </div>
-    <div class="facts">
-      <div><b>Role</b><span>Applied ML Research Engineer. Led modelling, evaluation, deployment and the app</span></div>
-      <div><b>Team</b><span>Data collection and exploratory analysis by project colleagues</span></div>
-      <div><b>When</b><span>Jan 2026 to now</span></div>
-      <div><b>Where</b><span>Newcastle University, with NNZA</span></div>
-      <div><b>Stack</b><span>Python, LightGBM, PyTorch, NeuralForecast, Chronos-2, FastAPI, Flutter, Firebase</span></div>
-      <div><b>Code</b><span>Private (NNZA fleet data)</span></div>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:18px">Prediction is very difficult, especially about the future.<cite>Danish saying, usually credited to Niels Bohr. Especially the future of your electricity bill.</cite></blockquote>
+      <p class="soft" style="margin:0">The UK wants millions of homes on heat pumps. The question every household and every grid planner asks first is simple: how much electricity will it use, and what will it cost? I built forecasting for homes that have just had one installed, with no meter history at all, and a free app that answers the question from a postcode.</p>
     </div>
   </div>
+  <div class="facts">
+    <div><div class="n">635</div><div class="l">monitored heat pump systems, replicated on the public UK Electrification of Heat trial</div></div>
+    <div><div class="n">R² 0.93</div><div class="l">daily demand on homes the model has never seen</div></div>
+    <div><div class="n">97.5%</div><div class="l">of households get the cheapest of five real tariffs</div></div>
+  </div>
+  <p style="margin-top:22px"><a class="go" href="https://heatcast-88ba4.web.app">Try the app</a></p>
 </div></header>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="kpis">
-    <div><div class="n">615</div><div class="l">UK heat pump homes in the modelling fleet</div></div>
-    <div><div class="n">15.6M</div><div class="l">half-hourly readings of demand and weather</div></div>
-    <div><div class="n">18</div><div class="l">model configurations across 5 families, scored on the same homes</div></div>
-    <div><div class="n">−51%</div><div class="l">forecast error within 24 hours of smart meter consent</div></div>
+<section class="band chapter" id="price"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. The price of everything</span><h2>Price a winter day</h2></div>
+    <blockquote>A cynic is a man who knows the price of everything and the value of nothing.<cite>Oscar Wilde, Lady Windermere's Fan, 1892. Heatcast knows the price of every half hour, and is cautiously optimistic about the value.</cite></blockquote>
   </div>
-</div></section>
-
-<section class="band alt"><div class="wrap">
-  <div class="two wide-left">
-    <div>
-      <h2>Deployment-honest evaluation</h2>
-      <p>The initial cold-start result was 0.235 kW mean absolute error on homes held out of training. But those test rows still carried lag features computed from each home's own heat meter. A real new user has no heat meter. At deployment those features are empty.</p>
-      <p>So I rebuilt the evaluation to replay the app's exact feature pipeline: postcode-derived facts, the weather forecast, nothing the user could not give us. On 123 unseen homes and 2.89 million rows, the honest error is about 0.32 kW. That became the baseline every model had to beat.</p>
-          </div>
-    <div>
-      <div class="rows-head"><span>Cold-start error, same homes</span><span>MAE, kW</span></div>
-      <div class="rows" id="honest"></div>
-      <p class="cap">Lower is better. Same model, same 123 held-out homes; only the inputs change.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Model comparison across deployment phases</h2>
-  <p class="lede muted" style="margin-bottom:28px">I framed deployment as phases. On day 0 we only know the postcode and the house. From day 1, with smart meter consent, we see the home's own electricity history.</p>
-  <div class="two">
-    <div>
-      <h3 style="margin-bottom:6px">Day 0: no meter data</h3>
-      <div class="rows-head"><span>Model</span><span>MAE, kW</span></div>
-      <div class="rows" id="p0"></div>
+  <div class="body">
+    <div class="piece-wrap">
+      <p class="scene">A detached house, 108 m², a cold February day. The bars are its forecast. Their colour is what each half hour costs.</p>
+      <div class="piece tall" role="img" aria-label="Half-hourly heat pump demand for one day with a likely range, each bar coloured by its electricity price, and a running cost"><canvas id="price-c"></canvas></div>
+      <div class="controls">
+        <span class="seg" role="group" aria-label="Tariff">
+          <button type="button" data-t="ag" class="on" aria-pressed="true">Octopus Agile</button><button type="button" data-t="co" aria-pressed="false">Octopus Cosy</button>
+        </span>
+        <button id="price-run" type="button">Run the meter</button>
+      </div>
+      <p class="read" id="price-read" style="margin-top:12px"></p>
+      <p class="cap">Real output of the live app for 19 February 2026, with that day's published unit rates. Standing charges left out.</p>
     </div>
     <div>
-      <h3 style="margin-bottom:6px">Day 1 onward: smart meter history</h3>
-      <div class="rows-head"><span>Model</span><span>MAE, kW</span></div>
-      <div class="rows" id="p1"></div>
+      <p class="lede">Smart tariffs change price every half hour. Agile can be cheap at 3 am and painful at 5 pm; Cosy has three fixed price bands. Which one suits a heat pump depends on when it runs, which depends on the weather, the house and the people inside.</p>
+      <p class="soft">Heatcast forecasts the next day half hour by half hour, with a likely range, then prices every slot on real Octopus tariffs. On this day the same heat costs about £3.49 on Agile and £4.93 on Cosy. Across households, the tariff it recommends is the cheapest of five real ones 97.5% of the time.</p>
+      <p><span class="pill">Flutter</span><span class="pill">Firebase</span><span class="pill">FastAPI in Docker</span><span class="pill">PyTorch</span><span class="pill">LightGBM</span><span class="pill">Deployed on every push</span></p>
     </div>
   </div>
-  <p class="cap">Lower is better. All rows scored on the same 123 cold-start homes over the full timeline.</p>
-  <div class="two" style="margin-top:28px">
-    <div class="note"><b>Gradient boosting wins day 0.</b> Sequence models and the Chronos-2 foundation model are close to blind without the home's own past, and fine-tuning Chronos-2 did not change that.</div>
-    <div class="note"><b>Day 1 is a tie with a difference.</b> LightGBM and TFT score about the same, but TFT gives calibrated 10 to 90% bands (80% coverage of 0.799), so the app can show a likely range.</div>
-  </div>
-</div></section>
-
-<section class="band alt"><div class="wrap">
-  <div class="two">
-    <div>
-      <h2>What I built</h2>
-      <ol class="steps">
-        <li><b>Data pipeline</b>Built on data collected by the project team: filtered 729 system records to 615 usable homes; joined postcode climate data and weather; split into in-system and never-seen homes.</li>
-        <li><b>Features a homeowner can give</b>54 features: weather, heating degree days, building facts and location compressed from 22 climate variables to 3 with UMAP, at no accuracy cost.</li>
-        <li><b>143 LightGBM ablations</b>To find which inputs matter with and without heat telemetry.</li>
-        <li><b>A KNN-conditioned diffusion model</b>A 6M-parameter 1D U-Net that retrieves the five most similar homes' real demand curves and generates 100 possible days, giving a full range rather than one line.</li>
-        <li><b>A phase router in production</b>LightGBM on day 0, TFT from day 1: one if-statement at the prediction endpoint.</li>
-      </ol>
-    </div>
-    <div>
-      <h2>The app</h2>
-      <p>A Flutter web app over a FastAPI forecast service. Every number on screen is labelled for what it is: a forecast for a home like yours, a measured average over the research cohort, or an assumption the user can edit.</p>
-      <ol class="steps">
-        <li><b>Simulate tomorrow</b>Daily kWh with a likely range, the half-hourly curve, and the cheap and peak hours on live Octopus Agile and Cosy rates for the user's region.</li>
-        <li><b>Choose a tariff</b>With no meter data, the app's pick matched the cheapest of five tariffs for 82 of 100 test homes, against 65 for always choosing Agile. On Agile, 86 to 98% of similar homes paid less than with gas.</li>
-        <li><b>Check against your meter</b>Compare a real day's reading with what a similar home would use, and compute the heat pump's efficiency from two real readings.</li>
-        <li><b>Graceful fallback</b>If the forecast service is unavailable, the app shows one real stored forecast day and labels it clearly.</li>
-      </ol>
-      <div class="links"><a class="btn main" href="https://heatcast-88ba4.web.app">Try it: postcode DE1 2AB</a></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h3 style="margin-bottom:14px">From postcode to forecast in three steps</h3>
-  <p class="muted small" style="margin-top:-6px">Real screens from the live app, postcode DE1 2AB.</p>
-  <div class="phones" tabindex="0" aria-label="Screens of the Heatcast app">
+  <div class="phones" tabindex="0" aria-label="Screens of the Heatcast app" style="margin-top:34px">
     <figure><img src="../img/heatcast/app_welcome.jpg" alt="Welcome screen: about 20 kWh and about 3 pounds for a day like tomorrow" width="400" height="860" loading="lazy"><figcaption>A day like tomorrow, before you type anything</figcaption></figure>
-    <figure><img src="../img/heatcast/app_postcode.jpg" alt="Postcode entry" width="400" height="860" loading="lazy"><figcaption>Postcode, for local weather only</figcaption></figure>
-    <figure><img src="../img/heatcast/app_home.jpg" alt="Floor area slider and property type" width="400" height="860" loading="lazy"><figcaption>Size and property type</figcaption></figure>
-    <figure><img src="../img/heatcast/app_hub.jpg" alt="Home screen: about 11 kWh tomorrow, likely 6 to 17, and a simulated week" width="400" height="860" loading="lazy"><figcaption>Tomorrow and the week ahead, with a likely range</figcaption></figure>
-    <figure><img src="../img/heatcast/app_day.jpg" alt="Half-hourly simulated demand curve with a shaded likely range" width="400" height="860" loading="lazy"><figcaption>The half-hourly curve and its range</figcaption></figure>
+    <figure><img src="../img/heatcast/app_postcode.jpg" alt="Postcode entry" width="400" height="860" loading="lazy"><figcaption>A postcode, only for the weather</figcaption></figure>
+    <figure><img src="../img/heatcast/app_home.jpg" alt="Floor area slider and property type" width="400" height="860" loading="lazy"><figcaption>Size and type of home</figcaption></figure>
+    <figure><img src="../img/heatcast/app_hub.jpg" alt="Home screen: about 11 kWh tomorrow, likely 6 to 17, and a simulated week" width="400" height="860" loading="lazy"><figcaption>Tomorrow, with a likely range</figcaption></figure>
+    <figure><img src="../img/heatcast/app_day.jpg" alt="Half-hourly demand curve with a shaded likely range" width="400" height="860" loading="lazy"><figcaption>Every half hour, and its doubt</figcaption></figure>
     <figure><img src="../img/heatcast/app_week.jpg" alt="Seven daily bars with likely ranges" width="400" height="860" loading="lazy"><figcaption>Rougher further out, and it says so</figcaption></figure>
-    <figure><img src="../img/heatcast/app_tariffs.jpg" alt="Average yearly cost on five tariffs and share of homes cheaper than gas" width="400" height="860" loading="lazy"><figcaption>Tariffs and heat pump against gas</figcaption></figure>
+    <figure><img src="../img/heatcast/app_tariffs.jpg" alt="Average yearly cost on five tariffs and share of homes cheaper than gas" width="400" height="860" loading="lazy"><figcaption>Five tariffs, and gas for comparison</figcaption></figure>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap narrow">
-  <h2>Negative result: per-home personalisation</h2>
-  <p>I also prototyped phase 2: learning a per-home correction once 30 days of history exist. It did not beat phase 1. The phase 1 models were already strong, and the remaining errors were too small and noisy for a per-home model to learn. It is reported as a negative result and deferred to future work with a larger held-out cohort.</p>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="pager">
-    <a href="../index.html#work"><span>Back to</span><b>All work</b></a>
-    <a href="thesis.html"><span>Next case study</span><b>Seed variability in deep learning</b></a>
+<section class="band chapter" id="cold"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">II. Cold start</span><h2>The model knows nothing about your house</h2></div>
+    <blockquote>You know nothing, Jon Snow.<cite>Ygritte, Game of Thrones. Also every new heat pump on day one: no meter history, no telemetry, just a postcode and a floor area.</cite></blockquote>
+  </div>
+  <div class="body flip">
+    <div class="piece-wrap">
+      <div class="piece tall" role="img" aria-label="Bars comparing daily R squared on never-seen homes: 0.93 with heat telemetry, 0.61 without"><canvas id="cold-c"></canvas></div>
+      <div class="controls"><button id="cold-run" type="button">Take the telemetry away</button></div>
+      <p class="cap">Daily R² on homes held out at building level, so no home is ever in both training and test.</p>
+    </div>
+    <div>
+      <p class="lede">Most forecasting papers predict a building from its own past. A household that has just had a heat pump installed has no past. That is the "cold start", and it is the case that matters for anyone deciding whether to get one.</p>
+      <p class="soft">I trained on 635 monitored systems and replicated the results on the public UK Electrification of Heat trial. Every evaluation holds out whole buildings, so a model can never quietly memorise a home it is tested on. Under those rules I benchmarked LightGBM against deep time-series models, the Temporal Fusion Transformer and N-HiTS, with geospatial and temporal features built in a Dagster pipeline.</p>
+      <p class="soft">On homes the model has never seen, daily demand reaches R² 0.93. Take away the heat pump's own heat telemetry, which a brand new user does not have, and it drops to 0.61. Both numbers are on the page because both are true, and the second one is the one an app user lives with.</p>
+      <p><span class="pill">LightGBM</span><span class="pill">Temporal Fusion Transformer</span><span class="pill">N-HiTS</span><span class="pill">Dagster</span><span class="pill">Building-level hold-outs</span></p>
+    </div>
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">
-  <p style="margin:0">Ayşe Şimşek · asimsek92@gmail.com · <a href="https://www.linkedin.com/in/ayse-simsk">LinkedIn</a> · <a href="https://github.com/aysesimsek">GitHub</a></p>
+<section class="band chapter" id="median"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">III. The mean</span><h2>Bills add up means, not medians</h2></div>
+    <blockquote>The median isn't the message.<cite>Stephen Jay Gould, 1985. He meant survival statistics. It is also true of electricity bills.</cite></blockquote>
+  </div>
+  <div class="body">
+    <div class="piece-wrap">
+      <p class="scene">Pick a half hour. The curve is everything the heat pump might draw. Most of the time it idles; sometimes it works hard.</p>
+      <div class="piece tall" role="img" aria-label="A skewed distribution of possible demand in one half hour with its median and mean marked, and two daily totals: adding up medians against adding up means"><canvas id="med-c"></canvas></div>
+      <div class="controls"><label for="slot" class="read">Half hour</label><input id="slot" type="range" min="0" max="47" value="34"></div>
+      <p class="read" id="med-read" style="margin-top:12px"></p>
+      <p class="cap">Illustration on the app's real forecast: each half hour's range is fitted with a log-normal curve through its 10th and 90th percentiles.</p>
+    </div>
+    <div>
+      <p class="lede">A heat pump's demand is lopsided: long quiet stretches, short bursts of hard work. For a lopsided distribution the median, the usual "most likely" value, sits well below the mean.</p>
+      <p class="soft">That is harmless for a chart and expensive for a bill. A bill is a sum, and sums are made of means. Add up 48 medians and the day comes out far too cheap. Making the probabilistic models report their predictive mean cut the per-step bias 6.3-fold and halved how much they under-estimated bills.</p>
+      <div class="facts">
+        <div><div class="n">6.3×</div><div class="l">less bias per half hour, reporting the mean</div></div>
+        <div><div class="n">½</div><div class="l">the bill under-estimation</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band chapter" id="trust"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">IV. When to trust it</span><h2>Three feet deep, on average</h2></div>
+    <blockquote>A statistician drowned crossing a river that was three feet deep on average.<cite>Old statisticians' joke. Grid planning is the average. Your bill is the river.</cite></blockquote>
+  </div>
+  <p class="lede" style="max-width:860px">The most useful result was a map of where the forecasts can be trusted. Errors for individual homes partly cancel when you add homes together, so the same model is excellent for some decisions and only rough for others.</p>
+  <div class="trust">
+    <div><div class="n">Near exact</div><b>Feeder planning and tariff choice</b><span>Summed over a street, errors cancel. Comparing tariffs, a shared error cancels too: the cheapest one is picked for 97.5% of households.</span></div>
+    <div><div class="n">Biased</div><b>One household's bill</b><span>For a single home, the estimate can be off in a consistent direction. So the app shows a range and says so, rather than promising a number.</span></div>
+  </div>
+  <div class="side" style="max-width:860px">
+    <h3>Who did what</h3>
+    <p class="soft" style="margin:0">Part of a Newcastle University heat pump project. Colleagues collected the monitoring data and did the first exploratory analysis. The forecasting models, the evaluation and the Heatcast app are my work.</p>
+  </div>
+</div></section>
+
+<footer class="band chapter"><div class="wrap">
+  <p><a class="go" href="../index.html">Back to all work</a><a class="go" href="https://heatcast-88ba4.web.app">Try the app</a></p>
 </div></footer>
 
-<script>
-{
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const render = (id, rows, max) => {
-    const el = document.getElementById(id);
-    const best = Math.min(...rows.map(r => r[1]));
-    el.innerHTML = rows.map(([n, v]) =>
-      `<div class="row${v === best ? ' win' : ''}"><span>${esc(n)}</span><span class="bar"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="v">${v.toFixed(3)}</span></div>`
-    ).join('');
-  };
-  render('honest', [
-    ['Benchmark, uses own heat meter', 0.235],
-    ['App inputs, empty heat lags', 0.405],
-    ['App inputs, median-lookup heat', 0.322]
-  ], 0.45);
-  const honest = document.querySelectorAll('#honest .row');
-  honest.forEach(r => r.classList.remove('win'));
-  honest[2].classList.add('win');
-  render('p0', [
-    ['LightGBM, median-lookup', 0.322],
-    ['KNN diffusion', 0.333],
-    ['LightGBM, no heat inputs', 0.338],
-    ['Linear baseline', 0.375],
-    ['TFT, masked training', 0.419],
-    ['NHITS', 0.425],
-    ['TFT', 0.439],
-    ['Chronos-2', 0.441]
-  ], 0.45);
-  render('p1', [
-    ['LightGBM, meter lags', 0.193],
-    ['TFT', 0.198],
-    ['TFT, masked training', 0.201],
-    ['NHITS', 0.235],
-    ['Chronos-2, fine-tuned', 0.239],
-    ['Chronos-2, zero-shot', 0.280],
-    ['KNN diffusion + history', 0.335]
-  ], 0.45);
-}
-</script>
+<script src="heatcast.js"></script>
+<script src="../flair.js"></script>
 </body>
 </html>
