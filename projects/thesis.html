@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Structure of Stochasticity</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../night.css">
 <style>.scene{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:14px}.piece.tall{height:clamp(380px,46vw,520px)}select{font:16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink)}</style>
+<link rel="stylesheet" href="../flair.css">
 </head>
 <body>
 
@@ -20,8 +21,9 @@
 
 <header class="band"><div class="wrap">
   <div class="hero-top" style="margin-bottom:36px">
-    <h1>The structure of stochasticity.</h1>
+    <h1 class="kinetic">The structure of stochasticity.</h1>
     <div>
+      <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:22px">No man ever steps in the same river twice.<cite>Heraclitus</cite></blockquote>
       <p class="who"><b>PhD thesis, Newcastle University</b>Supervised by Dr A. Stephen McGough. Viva passed July 2026.</p>
       <p class="soft" style="margin:0">Change only the random seed and a network can land tens of points away. The thesis turns that nuisance into something you can measure, explain and budget for, in three papers built on tens of thousands of trained models.</p>
     </div>
@@ -35,8 +37,8 @@
 
 <section class="band chapter" id="ssa"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">I. The law of large numbers</span><h2>How many seeds are enough?</h2></div>
-    <blockquote>Jacob Bernoulli proved that averages settle as trials pile up, then asked how many trials are enough. For his example, the answer was 25,550.<cite>After Ars Conjectandi, 1713</cite></blockquote>
+    <div><span class="num">I. Damned lies</span><h2>How many seeds are enough?</h2></div>
+    <blockquote>There are three kinds of lies: lies, damned lies, and statistics. <span class="mine">And the best seed.</span><cite>Popularised by Mark Twain, who credited Disraeli. The fourth is mine.</cite></blockquote>
   </div>
   <p class="paper"><i>Seed Sensitivity Analysis: how many seeds are enough, and how far can a few-seed result be trusted?</i> Cengiz and McGough. In preparation for journal submission.</p>
   <div class="body">
@@ -78,8 +80,8 @@
 
 <section class="band chapter" id="bsa"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">II. The Rashomon effect</span><h2>Where seeds disagree</h2></div>
-    <blockquote>Leo Breiman named it after Kurosawa's film, where four witnesses tell four true-sounding stories of one event: many equally good models, telling the data differently.<cite>After Breiman, Statistical Modeling: The Two Cultures, 2001</cite></blockquote>
+    <div><span class="num">II. Some are useful</span><h2>Where seeds disagree</h2></div>
+    <blockquote>All models are wrong, but some are useful. <span class="mine">The question is where.</span><cite>George E. P. Box, statistician. The question is mine.</cite></blockquote>
   </div>
   <p class="paper"><i>Where seeds disagree: the behavioural structure of seed-induced variability in deep image classifiers.</i> Cengiz and McGough. In preparation for journal submission.</p>
   <div class="body flip">
@@ -108,8 +110,8 @@
 
 <section class="band chapter" id="asa"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">III. Vox populi</span><h2>One run, or many?</h2></div>
-    <blockquote>In 1907 Francis Galton found that the middle guess of 787 fairgoers missed an ox's weight by less than one percent. Crowds are wise when their errors differ.<cite>After Galton, Vox Populi, Nature, 1907</cite></blockquote>
+    <div><span class="num">III. The whole</span><h2>One run, or many?</h2></div>
+    <blockquote>The whole is greater than the sum of its parts.<cite>After Aristotle, Metaphysics</cite></blockquote>
   </div>
   <p class="paper"><i>Augmentation Sensitivity Analysis: evaluating data augmentation across random seeds.</i> Cengiz and McGough. In preparation for journal submission.</p>
   <div class="body">
@@ -126,7 +128,7 @@
     </div>
     <div>
       <p class="lede">Augmentation strategies are judged by the mean accuracy of a few runs. I showed that the verdict can flip sign depending on whether you look at one model or many.</p>
-      <p class="soft">Across 42 configurations and seven strategies, including two cheap train-free strategies I introduced, ProxyAug and ContextAug, every strategy lowered the accuracy of single models on average. Yet augmentation made seeds err on different images, so their vote improved, by up to 12 points on one medical domain. Galton's crowd, rebuilt from neural networks.</p>
+      <p class="soft">Across 42 configurations and seven strategies, including two cheap train-free strategies I introduced, ProxyAug and ContextAug, every strategy lowered the accuracy of single models on average. Yet augmentation made seeds err on different images, so their vote improved, by up to 12 points on one medical domain. In 1907 Francis Galton saw 787 fairgoers guess an ox's weight; their middle guess was within one percent. A crowd is wise when its errors differ, and that is what augmentation does to seeds.</p>
       <div class="facts">
         <div><div class="n">+12.1 pts</div><div class="l">for the vote in the example, while one model lost 0.5</div></div>
         <div><div class="n">89%</div><div class="l">of cases where augmentation decorrelated the seeds' errors</div></div>
@@ -149,5 +151,6 @@
 </div></section>
 
 <script src="thesis.js"></script>
+<script src="../flair.js"></script>
 </body>
 </html>

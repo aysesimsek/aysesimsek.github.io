@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayşe Şimşek</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an artist-scientist's portfolio, quiet and confident, one idea carried through
    IDEA a night river delta: one source, many possible paths. Every project is a meditation on uncertainty, each chapter opens with a philosopher
@@ -76,6 +76,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 @media(max-width:820px){.hero-top,.ch-head,.body,.body.flip,footer .wrap{grid-template-columns:minmax(0,1fr)}.body.flip .piece-wrap{order:0}.more{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}.facts>div{padding:12px 0;border-bottom:1px solid var(--line)}.cave{grid-template-columns:minmax(0,1fr)}.cave>div+div{border-left:0;border-top:1px solid var(--line)}nav b{width:100%;padding-top:10px}nav .wrap{gap:0 18px}}
 </style>
+<link rel="stylesheet" href="flair.css">
 </head>
 <body>
 
@@ -88,7 +89,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 
 <header class="band" style="padding-bottom:0"><div class="wrap">
   <div class="hero-top">
-    <h1>You cannot train the same network twice.</h1>
+    <h1 class="kinetic">You cannot train the same network twice.</h1>
     <div>
       <p class="who"><b>Ayşe Şimşek</b>Machine learning researcher and engineer. PhD, Newcastle University. Based in Istanbul.</p>
       <p class="soft" style="margin:0">Heraclitus said no one steps in the same river twice. My work is about what that means for machine learning: measuring the uncertainty, and building systems that are honest about it.</p>
@@ -106,8 +107,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 
 <section class="band chapter" id="river" style="margin-top:clamp(36px,6vw,96px)"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">I. The river</span><h2>The structure of stochasticity</h2></div>
-    <blockquote>"Everything flows, and nothing stays still."<cite>Heraclitus, as reported by Plato</cite></blockquote>
+    <div><span class="num">I. Dice</span><h2>The structure of stochasticity</h2></div>
+    <blockquote>God does not play dice. <span class="mine">Neural networks do.</span><cite>Albert Einstein, as popularly quoted. The reply is mine.</cite></blockquote>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -134,8 +135,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 
 <section class="band chapter"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">II. Laplace's demon</span><h2>Heatcast</h2></div>
-    <blockquote>Laplace imagined an intellect that knew every force in nature, and so saw the future as clearly as the past.<cite>After Pierre-Simon Laplace, 1814</cite></blockquote>
+    <div><span class="num">II. Prophecy</span><h2>Heatcast</h2></div>
+    <blockquote>Prediction is very difficult, especially about the future.<cite>Danish saying, usually credited to Niels Bohr</cite></blockquote>
   </div>
   <div class="body flip">
     <div class="piece-wrap">
@@ -143,7 +144,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
       <p class="cap">A real forecast from the app: a 108 m² detached home in DE1, 19 Feb 2026. About 20 kWh, likely 11 to 30. The red lines are possible tomorrows drawn from the model's range.</p>
     </div>
     <div>
-      <p class="lede">No demon is available, so Heatcast forecasts something more useful: a likely range. From a postcode and a few facts about a house, it tells a UK homeowner what a heat pump would use there tomorrow, and what it would cost on each tariff.</p>
+      <p class="lede">Nobody can promise tomorrow, so Heatcast forecasts something more useful: a likely range. From a postcode and a few facts about a house, it tells a UK homeowner what a heat pump would use there tomorrow, and what it would cost on each tariff.</p>
       <p class="soft">Built with NNZA on 615 real heat pump homes. I led the models, the evaluation, the forecast service and the mobile app.</p>
       <div class="cave">
         <div><div class="n">0.235 kW</div><div class="l">The shadow on the wall. The benchmark error, which quietly used each home's own heat meter.</div></div>
@@ -157,8 +158,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 
 <section class="band chapter"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">III. The crowd</span><h2>CrowdSim</h2></div>
-    <blockquote>In 1895 Gustave Le Bon wrote that in a crowd, every feeling is contagious.<cite>After The Crowd: A Study of the Popular Mind</cite></blockquote>
+    <div><span class="num">III. Other people</span><h2>CrowdSim</h2></div>
+    <blockquote>Hell is other people.<cite>Jean-Paul Sartre, No Exit, 1944</cite></blockquote>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -170,7 +171,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
       <p class="cap">A simplified live sketch of the idea. The research model is validated against real pedestrian data.</p>
     </div>
     <div>
-      <p class="lede">I took Le Bon literally. In my simulator, stress is not passed person to person. It is left in the floor, spreads, and fades, like a scent. That shared field turns out to be a map of where a crowd will crush.</p>
+      <p class="lede">Sartre meant it about the gaze of others. In a packed corridor it is literal. In my simulator, stress is not passed person to person. It is left in the floor, spreads, and fades, like a scent. That shared field turns out to be a map of where a crowd will crush.</p>
       <p class="soft">On the real geometry of the 2022 Itaewon alley it reproduces the crush in the middle. A one-way rule halves the peak density. Feed it any floor plan and it ranks fixes by how many people get out.</p>
       <div class="facts">
         <div><div class="n">11.1</div><div class="l">people/m² simulated at Itaewon, against 9.95 documented</div></div>
@@ -185,7 +186,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 <section class="band chapter"><div class="wrap">
   <div class="ch-head">
     <div><span class="num">IV. Kairos</span><h2>Stroke CT triage</h2></div>
-    <blockquote>"Life is short, the art long, opportunity fleeting."<cite>Hippocrates, Aphorisms</cite></blockquote>
+    <blockquote>Lost time is never found again.<cite>Benjamin Franklin, Poor Richard's Almanack</cite></blockquote>
   </div>
   <div class="body flip">
     <div class="piece-wrap">
@@ -193,7 +194,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
       <p class="cap">Abstract illustration, not patient data.</p>
     </div>
     <div>
-      <p class="lede">The Greeks had two words for time: chronos, the clock, and kairos, the right moment. In a stroke, the right moment is short.</p>
+      <p class="lede">Stroke doctors say it in three words: time is brain. The Greeks had a word for the moment that must not be missed, kairos.</p>
       <p class="soft">With a healthcare AI startup, working alongside neuroscientists and radiologists, I built models that segment stroke lesions on brain CT, the first scan most emergency patients get, so the people deciding can see sooner.</p>
       <a class="go" href="projects/asklepion.html">Read the case study</a><a class="go" href="https://asklepion.health">asklepion.health</a>
     </div>
@@ -271,7 +272,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
   };
   const drawRiver = now => {
     const { g, W, H } = R, narrow = W < 560;
-    const ml = narrow ? 16 : 40, mr = narrow ? 70 : 150, top = H * 0.1, bot = H * 0.92;
+    const ml = narrow ? 16 : 40, mr = narrow ? 92 : 150, top = H * 0.1, bot = H * 0.92;
     const x = t => ml + t * (W - ml - mr), y = v => bot - (v - 0.1) / 0.82 * (bot - top);
     const grow = still ? 1 : Math.min(1, (now - born) / 2400), n = Math.max(2, Math.round(grow * 90));
     g.clearRect(0, 0, W, H);
@@ -301,7 +302,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
   };
   makeRuns();
   loop(rc, drawRiver);
-  document.getElementById('retrain').addEventListener('click', () => { seedN++; makeRuns(); if (still) drawRiver(performance.now()); });
+  document.getElementById('retrain').addEventListener('click', () => { seedN++; makeRuns(); window.reseedTitle && window.reseedTitle(); if (still) drawRiver(performance.now()); });
 
   /* I. Seeds you can afford */
   const sc = document.getElementById('seeds-c'), kIn = document.getElementById('k');
@@ -459,5 +460,6 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
   if (still) { drawRiver(performance.now()); drawFC(0); drawCrowd(0); drawCT(0); }
 }
 </script>
+<script src="flair.js"></script>
 </body>
 </html>
