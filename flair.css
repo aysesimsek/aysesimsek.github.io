@@ -78,18 +78,23 @@ h1,h2{cursor:default}
 .piece-wrap > p.read{margin:12px 0 0}
 @media(max-width:560px){.piece-wrap{padding:14px 12px 12px;margin-inline:-4px}}
 .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.brand-mark{width:48px;height:42px;flex:none;overflow:visible}
-.brand-mark .pegs circle{fill:var(--ink);opacity:.75}
-.brand-mark .pegs .bar{fill:var(--red);opacity:1}
-.brand-mark .ball{fill:var(--red);filter:drop-shadow(0 0 4px rgba(255,91,58,.8))}
-.brand-mark .sig{fill:none;stroke:var(--red);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:0}
-.brand:hover .brand-mark .sig{animation:sigd .9s cubic-bezier(.2,.8,.2,1)}
-@keyframes sigd{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.brand-die{width:34px;height:34px;flex:none;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(255,91,58,.35));transform:rotate(-8deg);transition:transform .35s cubic-bezier(.2,.8,.2,1.5)}
+.brand-die rect{fill:var(--red)}
+.brand-die .pips circle{fill:#120a08}
+.brand:hover .brand-die{transform:rotate(6deg) scale(1.1)}
+.brand-die.spin{animation:dieroll .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes dieroll{0%{transform:rotate(-8deg) translateY(0)}35%{transform:rotate(200deg) translateY(-7px) scale(1.12)}70%{transform:rotate(330deg) translateY(1px)}100%{transform:rotate(352deg)}}
 .brand-text{display:flex;flex-direction:column;line-height:1}
 .brand-name{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
-.brand-name .bn-f{font-family:"Fraunces",Georgia,serif;font-size:22px;font-weight:400;font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1}
-.brand-name .bn-l{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.3em;color:var(--red)}
-.bn-tag{font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);letter-spacing:.06em;margin-top:5px;white-space:nowrap}
+.brand-name .ch{display:inline-block;transform-origin:50% 60%}
+.brand.flip .ch{animation:chflip .55s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--i) * 45ms)}
+.brand.flip .bn-l .ch{animation-delay:calc(180ms + var(--i) * 45ms)}
+@keyframes chflip{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-6px) rotate(-12deg)}70%{transform:translateY(1px) rotate(4deg)}100%{transform:none}}
+.brand-name .bn-f{font-family:"Fraunces",Georgia,serif;font-size:23px;font-weight:500;font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1}
+.brand-name .bn-l{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.3em;color:var(--red)}
+.bn-tag{font:500 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);letter-spacing:.03em;margin-top:5px;white-space:nowrap;min-height:11px}
+.bn-c{color:var(--red);animation:blink 1s steps(1) infinite;margin-left:1px}
+@keyframes blink{50%{opacity:0}}
 .brand:hover .bn-f{color:var(--red)}
 /* Floating nav */
 nav{position:sticky;top:10px;margin:10px auto 0;width:min(1300px,calc(100% - 20px));border:1px solid var(--line);border-radius:999px;background:rgba(13,21,23,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 10px 30px rgba(0,0,0,.25);padding-inline:22px!important;transition:box-shadow .3s,background .3s;overflow:hidden}
@@ -99,7 +104,7 @@ nav .wrap{position:relative;min-height:60px!important}
 nav .wrap > a{position:relative;padding:18px 2px!important;transition:color .25s}
 nav .wrap > a[aria-current="page"]{color:var(--ink)}
 .nav-ink{position:absolute;left:0;bottom:12px;height:2px;background:var(--red);border-radius:2px;opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
-@media(max-width:560px){nav{border-radius:18px;padding-inline:14px!important;top:8px;width:calc(100% - 16px)}.bn-tag{display:none}.brand-mark{width:32px;height:28px}.brand-name .bn-f{font-size:19px}}
+@media(max-width:560px){nav{border-radius:18px;padding-inline:14px!important;top:8px;width:calc(100% - 16px)}.bn-tag{display:none}.brand-die{width:28px;height:28px}.brand-name .bn-f{font-size:19px}}
 @media(max-width:560px){
   nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
   nav .wrap::-webkit-scrollbar{display:none}

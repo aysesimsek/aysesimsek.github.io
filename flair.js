@@ -239,42 +239,42 @@
   if (cvSlot) fetch(root + 'cv/Ayse_SIMSEK_CV.pdf', { method: 'HEAD' }).then(r => { if (r.ok) cvSlot.hidden = false; }).catch(() => {});
 }
 
-/* Brand: an A made of Galton pegs, an S drawn as a sigmoid; a living name; a nav that follows you */
+/* Brand: a die whose six pips are a Galton board; letters that roll; a subtitle that keeps changing */
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MARK = '<svg class="brand-mark" viewBox="0 0 64 56" aria-hidden="true">'
-    + '<g class="pegs"><circle cx="20" cy="18" r="2.4"/><circle cx="15" cy="27" r="2.4"/><circle cx="25" cy="27" r="2.4"/><circle cx="10" cy="36" r="2.4"/><circle class="bar" cx="20" cy="36" r="2.4"/><circle cx="30" cy="36" r="2.4"/><circle cx="5.5" cy="45" r="2.4"/><circle cx="34.5" cy="45" r="2.4"/></g>'
-    + '<circle class="ball" cx="20" cy="8" r="3.6"/>'
-    + '<path class="sig" d="M37 46 C51 46 45 10 59 10"/></svg>';
+  const FACES = { 1: [[32, 32]], 2: [[20, 20], [44, 44]], 3: [[18, 18], [32, 32], [46, 46]], 4: [[20, 20], [44, 20], [20, 44], [44, 44]], 5: [[18, 18], [46, 18], [32, 32], [18, 46], [46, 46]], G: [[32, 18], [23, 32], [41, 32], [14, 46], [32, 46], [50, 46]] };
+  const pipsOf = k => FACES[k].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.2"/>`).join('');
   const b = document.querySelector('nav b');
   if (b) {
     const host = b.querySelector('a') || b;
     host.classList.add('brand');
-    host.setAttribute('title', 'A for a Galton board, S for a sigmoid: randomness, then learning.');
-    host.innerHTML = MARK + '<span class="brand-text"><span class="brand-name" aria-label="Ayse SIMSEK"><span class="bn-f">Ayse</span><span class="bn-l">SIMSEK</span></span><span class="bn-tag">machine learning, with error bars</span></span>';
-    const ball = host.querySelector('.ball');
-    const drop = () => {
-      if (still) return;
-      const path = [[20, 8]]; let x = 20;
-      for (const y of [18, 27, 36, 45]) { x += (Math.random() < 0.5 ? -5 : 5) * (y === 18 ? 0 : 1); path.push([x, y - 5]); }
-      path.push([x, 54]);
-      ball.animate(path.map(([px, py], i) => ({ transform: `translate(${px - 20}px, ${py - 8}px)`, offset: i / (path.length - 1) })), { duration: 900, easing: 'cubic-bezier(.4,0,.6,1)' });
+    host.setAttribute('title', 'Six pips, arranged as a Galton board. Click the die.');
+    const name = (w, cls) => `<span class="${cls}">${[...w].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join('')}</span>`;
+    host.innerHTML = `<svg class="brand-die" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14"/><g class="pips">${pipsOf('G')}</g></svg><span class="brand-text"><span class="brand-name" aria-label="Ayse SIMSEK">${name('Ayse', 'bn-f')}${name('SIMSEK', 'bn-l')}</span><span class="bn-tag" aria-hidden="true"><span class="bn-t"></span><span class="bn-c">_</span></span></span>`;
+    const die = host.querySelector('.brand-die'), pips = die.querySelector('.pips');
+    let rolling = false;
+    const roll = e => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (rolling) return; rolling = true;
+      die.classList.remove('spin'); void die.getBoundingClientRect(); die.classList.add('spin');
+      let n = 0; const keys = ['1', '2', '3', '4', '5'];
+      const t = setInterval(() => { pips.innerHTML = pipsOf(keys[Math.floor(Math.random() * 5)]); if (++n > 7) { clearInterval(t); pips.innerHTML = pipsOf('G'); rolling = false; } }, 80);
+      host.classList.remove('flip'); void host.offsetWidth; host.classList.add('flip');
     };
-    const parts = [...host.querySelectorAll('.bn-f, .bn-l')], orig = parts.map(p => p.textContent);
-    const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let busy = false;
-    const scramble = () => {
-      if (busy || still) return; busy = true;
-      const t1 = performance.now();
-      const step = now => {
-        const k = (now - t1) / 650;
-        parts.forEach((p, j) => { const o = orig[j]; p.textContent = [...o].map((c, i) => (i + j * 4) / 10 < k ? c : (j ? CH : CH.toLowerCase())[Math.floor(Math.random() * 36)]).join(''); });
-        if (k < 1.05) requestAnimationFrame(step); else { parts.forEach((p, j) => p.textContent = orig[j]); busy = false; }
-      };
-      requestAnimationFrame(step);
+    die.addEventListener('click', roll);
+    host.addEventListener('pointerenter', () => { if (still) return; host.classList.remove('flip'); void host.offsetWidth; host.classList.add('flip'); });
+    if (!still) setTimeout(roll, 500);
+    /* a subtitle that types itself */
+    const LINES = ['trains models, then trains them again', 'rolls dice for science', 'forecasts winters', 'finds strokes on CT scans', 'herds simulated crowds', 'teaches machines to doubt', 'counts seeds, not sheep', 'turns data into pictures'];
+    const out = host.querySelector('.bn-t');
+    let li = Math.floor(Math.random() * LINES.length), ci = 0, del = false;
+    const type = () => {
+      const L = LINES[li];
+      if (!del) { ci++; out.textContent = L.slice(0, ci); if (ci >= L.length) { del = true; return setTimeout(type, 2400); } return setTimeout(type, 45 + Math.random() * 40); }
+      ci--; out.textContent = L.slice(0, ci); if (ci <= 0) { del = false; li = (li + 1) % LINES.length; return setTimeout(type, 300); }
+      setTimeout(type, 22);
     };
-    host.addEventListener('pointerenter', () => { drop(); scramble(); });
-    setTimeout(() => { drop(); scramble(); }, 350);
+    if (still) out.textContent = LINES[0]; else setTimeout(type, 900);
   }
   /* Nav: a sliding red ink under links, and a reading-progress line */
   const nav = document.querySelector('nav');
