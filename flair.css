@@ -134,3 +134,15 @@ footer .links a.ic{justify-content:center;margin:0}
 .foot-mail{color:var(--soft);text-decoration:none;font-size:15px}
 .foot-mail:hover{color:var(--red)}
 .site-foot .foot-row:first-child{border-top:0;padding-top:0}
+/* Stat cards and tag rows: one tidy system on every page */
+.facts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px!important;border-top:0!important;margin:22px 0!important}
+.facts>div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px!important;border-bottom:1px solid var(--line)!important;display:flex;flex-direction:column;justify-content:space-between;min-height:104px}
+.facts .n{font-size:clamp(24px,2.1vw,31px)!important;line-height:1.05!important;white-space:nowrap!important;letter-spacing:-.01em}
+.facts .l{font-size:13px!important;line-height:1.4!important;margin-top:10px!important;color:var(--soft)}
+.facts>div:first-child .n{color:var(--ink)}
+p:has(> .pill){display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+p:has(> .pill) .pill{margin:0!important}
+.pill{background:rgba(255,255,255,.02)}
+@media(max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div{min-height:92px;padding:12px!important}.facts .n{font-size:22px!important;white-space:normal!important}}
+.body .facts .n{font-size:clamp(21px,1.75vw,26px)!important;white-space:normal!important;text-wrap:balance}
+.body .facts{grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}
