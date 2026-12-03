@@ -77,18 +77,16 @@ h1,h2{cursor:default}
 .piece-wrap .cap::before{content:"About this figure: ";color:var(--ink);font-weight:600}
 .piece-wrap > p.read{margin:12px 0 0}
 @media(max-width:560px){.piece-wrap{padding:14px 12px 12px;margin-inline:-4px}}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand-mark{width:26px;height:26px;flex:none;overflow:visible}
-.brand-mark path{fill:none;stroke-linecap:round;stroke-width:4;stroke-dasharray:80;stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
-.brand-mark .bm-a{stroke:var(--sage);opacity:.6}
-.brand-mark .bm-r{stroke:var(--red);stroke-width:5.5}
-.brand-mark circle{fill:var(--red);transform-origin:56px 12px;animation:bmp 2.6s ease-in-out infinite}
-@keyframes bmp{50%{transform:scale(1.35)}}
-.brand:hover .brand-mark path{animation:bmd .9s cubic-bezier(.2,.8,.2,1)}
-@keyframes bmd{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
-.brand-name{font-family:"Fraunces",Georgia,serif;font-size:19px;font-weight:400;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.brand-name .bn-l{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--red);vertical-align:1px;margin-left:2px}
-.brand:hover .brand-name .bn-f{font-style:italic}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);position:relative}
+.brand-mark{width:30px;height:30px;flex:none;border-radius:8px;background:#0a1113;border:1px solid var(--line);padding:2px;transition:transform .5s cubic-bezier(.2,.8,.2,1.4),border-color .3s}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.08);border-color:var(--red)}
+.brand-name{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}
+.brand-name .bn-f{font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:400;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:.005em;transition:font-variation-settings .4s}
+.brand:hover .brand-name .bn-f{font-style:italic;color:var(--red)}
+.brand-name .bn-l{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.28em;color:var(--red);font-variant-numeric:tabular-nums}
+.brand:hover .brand-name .bn-l{color:var(--ink)}
+.bn-seed{position:absolute;left:40px;top:100%;margin-top:-4px;font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);letter-spacing:.04em;opacity:0;transform:translateY(-3px);transition:opacity .3s,transform .3s;pointer-events:none}
+.brand:hover .bn-seed{opacity:.85;transform:none}
 @media(max-width:560px){
   nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
   nav .wrap::-webkit-scrollbar{display:none}

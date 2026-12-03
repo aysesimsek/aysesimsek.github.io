@@ -239,28 +239,61 @@
   if (cvSlot) fetch(root + 'cv/Ayse_SIMSEK_CV.pdf', { method: 'HEAD' }).then(r => { if (r.ok) cvSlot.hidden = false; }).catch(() => {});
 }
 
-/* Brand: a living name, and a tab that notices you left */
+/* Brand: a generative mark drawn from the visitor's seed, a living name, and a tab that notices you left */
 {
+  const getSeed = () => { try { return +JSON.parse(localStorage.getItem('siteSeed') || '0') || 42; } catch (e) { return 42; } };
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || n;
+  const RED = css('--red') || '#ff5b3a', SAGE = '#8fb3a5';
+  const runsFor = sd => {
+    let s = sd * 7919 % 2147483647 || 1; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+    const ga = () => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * r()); };
+    const runs = [];
+    for (let i = 0; i < 7; i++) { const fin = 0.35 + r() * 0.6, tau = 0.15 + r() * 0.25, p = []; let w = 0; for (let k = 0; k <= 24; k++) { const t = k / 24; w = w * 0.7 + ga() * 0.025 * (1 - t); p.push([t, (fin) * (1 - Math.exp(-t / tau)) + w]); } p[24][1] = fin; runs.push({ p, fin }); }
+    const best = runs.reduce((a, b) => b.fin > a.fin ? b : a);
+    return { runs, best };
+  };
+  const paint = (g, S, data, grow, bg) => {
+    g.clearRect(0, 0, S, S);
+    if (bg) { g.fillStyle = '#0d1517'; g.beginPath(); g.roundRect ? g.roundRect(0, 0, S, S, S * 0.22) : g.rect(0, 0, S, S); g.fill(); }
+    const pad = S * 0.14, x = t => pad + t * (S - 2 * pad), y = v => S - pad - v * (S - 2 * pad);
+    const n = Math.max(1, Math.round(grow * 24));
+    data.runs.forEach(R => { if (R === data.best) return; g.beginPath(); R.p.slice(0, n + 1).forEach(([t, v], k) => k ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v))); g.strokeStyle = SAGE; g.globalAlpha = 0.55; g.lineWidth = S / 22; g.lineCap = 'round'; g.stroke(); g.globalAlpha = 1; });
+    g.beginPath(); data.best.p.slice(0, n + 1).forEach(([t, v], k) => k ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v))); g.strokeStyle = RED; g.lineWidth = S / 11; g.stroke();
+    const [tt, vv] = data.best.p[n]; g.beginPath(); g.arc(x(tt), y(vv), S / 9, 0, 6.29); g.fillStyle = RED; g.fill();
+  };
+  const seed = getSeed(), data = runsFor(seed);
+  /* favicon from the same seed */
+  try {
+    const fc = document.createElement('canvas'); fc.width = fc.height = 64; paint(fc.getContext('2d'), 64, data, 1, true);
+    let link = document.querySelector('link[rel="icon"]'); if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
+    link.type = 'image/png'; link.href = fc.toDataURL('image/png');
+  } catch (e) {}
   const b = document.querySelector('nav b');
   if (b) {
     const host = b.querySelector('a') || b;
     host.classList.add('brand');
-    host.innerHTML = '<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 C22 48 26 30 56 24" class="bm-a"/><path d="M8 52 C22 46 30 40 56 40" class="bm-a"/><path d="M8 52 C20 44 26 16 56 12" class="bm-r"/><circle cx="56" cy="12" r="5"/></svg><span class="brand-name" aria-label="Ayse SIMSEK"><span class="bn-f">Ayse</span> <span class="bn-l">SIMSEK</span></span>';
+    host.innerHTML = '<canvas class="brand-mark" width="64" height="64" aria-hidden="true"></canvas><span class="brand-name" aria-label="Ayse SIMSEK"><span class="bn-f">Ayse</span><span class="bn-l">SIMSEK</span></span><span class="bn-seed" aria-hidden="true">run #' + seed + '</span>';
+    const cv = host.querySelector('canvas'), g = cv.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = data, t0 = performance.now(), raf = 0;
+    const grow = () => { cancelAnimationFrame(raf); t0 = performance.now(); const step = now => { const k = still ? 1 : Math.min(1, (now - t0) / 900); paint(g, 64, cur, 1 - (1 - k) ** 3, false); if (k < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+    grow();
     const parts = [...host.querySelectorAll('.bn-f, .bn-l')], orig = parts.map(p => p.textContent);
     const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     let busy = false;
     const scramble = () => {
-      if (busy || matchMedia('(prefers-reduced-motion: reduce)').matches) return; busy = true;
-      const t0 = performance.now();
+      if (busy || still) return; busy = true;
+      const t1 = performance.now();
       const step = now => {
-        const k = (now - t0) / 650;
+        const k = (now - t1) / 650;
         parts.forEach((p, j) => { const o = orig[j]; p.textContent = [...o].map((c, i) => (i + j * 4) / 10 < k ? c : (j ? CH : CH.toLowerCase())[Math.floor(Math.random() * 36)]).join(''); });
         if (k < 1.05) requestAnimationFrame(step); else { parts.forEach((p, j) => p.textContent = orig[j]); busy = false; }
       };
       requestAnimationFrame(step);
     };
-    host.addEventListener('pointerenter', scramble);
-    setTimeout(scramble, 400);
+    host.addEventListener('pointerenter', () => { cur = runsFor(1 + Math.floor(Math.random() * 99998)); grow(); scramble(); host.classList.add('alt'); });
+    host.addEventListener('pointerleave', () => { cur = data; grow(); host.classList.remove('alt'); });
+    setTimeout(scramble, 300);
   }
   const base = document.title;
   const AWAY = ['Come back, the run is not finished', 'Still training without you…', 'Your seed misses you', 'p(you return) = 0.97'];
