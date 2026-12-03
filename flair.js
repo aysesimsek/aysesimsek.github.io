@@ -25,30 +25,41 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.3 });
   document.querySelectorAll('blockquote').forEach(q => still ? q.classList.add('in') : io.observe(q));
 
-  /* Kinetic headline: every letter is a seed */
-  const h = document.querySelector('h1.kinetic');
-  if (h) {
+  /* Kinetic headlines: every letter is a seed */
+  let seed = 3;
+  const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const kin = h => {
     const text = h.textContent; h.textContent = ''; h.setAttribute('aria-label', text);
     const letters = [];
     text.split(' ').forEach((word, wi, arr) => {
-      const wspan = document.createElement('span'); wspan.style.whiteSpace = 'nowrap'; wspan.setAttribute('aria-hidden', 'true');
-      [...word].forEach(ch => { const s = document.createElement('span'); s.className = 'k-l'; s.textContent = ch; wspan.appendChild(s); letters.push(s); });
-      h.appendChild(wspan); if (wi < arr.length - 1) h.appendChild(document.createTextNode(' '));
+      const w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.setAttribute('aria-hidden', 'true');
+      [...word].forEach(ch => { const s = document.createElement('span'); s.className = 'k-l'; s.textContent = ch; w.appendChild(s); letters.push(s); });
+      h.appendChild(w); if (wi < arr.length - 1) h.appendChild(document.createTextNode(' '));
     });
-    let seed = 3;
-    const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const scatter = amt => letters.forEach(s => {
-      const dy = (r() - 0.5) * amt, rot = (r() - 0.5) * amt * 0.5;
-      s.style.transform = `translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
-      s.classList.toggle('hot', amt > 0 && r() < 0.06);
-    });
-    window.reseedTitle = () => {
-      if (still) return;
-      scatter(26);
-      setTimeout(() => scatter(7), 650);
+    const big = h.tagName === 'H1', rest = big ? 7 : 4;
+    const scatter = amt => {
+      let hot = 0;
+      letters.forEach(s => {
+        const dy = (r() - 0.5) * amt, rot = (r() - 0.5) * amt * 0.5;
+        s.style.transform = `translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+        const on = amt > 0 && r() < (big ? 0.06 : 0.05) && hot < 2; if (on) hot++;
+        s.classList.toggle('hot', on);
+      });
     };
-    if (!still) { scatter(40); requestAnimationFrame(() => setTimeout(() => scatter(7), 60)); }
-  }
+    const shake = () => { if (still) return; scatter(big ? 26 : 16); setTimeout(() => scatter(rest), 600); };
+    scatter(still ? 0 : (big ? 40 : 24));
+    return { shake, settle: () => scatter(still ? 0 : rest) };
+  };
+  const heads = [...document.querySelectorAll('h1, h2')].filter(h => !h.closest('nav') && !h.querySelector('*'));
+  const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target._k.settle(); hio.unobserve(e.target); } }), { threshold: 0.4 });
+  heads.forEach(h => {
+    h._k = kin(h);
+    if (still) return;
+    hio.observe(h);
+    h.addEventListener('pointerenter', () => h._k.shake());
+  });
+  const main = document.querySelector('h1.kinetic');
+  window.reseedTitle = () => main && main._k && main._k.shake();
 }
 
 /* Dice that follow the cursor: God may not play dice, but the cursor does */
