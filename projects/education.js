@@ -96,7 +96,7 @@
       for (let i = 0; i < n; i++) i ? g.lineTo(X(pts[i][0]), Y(pts[i][1])) : g.moveTo(X(pts[i][0]), Y(pts[i][1]));
       g.strokeStyle = col; g.lineWidth = w; g.stroke(); g.setLineDash([]);
     };
-    const prog = still ? 1 : Math.min(1, (now - flyT0) / 2600);
+    const prog = still ? 1 : Math.max(0, Math.min(1, (now - flyT0) / 2600));
     line(a.pts, 'rgba(143,179,165,.75)', 1.6, [5, 5], 1);
     if (W > 420) { g.fillStyle = C.sage; g.font = font(600, 13); const m = a.pts[Math.floor(a.pts.length * 0.5)]; g.fillText('no air', X(m[0]) + 6, Y(m[1]) - 8); }
     if (air) {
@@ -200,42 +200,71 @@
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const C = { ink: css('--ink'), soft: css('--soft'), red: css('--red'), sage: css('--sage') };
+  const C = { ink: css('--ink'), soft: css('--soft'), red: css('--red'), sage: css('--sage'), line: css('--line') };
   const fit = cv => { const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, W, H }; };
   const WORDS = [
     [['kitap', 'book'], ['lar', 'books'], ['ım', 'my books'], ['dan', 'from my books']],
-    [['ev', 'house'], ['ler', 'houses'], ['imiz', 'our houses'], ['de', 'in our houses']],
-    [['göz', 'eye'], ['lük', 'glasses'], ['çü', 'optician'], ['ler', 'opticians'], ['imiz', 'our opticians']],
-    [['Çekoslovakya', 'Czechoslovakia'], ['lı', 'Czechoslovak'], ['laş', 'become Czechoslovak'], ['tır', 'make Czechoslovak'], ['ama', 'fail to make Czechoslovak'], ['dık', 'whom we failed to make Czechoslovak'], ['lar', 'those we failed to'], ['ımız', 'those of ours we failed to'], ['dan', 'one of those we failed to'], ['mış', 'reportedly one of those'], ['sınız', 'you are reportedly one of those we could not make Czechoslovak']]
+    [['çay', 'tea'], ['cı', 'tea maker'], ['lar', 'tea makers'], ['ımız', 'our tea makers'], ['dan', 'from our tea makers'], ['mış', 'apparently one of our tea makers']],
+    [['öğren', 'learn'], ['ci', 'student'], ['ler', 'students'], ['im', 'my students'], ['den', 'from my students'], ['miş', 'apparently from my students']],
+    [['göz', 'eye'], ['lük', 'glasses'], ['çü', 'optician'], ['ler', 'opticians'], ['imiz', 'our opticians'], ['den', 'from our opticians']],
+    [['ölç', 'measure'], ['e', 'be able to measure'], ['me', 'be unable to measure'], ['dik', 'that we could not measure'], ['ler', 'the things we could not measure'], ['imiz', 'the things of ours we could not measure']],
+    [['ev', 'house'], ['ler', 'houses'], ['imiz', 'our houses'], ['de', 'in our houses'], ['ki', 'the ones in our houses'], ['ler', 'the ones that are in our houses']],
+    [['Çekoslovakya', 'Czechoslovakia'], ['lı', 'Czechoslovak'], ['laş', 'become Czechoslovak'], ['tır', 'make Czechoslovak'], ['ama', 'fail to make Czechoslovak'], ['dık', 'whom we failed to make Czechoslovak'], ['lar', 'those we failed to make Czechoslovak'], ['ımız', 'those of ours we failed to make Czechoslovak'], ['dan', 'one of those we failed to make Czechoslovak'], ['mış', 'reportedly one of those we failed to make Czechoslovak'], ['sınız', 'you are reportedly one of those we could not make Czechoslovak']]
   ];
   const COLS = ['#8fb3a5', '#ff5b3a', '#e7c46a', '#7fa7d9', '#c48fd1'];
-  const cv = document.getElementById('bsc-c');
-  let S = fit(cv), wi = 0, t0 = performance.now(), started = false;
+  const cv = document.getElementById('bsc-c'), read = document.getElementById('bsc-read');
+  let S = fit(cv), wi = 0, shown = 1, dropAt = 0, auto = !still, lastAuto = 0;
+  const words = t => t.replace(/[?,]/g, '').split(/\s+/).filter(Boolean).length;
+  const wrap = (g, text, maxW) => { const out = []; let cur = ''; text.split(' ').forEach(w => { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; }); out.push(cur); return out; };
+  const setRead = () => {
+    const parts = WORDS[wi], m = parts[shown - 1][1], n = words(m);
+    read.innerHTML = shown >= parts.length
+      ? `One Turkish word, <b>${n}</b> English word${n > 1 ? 's' : ''}. My first paper taught a computer to take these apart.`
+      : `Piece <b>${shown}</b> of <b>${parts.length}</b>. One Turkish word so far, ${n} in English.`;
+  };
+  const snap = () => { const parts = WORDS[wi]; if (shown < parts.length) { shown++; dropAt = performance.now(); } else { wi = (wi + 1) % WORDS.length; shown = 1; dropAt = performance.now(); } setRead(); };
+  const nextWord = () => { wi = (wi + 1) % WORDS.length; shown = 1; dropAt = performance.now(); setRead(); };
   const draw = now => {
-    const { g, W, H } = S, parts = WORDS[wi], step = still ? 99 : (now - t0) / 900, shown = Math.min(parts.length, Math.floor(step) + 1), frac = still ? 1 : Math.min(1, step - Math.floor(step));
+    const { g, W, H } = S, parts = WORDS[wi], narrow = W < 420;
+    const frac = still ? 1 : Math.max(0, Math.min(1, (now - dropAt) / 420)), ease = 1 - (1 - frac) ** 3;
     g.clearRect(0, 0, W, H);
-    g.font = '600 20px "Schibsted Grotesk",system-ui';
-    const widths = parts.map(p => g.measureText(p[0]).width + 22), total = widths.reduce((a, b) => a + b, 0), sc = Math.min(1, (W - 30) / total);
+    const base = narrow ? 22 : 26;
+    g.font = `700 ${base}px "Schibsted Grotesk",system-ui`;
+    const widths = parts.map(p => g.measureText(p[0]).width + (narrow ? 20 : 28)), total = widths.reduce((a, b) => a + b, 0), sc = Math.min(1, (W - 28) / total);
     let x = (W - total * sc) / 2;
-    const y = H * 0.42, h = 46 * sc;
-    for (let i = 0; i < shown; i++) {
-      const w = widths[i] * sc, drop = i === shown - 1 && shown <= parts.length && step < parts.length ? (1 - (1 - frac) ** 3) : 1, yy = y - (1 - drop) * 60;
-      g.globalAlpha = 0.25 + 0.75 * drop;
-      g.fillStyle = COLS[i % COLS.length]; g.beginPath(); g.roundRect ? g.roundRect(x, yy, w - 3, h, 5) : g.rect(x, yy, w - 3, h); g.fill();
-      for (let k = 0; k < Math.max(1, Math.round(w / 26)); k++) { g.beginPath(); g.roundRect ? g.roundRect(x + 6 + k * 24 * sc, yy - 6 * sc, 12 * sc, 7 * sc, 2) : g.rect(x + 6 + k * 24 * sc, yy - 6 * sc, 12 * sc, 7 * sc); g.fill(); }
-      g.fillStyle = '#0d1517'; g.font = `600 ${Math.round(20 * sc)}px "Schibsted Grotesk",system-ui`; g.textAlign = 'center'; g.fillText(parts[i][0], x + (w - 3) / 2, yy + h * 0.65);
-      g.globalAlpha = 1; x += w;
-    }
-    g.textAlign = 'center'; g.fillStyle = C.ink; g.font = 'italic 400 22px "Fraunces",Georgia,serif';
-    const word = parts.slice(0, shown).map(p => p[0]).join(''), mean = parts[shown - 1][1];
-    g.fillText(word, W / 2, y + h + 44);
-    g.fillStyle = C.soft; g.font = '400 14px "Schibsted Grotesk",system-ui';
-    const line = `"${mean}"`; if (g.measureText(line).width > W - 20) { g.font = '400 12px "Schibsted Grotesk",system-ui'; }
-    g.fillText(line, W / 2, y + h + 70);
-    if (step > parts.length + 2.5 && !still) { wi = (wi + 1) % WORDS.length; t0 = now; }
+    const h = 58 * sc, y = H * 0.24;
+    parts.forEach((p, i) => {
+      const w = widths[i] * sc - 4;
+      if (i >= shown) {
+        g.setLineDash([4, 4]); g.strokeStyle = C.line; g.lineWidth = 1.5; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, 6) : g.rect(x, y, w, h); g.stroke(); g.setLineDash([]);
+      } else {
+        const last = i === shown - 1 && shown > 1, d = last ? ease : 1, yy = y - (1 - d) * 70;
+        g.globalAlpha = 0.3 + 0.7 * d; g.fillStyle = COLS[i % COLS.length];
+        g.beginPath(); g.roundRect ? g.roundRect(x, yy, w, h, 6) : g.rect(x, yy, w, h); g.fill();
+        const studs = Math.max(1, Math.round(w / (30 * sc)));
+        for (let k = 0; k < studs; k++) { const sx = x + (w / studs) * (k + 0.5) - 8 * sc; g.beginPath(); g.roundRect ? g.roundRect(sx, yy - 8 * sc, 16 * sc, 9 * sc, 2) : g.rect(sx, yy - 8 * sc, 16 * sc, 9 * sc); g.fill(); }
+        g.fillStyle = '#0d1517'; g.font = `700 ${Math.round(base * sc)}px "Schibsted Grotesk",system-ui`; g.textAlign = 'center'; g.fillText(p[0], x + w / 2, yy + h * 0.66);
+        g.globalAlpha = 1;
+      }
+      x += w + 4;
+    });
+    const word = parts.slice(0, shown).map(p => p[0]).join('');
+    g.textAlign = 'center'; g.fillStyle = C.ink;
+    let fs = narrow ? 24 : 30; g.font = `italic 400 ${fs}px "Fraunces",Georgia,serif`;
+    while (g.measureText(word).width > W - 24 && fs > 12) { fs--; g.font = `italic 400 ${fs}px "Fraunces",Georgia,serif`; }
+    const wy = y + h + (narrow ? 50 : 62);
+    g.fillText(word, W / 2, wy);
+    g.fillStyle = C.soft; g.font = `400 ${narrow ? 14 : 16}px "Schibsted Grotesk",system-ui`;
+    wrap(g, `"${parts[shown - 1][1]}"`, W - 40).forEach((l, k) => g.fillText(l, W / 2, wy + 30 + k * 22));
+    const n = words(parts[shown - 1][1]), done = shown >= parts.length;
+    g.font = `600 ${narrow ? 11 : 12}px ui-monospace,Menlo,monospace`; g.fillStyle = done ? C.red : C.sage;
+    g.fillText(`1 TURKISH WORD  =  ${n} ENGLISH WORD${n > 1 ? 'S' : ''}`, W / 2, H - 18);
+    if (auto && now - lastAuto > (done ? 2600 : 1000)) { lastAuto = now; snap(); }
   };
   const loop = now => { draw(now); requestAnimationFrame(loop); };
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); t0 = performance.now(); requestAnimationFrame(loop); } }).observe(cv);
-  document.getElementById('bsc-next').addEventListener('click', () => { wi = (wi + 1) % WORDS.length; t0 = performance.now(); if (still) draw(0); });
-  new ResizeObserver(() => { S = fit(cv); if (still) draw(0); }).observe(cv);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); dropAt = lastAuto = performance.now(); requestAnimationFrame(loop); } }).observe(cv);
+  document.getElementById('bsc-snap').addEventListener('click', () => { auto = false; snap(); });
+  document.getElementById('bsc-next').addEventListener('click', () => { auto = false; nextWord(); });
+  new ResizeObserver(() => { S = fit(cv); }).observe(cv);
+  setRead();
 }
