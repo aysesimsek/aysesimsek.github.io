@@ -238,3 +238,36 @@
   const cvSlot = document.getElementById('cv-slot');
   if (cvSlot) fetch(root + 'cv/Ayse_SIMSEK_CV.pdf', { method: 'HEAD' }).then(r => { if (r.ok) cvSlot.hidden = false; }).catch(() => {});
 }
+
+/* Brand: a living name, and a tab that notices you left */
+{
+  const b = document.querySelector('nav b');
+  if (b) {
+    const host = b.querySelector('a') || b;
+    host.classList.add('brand');
+    host.innerHTML = '<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 C22 48 26 30 56 24" class="bm-a"/><path d="M8 52 C22 46 30 40 56 40" class="bm-a"/><path d="M8 52 C20 44 26 16 56 12" class="bm-r"/><circle cx="56" cy="12" r="5"/></svg><span class="brand-name" aria-label="Ayse SIMSEK"><span class="bn-f">Ayse</span> <span class="bn-l">SIMSEK</span></span>';
+    const parts = [...host.querySelectorAll('.bn-f, .bn-l')], orig = parts.map(p => p.textContent);
+    const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let busy = false;
+    const scramble = () => {
+      if (busy || matchMedia('(prefers-reduced-motion: reduce)').matches) return; busy = true;
+      const t0 = performance.now();
+      const step = now => {
+        const k = (now - t0) / 650;
+        parts.forEach((p, j) => { const o = orig[j]; p.textContent = [...o].map((c, i) => (i + j * 4) / 10 < k ? c : (j ? CH : CH.toLowerCase())[Math.floor(Math.random() * 36)]).join(''); });
+        if (k < 1.05) requestAnimationFrame(step); else { parts.forEach((p, j) => p.textContent = orig[j]); busy = false; }
+      };
+      requestAnimationFrame(step);
+    };
+    host.addEventListener('pointerenter', scramble);
+    setTimeout(scramble, 400);
+  }
+  const base = document.title;
+  const AWAY = ['Come back, the run is not finished', 'Still training without you…', 'Your seed misses you', 'p(you return) = 0.97'];
+  let backT = null;
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(backT);
+    if (document.hidden) document.title = AWAY[Math.floor(Math.random() * AWAY.length)] + ' · Ayse SIMSEK';
+    else { document.title = 'Welcome back, run #' + (window.SITE_SEED || 42); backT = setTimeout(() => { document.title = base; }, 1800); }
+  });
+}

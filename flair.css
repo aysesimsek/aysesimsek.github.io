@@ -62,6 +62,37 @@ h1,h2{cursor:default}
 .hud-panel li.here a{color:var(--red)}
 .hud-reroll{min-height:34px;font-size:13px;padding:0 14px;margin-top:4px}
 .hud-foot{margin:12px 0 0;font-size:13px;font-style:italic}
-h1 body.rec header.band,body.rec section.chapter:not(#choose):not(@media(max-width:560px){.hud{left:10px;bottom:10px}.hud-pill{min-height:30px;padding:0 10px;font-size:12px}}
+@media(max-width:560px){.hud{left:10px;bottom:10px}.hud-pill{min-height:30px;padding:0 10px;font-size:12px}}
 @media print{.hud{display:none}}
 [hidden]{display:none!important}
+/* Interactive pieces as self-contained cards, so it is clear which text belongs to the demo */
+.piece-wrap{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0)),var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;align-self:start}
+.piece-wrap::before{content:"Try it";display:block;font:700 11px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.piece-wrap:not(:has(.controls)):not(:has(.guess))::before{content:"Live figure"}
+.piece-wrap .scene{font-size:clamp(17px,1.5vw,19px);line-height:1.4;color:var(--ink);margin-bottom:14px}
+.piece-wrap .piece{border-radius:6px;margin-left:auto;margin-right:auto}
+.piece-wrap .controls{margin-top:14px;gap:10px 14px}
+.piece-wrap .read{line-height:1.5}
+.piece-wrap .cap{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.piece-wrap .cap::before{content:"About this figure: ";color:var(--ink);font-weight:600}
+.piece-wrap > p.read{margin:12px 0 0}
+@media(max-width:560px){.piece-wrap{padding:14px 12px 12px;margin-inline:-4px}}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:26px;height:26px;flex:none;overflow:visible}
+.brand-mark path{fill:none;stroke-linecap:round;stroke-width:4;stroke-dasharray:80;stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.brand-mark .bm-a{stroke:var(--sage);opacity:.6}
+.brand-mark .bm-r{stroke:var(--red);stroke-width:5.5}
+.brand-mark circle{fill:var(--red);transform-origin:56px 12px;animation:bmp 2.6s ease-in-out infinite}
+@keyframes bmp{50%{transform:scale(1.35)}}
+.brand:hover .brand-mark path{animation:bmd .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes bmd{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+.brand-name{font-family:"Fraunces",Georgia,serif;font-size:19px;font-weight:400;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.brand-name .bn-l{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--red);vertical-align:1px;margin-left:2px}
+.brand:hover .brand-name .bn-f{font-style:italic}
+@media(max-width:560px){
+  nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 18px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav b{width:auto!important;flex:none;padding-top:0!important;margin-right:8px}
+  nav a{white-space:nowrap;flex:none}
+  .hud-sep,.hud-rooms{display:none}
+}
