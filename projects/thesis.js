@@ -188,3 +188,76 @@
   const ro = new ResizeObserver(() => { L = fit(lc); T = fit(tc); AC = fit(ac); });
   [lc, tc, ac].forEach(c => ro.observe(c));
 }
+
+/* Galton board: one ball per seed */
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = document.getElementById('galton-c'), dropB = document.getElementById('drop'), skewB = document.getElementById('skew');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const RED = css('--red'), INK = css('--ink'), SOFT = css('--soft');
+  let G, ROWS = 12, BINS = ROWS + 1, balls = [], bins = new Array(BINS).fill(0), spawned = 0, medical = false, seed = 5, last = 0, bestIdx = -1;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const fitG = () => { const d = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); G = { g, W, H }; };
+  fitG();
+  const path = () => {
+    const unlucky = medical ? rnd() < 0.16 : rnd() < 0.06;
+    const pr = medical ? (unlucky ? 0.22 : 0.6) : (unlucky ? 0.35 : 0.55);
+    const steps = []; let pos = 0;
+    for (let r = 0; r < ROWS; r++) { const right = rnd() < pr; steps.push(right); if (right) pos++; }
+    return { steps, bin: pos };
+  };
+  const reset = () => { balls = []; bins = new Array(BINS).fill(0); spawned = 0; bestIdx = -1; last = 0; document.getElementById('galton-read').textContent = 'Each ball is one training run of the same network. Each peg is a random choice the seed makes.'; };
+  const finish = () => {
+    const lo = bins.findIndex(v => v > 0), hi = BINS - 1 - [...bins].reverse().findIndex(v => v > 0);
+    document.getElementById('galton-read').innerHTML = `100 seeds, one network: the best landed in bin <b>${hi + 1}</b>, the worst in bin <b>${lo + 1}</b> of ${BINS}. ${medical ? 'Medical images: wider, with a long unlucky tail.' : 'Natural images: tighter, but still not one answer.'} The red ball is the one a paper would report.`;
+  };
+  const geom = () => {
+    const { W, H } = G, top = 26, binH = H * 0.36, pegBot = H - binH - 12;
+    const sx = Math.min((W - 40) / (BINS + 1), 66), cx = W / 2;
+    return { top, binH, pegBot, sx, sy: (pegBot - top) / ROWS, cx };
+  };
+  const xAt = (r, k, m) => m.cx + (k - r / 2) * m.sx;
+  const drawG = now => {
+    const { g, W, H } = G, m = geom();
+    if (spawned < 100 && dropping && now - last > (still ? 0 : 55)) { const p = path(); balls.push({ ...p, t0: now, done: false }); spawned++; last = now; }
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = 'rgba(236,230,220,.35)';
+    for (let r = 0; r < ROWS; r++) for (let k = 0; k <= r; k++) { g.beginPath(); g.arc(xAt(r, k, m), m.top + r * m.sy, 2.2, 0, 6.29); g.fill(); }
+    const binW = m.sx, x0 = m.cx - (BINS / 2) * binW, by = H - 8;
+    g.strokeStyle = 'rgba(163,157,147,.35)'; g.lineWidth = 1;
+    for (let b = 0; b <= BINS; b++) { g.beginPath(); g.moveTo(x0 + b * binW, by); g.lineTo(x0 + b * binW, by - m.binH); g.stroke(); }
+    g.font = '13px "Schibsted Grotesk",system-ui'; g.fillStyle = SOFT;
+    const dot = Math.max(2.2, Math.min(4.6, binW / 7));
+    const stack = new Array(BINS).fill(0);
+    const dur = still ? 0 : 1300;
+    balls.forEach((b, i) => {
+      const t = dur ? (now - b.t0) / dur : 1;
+      let x, y;
+      if (t >= 1) {
+        if (!b.done) { b.done = true; bins[b.bin]++; if (bestIdx < 0 || b.bin > balls[bestIdx].bin) bestIdx = i; if (balls.length === 100 && balls.every(z => z.done)) finish(); }
+        const s = stack[b.bin]++, perRow = Math.max(1, Math.floor(binW / (dot * 2.1)));
+        x = x0 + b.bin * binW + dot * 1.1 + (s % perRow) * dot * 2.1 + (binW - perRow * dot * 2.1) / 2;
+        y = by - dot - Math.floor(s / perRow) * dot * 2.05;
+      } else {
+        const fr = t * ROWS, r = Math.floor(fr), f = fr - r;
+        let k = 0; for (let j = 0; j < r; j++) if (b.steps[j]) k++;
+        const xa = xAt(r, k, m), xb = r + 1 <= ROWS ? xAt(r + 1, k + (b.steps[r] ? 1 : 0), m) : xa;
+        x = xa + (xb - xa) * f; y = m.top + (r + f) * m.sy - Math.sin(f * Math.PI) * m.sy * 0.35;
+      }
+      g.beginPath(); g.arc(x, y, dot, 0, 6.29);
+      g.fillStyle = i === bestIdx && balls.every(z => z.done) && balls.length === 100 ? RED : 'rgba(143,179,165,.9)';
+      g.fill();
+    });
+    g.fillStyle = SOFT; g.textAlign = 'left'; g.fillText(W < 520 ? 'worse' : 'lower accuracy', x0, by - m.binH - 6);
+    g.textAlign = 'right'; g.fillText(W < 520 ? 'better' : 'higher accuracy', x0 + BINS * binW, by - m.binH - 6); g.textAlign = 'left';
+  };
+  let dropping = false;
+  const go = () => { reset(); dropping = true; };
+  dropB.addEventListener('click', go);
+  skewB.addEventListener('click', () => { medical = !medical; skewB.classList.toggle('on', medical); skewB.setAttribute('aria-pressed', medical); skewB.textContent = medical ? 'Natural images' : 'Medical images'; go(); });
+  new ResizeObserver(fitG).observe(cv);
+  const loop = now => { drawG(now); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting && !dropping) { go(); io.disconnect(); } });
+  io.observe(cv);
+}

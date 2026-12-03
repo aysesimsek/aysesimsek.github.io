@@ -6,7 +6,7 @@
 <title>The Structure of Stochasticity</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../night.css">
-<style>.scene{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:14px}.piece.tall{height:clamp(380px,46vw,520px)}select{font:16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink)}</style>
+<style>.scene{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:14px}.piece.tall{height:clamp(380px,46vw,520px)}.piece.board{height:clamp(320px,38vw,460px)}.board-wrap{margin:8px 0 40px}.motto{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0}select{font:16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink)}</style>
 <link rel="stylesheet" href="../flair.css">
 </head>
 <body>
@@ -21,12 +21,21 @@
 
 <header class="band"><div class="wrap">
   <div class="hero-top" style="margin-bottom:36px">
-    <h1 class="kinetic">The structure of stochasticity.</h1>
+    <div><h1 class="kinetic">The structure of stochasticity.</h1><p class="motto">Even chaos serves a purpose.</p></div>
     <div>
       <blockquote style="font-size:clamp(22px,2.2vw,30px);margin-bottom:22px">No man ever steps in the same river twice.<cite>Heraclitus</cite></blockquote>
       <p class="who"><b>PhD thesis, Newcastle University</b>Supervised by Dr A. Stephen McGough. Viva passed July 2026.</p>
       <p class="soft" style="margin:0">Change only the random seed and a network can land tens of points away. The thesis turns that nuisance into something you can measure, explain and budget for, in three papers built on tens of thousands of trained models.</p>
     </div>
+  </div>
+  <div class="board-wrap">
+    <div class="piece board" role="img" aria-label="A Galton board: one hundred balls, one per training seed, fall through pegs and pile up into a distribution of test accuracy"><canvas id="galton-c"></canvas></div>
+    <div class="controls">
+      <button id="drop" type="button">Drop 100 seeds</button>
+      <button id="skew" type="button" aria-pressed="false">Medical images</button>
+      <span class="read" id="galton-read">Each ball is one training run of the same network. Each peg is a random choice the seed makes.</span>
+    </div>
+    <p class="cap">Galton built this board in 1876 to show how chance becomes a bell curve. Training does not quite follow it: in most of my 316 configurations a few unlucky seeds fall far to the left, and the medical images have the widest spread and the longest unlucky tail. Illustrative.</p>
   </div>
   <div class="tri">
     <a href="#ssa"><span class="num">I.</span><b>How many seeds are enough?</b><span class="v">The statistics of the seed. 31,600 runs.</span></a>

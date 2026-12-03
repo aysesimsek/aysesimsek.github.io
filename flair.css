@@ -21,3 +21,10 @@ header,section,footer{position:relative;z-index:1}
 button{transition:background .25s,color .25s,border-color .25s,transform .15s}
 button:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){blockquote .q-w{opacity:1;transform:none;filter:none;transition:none}.k-l{transition:none}body::before{display:none}}
+.die{position:fixed;left:0;top:0;width:24px;height:24px;border-radius:6px;border:1.5px solid rgba(236,230,220,.75);background:rgba(13,21,23,.75);backdrop-filter:blur(2px);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:3px;pointer-events:none;z-index:30;will-change:transform;opacity:0;transition:opacity .4s}
+.die.on{opacity:1}
+.die i{width:4px;height:4px;border-radius:50%;background:transparent;place-self:center}
+.die i.p{background:var(--ink)}
+.die.lead{border-color:var(--red)}
+.die.lead i.p{background:var(--red)}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){.die{display:none}}

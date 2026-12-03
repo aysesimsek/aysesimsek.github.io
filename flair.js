@@ -50,3 +50,40 @@
     if (!still) { scatter(40); requestAnimationFrame(() => setTimeout(() => scatter(7), 60)); }
   }
 }
+
+/* Dice that follow the cursor: God may not play dice, but the cursor does */
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && matchMedia('(pointer: fine)').matches) {
+    const FACES = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    const dice = [0, 1, 2].map(i => {
+      const el = document.createElement('div'); el.className = 'die' + (i === 0 ? ' lead' : ''); el.setAttribute('aria-hidden', 'true');
+      for (let j = 0; j < 9; j++) el.appendChild(document.createElement('i'));
+      document.body.appendChild(el);
+      return { el, x: innerWidth / 2, y: innerHeight / 2, rot: 0, vr: 0, face: 1 + i * 2, k: 0.2 - i * 0.055 };
+    });
+    const show = (d, f) => { d.face = f; [...d.el.children].forEach((p, j) => p.classList.toggle('p', FACES[f].includes(j))); };
+    dice.forEach(d => show(d, d.face));
+    let mx = -100, my = -100, lastRoll = 0, moved = false;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!moved) { moved = true; dice.forEach(d => { d.x = mx; d.y = my; d.el.classList.add('on'); }); } }, { passive: true });
+    document.addEventListener('pointerleave', () => dice.forEach(d => d.el.classList.remove('on')));
+    document.addEventListener('pointerenter', () => moved && dice.forEach(d => d.el.classList.add('on')));
+    addEventListener('pointerdown', () => dice.forEach(d => { d.vr += 30 + Math.random() * 30; show(d, 1 + Math.floor(Math.random() * 6)); }));
+    const step = now => {
+      let tx = mx + 18, ty = my + 16;
+      dice.forEach((d, i) => {
+        const dx = tx - d.x, dy = ty - d.y;
+        d.x += dx * d.k; d.y += dy * d.k;
+        const speed = Math.hypot(dx, dy);
+        d.vr = d.vr * 0.9 + speed * 0.12;
+        d.rot += d.vr * 0.2;
+        if (speed > 6 && now - lastRoll > 140) show(d, 1 + Math.floor(Math.random() * 6));
+        d.el.style.transform = `translate(${(d.x - 12).toFixed(1)}px,${(d.y - 12).toFixed(1)}px) rotate(${d.rot.toFixed(1)}deg)`;
+        tx = d.x + 14; ty = d.y + 10;
+      });
+      if (now - lastRoll > 140) lastRoll = now;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+}
