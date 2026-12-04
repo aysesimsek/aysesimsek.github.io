@@ -106,7 +106,7 @@
   <div class="ch-head">
     <div><span class="num">III. The tool</span><h2>A spreadsheet in, a fair answer out</h2></div>
   </div>
-  <p class="lede" style="max-width:860px">Analysts and educators should not need Python to ask a fair question. The Inclusive Gap Checker is a small Flask web app: upload a spreadsheet, point at the columns, read the answer.</p>
+  <p class="lede" style="max-width:860px">Analysts and educators should not need Python to ask a fair question. The Inclusive Gap Checker is a small Flask web app: upload a spreadsheet, point at the columns, read the answer. For the regular reporting, I also built a self-serve Power BI dashboard so non-technical staff can track the key metrics without asking for ad hoc reports.</p>
   <div class="steps">
     <div><span class="y">One</span><b>Upload</b><span class="v">An Excel or CSV file with a module column, a mark column and any demographic columns.</span></div>
     <div><span class="y">Two</span><b>Test</b><span class="v">Mann-Whitney U and Cliff's delta for every module and group, with FDR correction across the lot.</span></div>
@@ -117,7 +117,7 @@
     <h3>Why it is built this way</h3>
     <p class="soft" style="margin:0">Equity data is personal and the conclusions land on real people, students and staff. So the tool favours tests that do not assume nice distributions, effect sizes over bare p-values, and warnings over confident nonsense. It is the same habit as the rest of this site: say how sure you are.</p>
   </div>
-  <p style="margin-top:22px"><span class="pill">Python</span><span class="pill">Flask</span><span class="pill">pandas</span><span class="pill">SciPy</span><span class="pill">statsmodels</span><span class="pill">Seaborn</span></p>
+  <p style="margin-top:22px"><span class="pill">Python</span><span class="pill">Flask</span><span class="pill">pandas</span><span class="pill">SciPy</span><span class="pill">statsmodels</span><span class="pill">Seaborn</span><span class="pill">Power BI</span></p>
 </div></section>
 
 <footer class="band chapter site-foot"><div class="wrap">
@@ -125,6 +125,6 @@
 </div></footer>
 
 <script src="equity.js?v=20261203235200"></script>
-<script src="../flair.js?v=20261204142000"></script>
+<script src="../flair.js?v=20261204205000"></script>
 </body>
 </html>

@@ -248,17 +248,7 @@
     die.addEventListener('click', roll);
     host.addEventListener('pointerenter', () => { if (still) return; host.classList.remove('flip'); void host.offsetWidth; host.classList.add('flip'); });
     if (!still) setTimeout(roll, 500);
-    /* a subtitle that types itself */
-    const LINES = ['trains models, then trains them again', 'rolls dice for science', 'forecasts winters', 'finds strokes on CT scans', 'herds simulated crowds', 'teaches machines to doubt', 'counts seeds, not sheep', 'turns data into pictures'];
-    const out = host.querySelector('.bn-t');
-    let li = Math.floor(Math.random() * LINES.length), ci = 0, del = false;
-    const type = () => {
-      const L = LINES[li];
-      if (!del) { ci++; out.textContent = L.slice(0, ci); if (ci >= L.length) { del = true; return setTimeout(type, 2400); } return setTimeout(type, 45 + Math.random() * 40); }
-      ci--; out.textContent = L.slice(0, ci); if (ci <= 0) { del = false; li = (li + 1) % LINES.length; return setTimeout(type, 300); }
-      setTimeout(type, 22);
-    };
-    if (still) out.textContent = LINES[0]; else setTimeout(type, 900);
+    host.querySelector('.bn-tag')?.remove();
   }
   /* Nav: a sliding red ink under links, and a reading-progress line */
   const nav = document.querySelector('nav');
