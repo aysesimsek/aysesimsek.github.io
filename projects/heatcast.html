@@ -65,8 +65,8 @@
   </div>
   <div class="facts">
     <div><div class="n">635</div><div class="l">monitored heat pump systems, replicated on the public UK Electrification of Heat trial</div></div>
-    <div><div class="n">R² 0.93</div><div class="l">daily demand on homes the model has never seen</div></div>
-    <div><div class="n">97.5%</div><div class="l">of households get the cheapest of five real tariffs</div></div>
+    <div><div class="n">R² 0.93</div><div class="l">daily demand on homes the model has never seen; 0.61 without heat telemetry</div></div>
+    <div><div class="n">97.5%</div><div class="l">of households get the cheapest of five real tariffs; a random pick gets 20%</div></div>
   </div>
   <p style="margin-top:22px"><a class="go" href="https://heatcast-88ba4.web.app">Try the app</a></p>
 </div></header>
@@ -74,7 +74,6 @@
 <section class="band chapter" id="price"><div class="wrap">
   <div class="ch-head">
     <div><span class="num">I. The price of everything</span><h2>Price a winter day</h2></div>
-    <blockquote>A cynic is a man who knows the price of everything and the value of nothing.<cite>Oscar Wilde, Lady Windermere's Fan, 1892. Heatcast knows the price of every half hour, and is cautiously optimistic about the value.</cite></blockquote>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -109,7 +108,6 @@
 <section class="band chapter" id="cold"><div class="wrap">
   <div class="ch-head">
     <div><span class="num">II. Cold start</span><h2>The model knows nothing about your house</h2></div>
-    <blockquote>You know nothing, Jon Snow.<cite>Ygritte, Game of Thrones. Also every new heat pump on day one: no meter history, no telemetry, just a postcode and a floor area.</cite></blockquote>
   </div>
   <div class="body flip">
     <div class="piece-wrap">
@@ -129,7 +127,6 @@
 <section class="band chapter" id="median"><div class="wrap">
   <div class="ch-head">
     <div><span class="num">III. The mean</span><h2>Bills add up means, not medians</h2></div>
-    <blockquote>The median isn't the message.<cite>Stephen Jay Gould, 1985. He meant survival statistics. It is also true of electricity bills.</cite></blockquote>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -143,8 +140,8 @@
       <p class="lede">A heat pump's demand is lopsided: long quiet stretches, short bursts of hard work. For a lopsided distribution the median, the usual "most likely" value, sits well below the mean.</p>
       <p class="soft">That is harmless for a chart and expensive for a bill. A bill is a sum, and sums are made of means. Add up 48 medians and the day comes out far too cheap. Making the probabilistic models report their predictive mean cut the per-step bias 6.3-fold and halved how much they under-estimated bills.</p>
       <div class="facts">
-        <div><div class="n">6.3×</div><div class="l">less bias per half hour, reporting the mean</div></div>
-        <div><div class="n">½</div><div class="l">the bill under-estimation</div></div>
+        <div><div class="n">6.3×</div><div class="l">less bias per half hour, reporting the mean instead of the median</div></div>
+        <div><div class="n">½</div><div class="l">the bill under-estimation, against the median</div></div>
       </div>
     </div>
   </div>
@@ -153,7 +150,6 @@
 <section class="band chapter" id="trust"><div class="wrap">
   <div class="ch-head">
     <div><span class="num">IV. When to trust it</span><h2>Three feet deep, on average</h2></div>
-    <blockquote>A statistician drowned crossing a river that was three feet deep on average.<cite>Old statisticians' joke. Grid planning is the average. Your bill is the river.</cite></blockquote>
   </div>
   <p class="lede" style="max-width:860px">The most useful result was a map of where the forecasts can be trusted. Errors for individual homes partly cancel when you add homes together, so the same model is excellent for some decisions and only rough for others.</p>
   <div class="trust">
@@ -172,6 +168,6 @@
 
 <script src="heatcast.js?v=20261203235200"></script>
 <script src="../flair.js?v=20261203235200"></script>
-<script src="/music.js?v=20261203230500"></script>
+<script src="/music.js?v=20261204123000"></script>
 </body>
 </html>

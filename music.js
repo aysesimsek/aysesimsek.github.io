@@ -1,6 +1,6 @@
 /* Site-wide background music: an 8-bit jukebox of film, sci-fi, AI and old-game tunes,
    public-domain pieces (composed before 1929) plus original tunes, played live with Web Audio. No audio files.
-   On by default (starts on the first tap if the browser holds sound); pausing is remembered across pages. */
+   Off by default; once a visitor presses play, that choice is remembered across pages. */
 (function () {
   /* Songs: "note:duration" with duration in sixteenth notes, R = rest. */
   var SONGS = [
@@ -262,7 +262,7 @@
     playing = true;
     tog.setAttribute('aria-pressed', 'true');
     skip.hidden = false;
-    store('music', 'on');
+    store('musicPref', 'on');
   }
 
   function stop(remember) {
@@ -278,7 +278,7 @@
     tog.setAttribute('aria-pressed', 'false');
     skip.hidden = true;
     lbl.textContent = 'Play music';
-    if (remember !== false) store('music', 'off');
+    if (remember !== false) store('musicPref', 'off');
   }
 
   tog.addEventListener('click', function () {
@@ -295,9 +295,9 @@
     if (document.hidden) ctx.suspend(); else ctx.resume();
   });
 
-  /* On by default. Browsers hold sound until the visitor's first tap or key press,
-     so if it is held, it starts on that first interaction. "Pause" is remembered. */
-  if (store('music') !== 'off') {
+  /* Off by default. Only a visitor who pressed play earlier gets it back on later pages;
+     browsers may still hold sound until their first tap or key press. */
+  if (store('musicPref') === 'on') {
     start();
     if (ctx && ctx.state !== 'running') {
       blocked = true;

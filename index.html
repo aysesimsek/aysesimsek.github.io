@@ -137,6 +137,17 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 #clf-run{min-height:38px;font-size:14px;align-self:flex-start;margin-top:2px}
 .clf-note{margin:0;color:var(--soft);font-style:italic;font-family:"Fraunces",Georgia,serif;font-size:14px}
 @media(max-width:820px){.portrait{flex-direction:column!important}.clf{max-width:none;width:100%}}
+.target{margin:0 0 16px;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(22px,2.1vw,28px);line-height:1.2;color:var(--ink)}
+.target span{display:block;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 18px;font-size:14px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#120a08;font-weight:700;text-decoration:none;transition:transform .25s}
+.cta:hover{color:#120a08;transform:translateY(-2px)}
+.stack{padding:22px max(5vw,16px);border-top:1px solid var(--line);margin-top:clamp(28px,4vw,48px)}
+.stack .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline}
+.stack-h{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.stack ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.stack li{font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bg2)}
+.stack li b{color:var(--ink);font-weight:700;margin-right:6px}
 </style>
 <link rel="stylesheet" href="flair.css?v=20261203235200">
 </head>
@@ -167,7 +178,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
       </figure>
     </div>
     <div>
-      <blockquote style="font-size:clamp(21px,2vw,27px);margin-bottom:18px">Difficult to see. Always in motion is the future.<cite>Yoda, The Empire Strikes Back. Also the official disclaimer of every forecast on this site.</cite></blockquote>
+      <p class="target"><span>Target role</span>Applied AI / ML Engineer, taking uncertainty-aware models from research into production.</p>
+      <p class="cta-row"><a class="cta" href="cv/Ayse_SIMSEK_CV.pdf" download>Download CV <span aria-hidden="true">&#8595;</span></a><span class="soft">PDF, 2 pages</span></p>
       <p class="who"><b>Ayse SIMSEK</b>Machine learning researcher and engineer. PhD, Newcastle University. Based in Newcastle.</p>
       <p class="soft" style="margin:0">I work wherever a model has to admit what it does not know: random seeds, tomorrow's heat pump bill, a crowd at a narrow exit, a stroke that hides on CT. Below is my career so far, drawn the only way I know how: as a training curve, with a fan of possible futures.</p>
     </div>
@@ -181,6 +193,18 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
     </div>
   </div>
 </header>
+
+<section class="stack" aria-label="Skills and stack"><div class="wrap">
+  <span class="stack-h">Stack</span>
+  <ul>
+    <li><b>Core</b> Python · PyTorch · SQL</li>
+    <li><b>ML</b> scikit-learn · LightGBM · probabilistic forecasting · calibration</li>
+    <li><b>Imaging</b> MONAI · nnU-Net · SimpleITK · ANTs</li>
+    <li><b>LLMs</b> HuggingFace · vLLM · RAG · multi-agent RL</li>
+    <li><b>Deploy</b> Docker · FastAPI · ONNX · TensorRT · Dagster</li>
+    <li><b>Cloud</b> GCP Vertex AI · AWS · Azure</li>
+  </ul>
+</div></section>
 
 <section class="band chapter" id="choose"><div class="wrap">
   <div class="ch-head">
@@ -225,8 +249,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 
 <footer class="band chapter" id="contact"><div class="wrap">
   <div>
-    <h2>How you doin’?</h2>
-    <p class="soft" style="margin-top:6px;font-size:14px">Joey Tribbiani’s opening line. Mine is an email.</p>
+    <h2>Let’s talk.</h2>
     <p class="soft" style="margin-top:12px">Open to research collaborations and applied ML work where honest evaluation matters.</p>
   </div>
   <div>
@@ -276,7 +299,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
     [2017.0, '2017', 'Software Developer', 'Three years building production software in Aydın, before research.', 'projects/experience.html'],
     [2020.0, '2020', 'MSc, Dokuz Eyl\u00fcl', 'MSc in Computer Engineering: a virtual reality physics lab.', 'projects/education.html#deu'],
     [2021.3, '2021', 'MSc, Newcastle', 'MSc in Advanced Computer Science, with Distinction.', 'projects/education.html#ncl'],
-    [2021.8, '2021', 'PhD Researcher', 'PhD in Computing at Newcastle University: the structure of stochasticity in deep learning.', 'projects/education.html#phd'],
+    [2021.72, '2021', 'PhD Researcher', 'PhD in Computing at Newcastle University: the structure of stochasticity in deep learning.', 'projects/education.html#phd'],
     [2022.3, '2022', 'Teaching Assistant', '26 module runs at Newcastle University, plus dissertation supervision.', 'projects/teaching.html'],
     [2024.05, '2024', 'Research Assistant', 'Multi-agent RL for cyber defence, with the MoD and the University of Kent.', 'projects/cyber.html'],
     [2024.4, '2024', 'AI Research Engineer', 'Asklepion.Health: finding strokes on brain CT.', 'projects/asklepion.html'],
@@ -558,6 +581,6 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
 }
 </script>
 <script src="flair.js?v=20261203235200"></script>
-<script src="/music.js?v=20261203230500"></script>
+<script src="/music.js?v=20261204123000"></script>
 </body>
 </html>
