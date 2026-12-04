@@ -84,14 +84,14 @@
   <div class="hero-top" style="margin-bottom:26px">
     <div><h1 class="kinetic">Papers.</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">A decade of asking how sure we can be.</p></div>
     <div>
-      <p class="soft" style="margin:0">Publications since 2016, in journals and at conferences, with a short summary of each. The early work in İzmir covers Turkish language processing, association rule mining and code classification. The later work in Newcastle covers activity recognition, how much data medical models need, and how much a network's results depend on its random seed, the subject of three journal papers now in preparation.</p>
+      <p class="soft" style="margin:0">Publications since 2016, in journals and at conferences, with a short summary of each. The early work in İzmir covers Turkish language processing, association rule mining and code classification. The later work in Newcastle covers activity recognition, how much data medical models need, and how much a network's results depend on its random seed.</p>
       <p class="soft" style="margin:10px 0 0"><a href="https://scholar.google.com/citations?user=w0BhHVEAAAAJ">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Ayse-Simsek-14">ResearchGate</a></p>
     </div>
   </div>
   <div class="counts">
     <div><div class="n">2</div><div class="l">journal articles</div></div>
     <div><div class="n">4</div><div class="l">conference papers</div></div>
-    <div><div class="n">3</div><div class="l">journal papers in preparation</div></div>
+    <div><div class="n">6</div><div class="l">papers published</div></div>
     <div><div class="n">2016</div><div class="l">first paper</div></div>
   </div>
 </div></header>
@@ -101,7 +101,6 @@
     <button type="button" class="on" data-f="all" aria-pressed="true">All</button>
     <button type="button" data-f="j" aria-pressed="false">Journal</button>
     <button type="button" data-f="c" aria-pressed="false">Conference</button>
-    <button type="button" data-f="p" aria-pressed="false">In preparation</button>
   </div>
   <div id="list"></div>
 </div></section>
@@ -114,9 +113,9 @@
 {
   const ME = ['A. B. Cengiz', 'A. B. Şimşek'];
   const P = [
-    { y: 'In preparation', k: 'p', g: 'seeds', t: 'Seed Sensitivity Analysis: how many seeds are enough, and how far can a few-seed result be trusted?', a: 'A. B. Cengiz, A. S. McGough', v: 'For journal submission', s: 'An exact law for how many training runs a result needs, measured on 31,600 runs: 21 seeds reach 20% of single-seed variability, and five already cut the worst-case deviation from 14.6 to 8.9 points.', l: [['The story', 'projects/thesis.html#ssa']] },
-    { y: 'In preparation', k: 'p', g: 'grid', t: 'Where seeds disagree: the behavioural structure of seed-induced variability in deep image classifiers', a: 'A. B. Cengiz, A. S. McGough', v: 'For journal submission', s: 'Across 28,800 models, correctness follows the image, not the seed: 63% of images are contested, and the label-free stability of an image explains 16% of correctness against 0.01% for the seed.', l: [['The story', 'projects/thesis.html#bsa']] },
-    { y: 'In preparation', k: 'p', g: 'vote', t: 'Augmentation Sensitivity Analysis: evaluating data augmentation across random seeds', a: 'A. B. Cengiz, A. S. McGough', v: 'For journal submission', s: 'Augmentation lowered single-model accuracy yet raised the vote of 100 seeds by up to 12 points, because it made the seeds err on different images. Introduces two train-free strategies, ProxyAug and ContextAug.', l: [['The story', 'projects/thesis.html#asa']] },
+    // hidden until published: { y: 'In preparation', k: 'p', g: 'seeds', t: 'Seed Sensitivity Analysis: how many seeds are enough, and how far can a few-seed result be trusted?', a: 'A. B. Cengiz, A. S. McGough', v: 'For journal submission', s: 'An exact law for how many training runs a result needs, measured on 31,600 runs: 21 seeds reach 20% of single-seed variability, and five already cut the worst-case deviation from 14.6 to 8.9 points.', l: [['The story', 'projects/thesis.html#ssa']] },
+    // hidden until published: { y: 'In preparation', k: 'p', g: 'grid', t: 'Where seeds disagree: the behavioural structure of seed-induced variability in deep image classifiers', a: 'A. B. Cengiz, A. S. McGough', v: 'For journal submission', s: 'Across 28,800 models, correctness follows the image, not the seed: 63% of images are contested, and the label-free stability of an image explains 16% of correctness against 0.01% for the seed.', l: [['The story', 'projects/thesis.html#bsa']] },
+    // hidden until published: { y: 'In preparation', k: 'p', g: 'vote', t: 'Augmentation Sensitivity Analysis: evaluating data augmentation across random seeds', a: 'A. B. Cengiz, A. S. McGough', v: 'For journal submission', s: 'Augmentation lowered single-model accuracy yet raised the vote of 100 seeds by up to 12 points, because it made the seeds err on different images. Introduces two train-free strategies, ProxyAug and ContextAug.', l: [['The story', 'projects/thesis.html#asa']] },
     { y: '2023', k: 'c', g: 'bars', t: 'How much data do I need? A case study on medical data', a: 'A. B. Cengiz, A. S. McGough', v: 'IEEE International Conference on Big Data (BigData), BDA4HM workshop, pp. 3688–3697', s: 'Two adages tested on twelve datasets: more data hits diminishing returns, and transfer learning can hurt, with datasets that look most similar to chest X-rays sometimes transferring worst.', l: [['The story', 'projects/data.html'], ['DOI', 'https://doi.org/10.1109/BigData59044.2023.10386440']] },
     { y: '2022', k: 'j', g: 'wave', t: 'Improving the Performance and Explainability of Indoor Human Activity Recognition in the Internet of Things Environment', a: 'A. B. Cengiz, K. U. Birant, M. Cengiz, D. Birant, K. Baysari', v: 'Symmetry (MDPI), 14(10), 2022', s: 'HARSI turns sensor signals from IoT devices into images a CNN can read and a person can inspect. 98% accuracy on walking, jogging, stairs, standing and sitting, against 90.94% for the best previous method.', l: [['The story', 'projects/pictures.html#motion'], ['DOI', 'https://doi.org/10.3390/sym14102022']] },
     { y: '2020', k: 'j', g: 'code', t: 'Comparison of Image-Based and Text-Based Source Code Classification Using Deep Learning', a: 'E. Ozturk Kiyak, A. B. Cengiz, K. U. Birant, D. Birant', v: 'SN Computer Science (Springer), 1:266, 2020', s: 'The first comparison of reading code as a picture against reading it as text to identify eight programming languages. Both exceed 93.5% accuracy; text is much faster.', l: [['The story', 'projects/pictures.html#code'], ['DOI', 'https://doi.org/10.1007/s42979-020-00281-1']] },
