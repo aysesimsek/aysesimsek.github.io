@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- og -->
-<meta name="description" content="Forecasting heat pump electricity for homes with no history: R² 0.93 on never-seen homes, and a free public app.">
+<meta name="description" content="Forecasting heat pump electricity for homes with no history: daily R² 0.61 on never-seen homes without heat telemetry (0.93 with it), and a free public app.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Heatcast · Ayse SIMSEK">
-<meta property="og:description" content="Forecasting heat pump electricity for homes with no history: R² 0.93 on never-seen homes, and a free public app.">
+<meta property="og:description" content="Forecasting heat pump electricity for homes with no history: daily R² 0.61 on never-seen homes without heat telemetry (0.93 with it), and a free public app.">
 <meta property="og:url" content="https://aysesimsek.github.io/projects/heatcast.html">
 <meta property="og:image" content="https://aysesimsek.github.io/img/og/heatcast.jpg">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
   </div>
   <div class="facts">
     <div><div class="n">635</div><div class="l">monitored heat pump systems, replicated on the public UK Electrification of Heat trial</div></div>
-    <div><div class="n">R² 0.93</div><div class="l">daily demand on homes the model has never seen; 0.61 without heat telemetry</div></div>
+    <div><div class="n">R² 0.61</div><div class="l">daily demand on never-seen homes with no heat telemetry, the real cold-start case; 0.93 when telemetry is available</div></div>
     <div><div class="n">97.5%</div><div class="l">of households get the cheapest of five real tariffs; a random pick gets 20%</div></div>
   </div>
   <p style="margin-top:22px"><a class="go" href="https://heatcast-88ba4.web.app">Try the app</a></p>
@@ -72,7 +72,7 @@
 
 <section class="band chapter" id="price"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">I. The price of everything</span><h2>Price a winter day</h2></div>
+    <div><span class="num">I. Tariff pricing</span><h2>Price a winter day</h2></div>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -125,7 +125,7 @@
 
 <section class="band chapter" id="median"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">III. The mean</span><h2>Bills add up means, not medians</h2></div>
+    <div><span class="num">III. Mean, not median</span><h2>Bills add up means, not medians</h2></div>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -148,7 +148,7 @@
 
 <section class="band chapter" id="trust"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">IV. When to trust it</span><h2>Three feet deep, on average</h2></div>
+    <div><span class="num">IV. When to trust it</span><h2>Good for streets, rough for single homes</h2></div>
   </div>
   <p class="lede" style="max-width:860px">The most useful result was a map of where the forecasts can be trusted. Errors for individual homes partly cancel when you add homes together, so the same model is excellent for some decisions and only rough for others.</p>
   <div class="trust">
@@ -158,6 +158,15 @@
   <div class="side" style="max-width:860px">
     <h3>Who did what</h3>
     <p class="soft" style="margin:0">Part of a Newcastle University heat pump project in partnership with NNZA. Colleagues collected the monitoring data and did the first exploratory analysis. The forecasting models, the evaluation and the Heatcast app are my work.</p>
+    <ol class="flow" aria-label="Heatcast pipeline, with who built each stage">
+      <li class="team"><em>Colleagues</em>Monitoring data<span>635 heat pump systems</span></li>
+      <li class="team"><em>Colleagues</em>First exploratory analysis</li>
+      <li class="mine"><em>Mine</em>Features<span>Geospatial and temporal, in Dagster</span></li>
+      <li class="mine"><em>Mine</em>Models<span>LightGBM, TFT, N-HiTS</span></li>
+      <li class="mine"><em>Mine</em>Evaluation<span>Building-level hold-outs; replicated on the public trial</span></li>
+      <li class="mine"><em>Mine</em>Service<span>FastAPI in Docker, deployed on every push</span></li>
+      <li class="mine"><em>Mine</em>App<span>Flutter and Firebase</span></li>
+    </ol>
   </div>
 </div></section>
 

@@ -61,16 +61,17 @@
     </div>
   </div>
   <div class="facts">
-    <div><div class="n">0.687</div><div class="l">Dice on the official AISD test set; best published baseline 0.62</div></div>
-    <div><div class="n">51 / 51</div><div class="l">visible acute infarcts detected</div></div>
+    <div><div class="n">0.687</div><div class="l">Dice on the public AISD test set, external to our own cohort; best published baseline 0.62</div></div>
+    <div><div class="n">51 / 51</div><div class="l">acute infarcts visible on CT in the AISD test set, all detected; lesions that do not show on CT are not in this count</div></div>
     <div><div class="n">~140 s</div><div class="l">per study, served on Google Cloud</div></div>
   </div>
   <p style="margin-top:22px"><a class="go" href="https://asklepion.health">asklepion.health</a></p>
+  <p class="codeline">The code is not public: it was built for a company on de-identified patient data.</p>
 </div></header>
 
 <section class="band chapter" id="invisible"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">I. Invisible</span><h2>Find the stroke</h2></div>
+    <div><span class="num">I. The problem</span><h2>Find the stroke</h2></div>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -107,7 +108,7 @@
 
 <section class="band chapter" id="glass"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">II. Through a glass</span><h2>What the CT knows</h2></div>
+    <div><span class="num">II. Labels from MRI</span><h2>What the CT knows</h2></div>
   </div>
   <div class="body flip">
     <div class="piece-wrap">
@@ -126,7 +127,7 @@
 
 <section class="band chapter" id="observe"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">III. Observe</span><h2>Where to look</h2></div>
+    <div><span class="num">III. Localisation</span><h2>Where to look</h2></div>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -149,7 +150,7 @@
       </div>
       <div class="side">
         <h3>A note on honesty</h3>
-        <p class="soft" style="margin:0">The model never replaces a radiologist, and Asklepion says so too. The numbers here are from leave-one-patient-out evaluation on our own cohort. They show where the signal is, not a clinical claim.</p>
+        <p class="soft" style="margin:0">The model never replaces a radiologist, and Asklepion says so too. The localisation numbers in this section (41%, 60%, 80%) are from leave-one-patient-out evaluation on our own cohort, with no external test set. The segmentation Dice at the top was measured on the public AISD test set. They show where the signal is, not a clinical claim.</p>
       </div>
     </div>
   </div>
@@ -157,7 +158,7 @@
 
 <section class="band chapter" id="ship"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">IV. Ship it</span><h2>From four hospitals to one API</h2></div>
+    <div><span class="num">IV. Data, model and deployment</span><h2>From four hospitals to one API</h2></div>
   </div>
   <div class="body">
     <div>

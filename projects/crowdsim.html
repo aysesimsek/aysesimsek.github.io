@@ -57,14 +57,15 @@
   </div>
   <div class="facts">
     <div><div class="n">28</div><div class="l">benchmark layouts, from bottlenecks to stadium funnels</div></div>
-    <div><div class="n">×9.8</div><div class="l">rise in an early warning signal before panic tips, against its calm-crowd level</div></div>
+    <div><div class="n">×9.8</div><div class="l">in simulation: rise in the spread between repeated runs before panic tips, against its calm-crowd level</div></div>
     <div><div class="n">−58%</div><div class="l">fewer agents stuck with a precision gate at inference, against the same model without it</div></div>
   </div>
+  <p class="codeline">Sections I to III are completed simulation experiments; section IV is planned work. <a href="https://github.com/aysesimsek/crowdsim">Code on GitHub</a></p>
 </div></header>
 
 <section class="band chapter" id="field"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">I. Stigmergy</span><h2>Fear has a footprint</h2></div>
+    <div><span class="num">I. Completed · the stress field</span><h2>Fear has a footprint</h2></div>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -94,7 +95,7 @@
 
 <section class="band chapter" id="alley"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">II. The alley</span><h2>Itaewon, 2022</h2></div>
+    <div><span class="num">II. Completed · a real crush, simulated</span><h2>Itaewon, 2022</h2></div>
   </div>
   <div class="body flip">
     <div class="piece-wrap">
@@ -108,11 +109,11 @@
     </div>
     <div>
       <p class="lede">On 29 October 2022, 159 people died in an alley in Seoul's Itaewon district, a few metres wide, during Halloween celebrations. The crowd was pushing in from both ends at once.</p>
-      <p class="soft">Run on the alley's real geometry, CrowdSim reproduces the crush where it happened, with a peak of 11.1 people per square metre against the 9.95 documented. Making the alley one way halves the peak to 5.1.</p>
+      <p class="soft">Simulated on the alley's real geometry, CrowdSim reproduces the crush where it happened, with a peak of 11.1 people per square metre against the 9.95 documented. Making the alley one way halves the peak to 5.1.</p>
       <p class="soft">This is the idea behind the <i>design clinic</i>: give it a floor plan, it finds the hotspots, proposes fixes such as widening the binding exit, adding a pillar to split the flow or guiding people to another door, simulates each one and ranks them. In one layout, widening the hotspot exit evacuated all 45 people in 50 seconds, against fewer than 20 before.</p>
       <div class="facts">
-        <div><div class="n">11.1</div><div class="l">people per m² in the model; 9.95 documented</div></div>
-        <div><div class="n">5.1</div><div class="l">peak once the alley is one way, down from 11.1</div></div>
+        <div><div class="n">11.1</div><div class="l">people per m² at the peak in simulation; 9.95 documented on the night</div></div>
+        <div><div class="n">5.1</div><div class="l">simulated peak once the alley is one way, down from 11.1</div></div>
       </div>
     </div>
   </div>
@@ -120,7 +121,7 @@
 
 <section class="band chapter" id="tip"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">III. The tipping point</span><h2>Gradually, then suddenly</h2></div>
+    <div><span class="num">III. Completed · early warning in simulation</span><h2>Gradually, then suddenly</h2></div>
   </div>
   <div class="body">
     <div class="piece-wrap">
@@ -145,7 +146,7 @@
 
 <section class="band chapter" id="next"><div class="wrap">
   <div class="ch-head">
-    <div><span class="num">IV. Next</span><h2>A world model for the worst five minutes</h2></div>
+    <div><span class="num">IV. Planned</span><h2>A world model for the worst five minutes</h2></div>
   </div>
   <p class="lede" style="max-width:860px">Crowd disasters happen above about four people per square metre, where a crowd stops behaving like people and starts behaving like a fluid. Today's generative models, from video generators to trajectory predictors, are rarely tested there. The next step asks whether a model can see the dangerous moment coming, and simulate which intervention would prevent it.</p>
   <div class="legs">

@@ -173,10 +173,10 @@
     const out = term.querySelector('.tout'), inp = term.querySelector('input');
     const print = h => { const d = document.createElement('div'); d.innerHTML = h; out.appendChild(d); while (out.children.length > 9) out.firstChild.remove(); out.scrollTop = out.scrollHeight; };
     const esc = x => x.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    const PAGES = { education: 'projects/education.html', experience: 'projects/experience.html', papers: 'papers.html', heatcast: 'projects/heatcast.html', asklepion: 'projects/asklepion.html', crowdsim: 'projects/crowdsim.html', phd: 'projects/thesis.html' };
+    const PAGES = { education: 'projects/education.html', experience: 'projects/experience.html', papers: '/papers.html', heatcast: 'projects/heatcast.html', asklepion: 'projects/asklepion.html', crowdsim: 'projects/crowdsim.html', phd: 'projects/thesis.html' };
     const CMD = {
       help: () => 'Try: <b>whoami</b>, <b>ls</b>, <b>cd</b> &lt;place&gt;, <b>contact</b>, <b>hint</b>, <b>clear</b>. Some commands are not on this list.',
-      whoami: () => 'Ayse SIMSEK. ML researcher and engineer. Teaches machines to say “I’m not sure”. Based in Newcastle.',
+      whoami: () => 'Ayse SIMSEK. ML researcher and engineer. Applied AI / ML engineer. Teaches machines to say “I’m not sure”. Based in Istanbul.',
       ls: () => 'education/  experience/  papers/  heatcast/  asklepion/  crowdsim/  phd/',
       contact: () => 'asimsek92@gmail.com. Or type <b>sudo hire ayse</b>.',
       hint: () => { const left = EGGS.filter(k => !found().has(k)); const H = { '42': 'the answer to everything', seed: 'what every training run starts from', winter: 'what is coming, according to House Stark', panic: 'what you should not do in a crowd', phd: 'three letters, six years', coffee: 'what fuels a PhD, in HTTP terms', sudo: 'the command that grants everything, almost' }; return left.length ? `A hint: ${H[left[0]]}. ${left.length} secrets left.` : 'You found them all. Email me; you clearly read things to the end.'; },
@@ -215,7 +215,8 @@
   if (isRoom) { seen.add(here); LS.set('rooms', [...seen]); }
   const say = (m, k) => { if (window.__toast) window.__toast(m); };
 
-  /* HUD */
+  /* HUD: only on the Hobbies page, off the main professional path */
+  if (here === 'hobbies') {
   const hud = document.createElement('div'); hud.className = 'hud';
   const nRooms = () => ROOMS.filter(r => seen.has(r[0])).length;
   hud.innerHTML = `<button type="button" class="hud-pill" aria-expanded="false"><span class="hud-dot"></span>Run #${seed}<span class="hud-sep"></span><span class="hud-rooms">${nRooms()}/${ROOMS.length} rooms</span></button>
@@ -231,8 +232,9 @@
   pill.addEventListener('click', () => { const open = panel.hidden; panel.hidden = !open; pill.setAttribute('aria-expanded', open); });
   addEventListener('click', e => { if (!hud.contains(e.target)) { panel.hidden = true; pill.setAttribute('aria-expanded', false); } });
   hud.querySelector('.hud-reroll').addEventListener('click', () => { LS.set('siteSeed', 1 + Math.floor(Math.random() * 99998)); location.reload(); });
+  }
   if (/^404/.test(document.title)) setTimeout(() => window.__toast && window.__toast('Secret room found: the 404. Statistically, you were always going to end up here eventually.'), 1200);
-  if (fresh && nRooms() === ROOMS.length) setTimeout(() => window.__toast && window.__toast('All ' + ROOMS.length + ' rooms explored. You read portfolios to the end. I would like to work with you: asimsek92@gmail.com'), 900);
+  if (fresh && ROOMS.every(r => seen.has(r[0]))) setTimeout(() => window.__toast && window.__toast('All ' + ROOMS.length + ' rooms explored. You read portfolios to the end. I would like to work with you: asimsek92@gmail.com'), 900);
 
   /* CV button, shown once the file exists */
   const cvSlot = document.getElementById('cv-slot');
