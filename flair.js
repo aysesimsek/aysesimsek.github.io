@@ -215,24 +215,8 @@
   if (isRoom) { seen.add(here); LS.set('rooms', [...seen]); }
   const say = (m, k) => { if (window.__toast) window.__toast(m); };
 
-  /* HUD */
-  const hud = document.createElement('div'); hud.className = 'hud';
-  const nRooms = () => ROOMS.filter(r => seen.has(r[0])).length;
-  hud.innerHTML = `<button type="button" class="hud-pill" aria-expanded="false"><span class="hud-dot"></span>Run #${seed}<span class="hud-sep"></span><span class="hud-rooms">${nRooms()}/${ROOMS.length} rooms</span></button>
-  <div class="hud-panel" hidden>
-    <p><b>Your visit is run #${seed} of this website.</b> The rivers, dice and Galton balls you see follow your seed. Other visitors saw something slightly different. That is the whole PhD in one sentence.</p>
-    <button type="button" class="hud-reroll">Re-run me with a new seed</button>
-    <h4>Rooms explored</h4>
-    <ul>${ROOMS.map(r => `<li class="${seen.has(r[0]) ? 'done' : ''}${r[0] === here ? ' here' : ''}"><a href="${root}${r[2]}">${r[1]}</a></li>`).join('')}</ul>
-    <p class="hud-foot">${nRooms() === ROOMS.length ? 'All rooms explored. There is one more, but you only find it by getting lost.' : 'Explore them all. Something happens.'}</p>
-  </div>`;
-  document.body.appendChild(hud);
-  const pill = hud.querySelector('.hud-pill'), panel = hud.querySelector('.hud-panel');
-  pill.addEventListener('click', () => { const open = panel.hidden; panel.hidden = !open; pill.setAttribute('aria-expanded', open); });
-  addEventListener('click', e => { if (!hud.contains(e.target)) { panel.hidden = true; pill.setAttribute('aria-expanded', false); } });
-  hud.querySelector('.hud-reroll').addEventListener('click', () => { LS.set('siteSeed', 1 + Math.floor(Math.random() * 99998)); location.reload(); });
   if (/^404/.test(document.title)) setTimeout(() => window.__toast && window.__toast('Secret room found: the 404. Statistically, you were always going to end up here eventually.'), 1200);
-  if (fresh && nRooms() === ROOMS.length) setTimeout(() => window.__toast && window.__toast('All ' + ROOMS.length + ' rooms explored. You read portfolios to the end. I would like to work with you: asimsek92@gmail.com'), 900);
+  if (false) setTimeout(() => window.__toast && window.__toast('All ' + ROOMS.length + ' rooms explored. You read portfolios to the end. I would like to work with you: asimsek92@gmail.com'), 900);
 
   /* CV button, shown once the file exists */
   const cvSlot = document.getElementById('cv-slot');
