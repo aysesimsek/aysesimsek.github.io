@@ -194,7 +194,6 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
   <div class="stage" role="img" aria-label="My career as a rising line from 2016 to today, with milestones as dots, followed by a widening fan of possible futures"><canvas id="river-c"></canvas></div>
   <div class="wrap" style="padding-inline:max(5vw,16px)">
     <div class="controls">
-      <button id="retrain" type="button">Forecast my next move</button>
       <span class="read" id="river-read">Hover a dot for the story, click it to jump in. The fan is the honest part.</span>
     </div>
   </div>
@@ -239,10 +238,6 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
       <span class="enter">Enter</span>
     </a>
   </div>
-  <div class="controls" style="justify-content:center;margin-top:28px">
-    <button id="roll" type="button">Can't decide? Roll the dice</button>
-    <span class="read" id="roll-read"></span>
-  </div>
 </div></section>
 
 <section class="band chapter" id="hobbies"><div class="wrap">
@@ -254,7 +249,6 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
     <div class="hob-s"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l24 14 32 16"/><rect x="14" y="36" width="40" height="9" rx="4.5" transform="rotate(24 34 40)"/><circle cx="34" cy="14" r="4"/><path d="M34 18l-2 10 6 6M32 28l-8 2M36 22l8-2"/></g></svg><div><b>Snowboarding</b><span>Gradient descent, performed on an actual gradient.</span></div></div>
     <div class="hob-s"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 32h36"/><rect x="8" y="20" width="6" height="24" rx="2"/><rect x="50" y="20" width="6" height="24" rx="2"/><rect x="3" y="25" width="5" height="14" rx="2"/><rect x="56" y="25" width="5" height="14" rx="2"/></g></svg><div><b>The gym</b><span>Progressive overload is a learning-rate schedule. Rest days are early stopping.</span></div></div>
   </div>
-  <p class="soft" style="margin-top:16px;font-size:14px"><a href="hobbies.html">Let Unit 42, a robot with a die for a head, play them</a></p>
 </div></section>
 
 <footer class="band chapter" id="contact"><div class="wrap">
@@ -400,7 +394,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
   rc.addEventListener('click', e => { const was = hover; pick(e); if (hover >= 0 && (e.pointerType !== 'touch' || was === hover)) location.href = EV[hover][4]; });
   makeRuns();
   loop(rc, drawRiver);
-  document.getElementById('retrain').addEventListener('click', () => { seedN++; makeRuns(); born -= 2600; rRead.innerHTML = `<b>Next, with 80% confidence:</b> ${NEXT[seedN % NEXT.length]}`; window.reseedTitle && window.reseedTitle(); if (still) drawRiver(performance.now()); });
+  document.getElementById('retrain')?.addEventListener('click', () => { seedN++; makeRuns(); born -= 2600; rRead.innerHTML = `<b>Next, with 80% confidence:</b> ${NEXT[seedN % NEXT.length]}`; window.reseedTitle && window.reseedTitle(); if (still) drawRiver(performance.now()); });
 
 
   /* Portrait: random dots fall into a face */
@@ -572,24 +566,11 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);ga
   };
   dgs.forEach(d => loop(d.c, now => drawDoor(d, now)));
 
-  /* Roll the dice */
-  const doors = [...document.querySelectorAll('.door')], rollB = document.getElementById('roll'), rollR = document.getElementById('roll-read');
-  const QUIPS = ['The dice have spoken.', 'Seed 42 says this one.', 'Fate, with a uniform prior.'];
-  rollB.addEventListener('click', () => {
-    let n = 0; const target = Math.floor(Math.random() * doors.length), total = 9 + target + Math.floor(Math.random() * 2) * doors.length;
-    rollB.disabled = true; window.reseedTitle && window.reseedTitle();
-    const tick = () => {
-      doors.forEach((d, i) => d.classList.toggle('pick', i === n % doors.length));
-      if (n < total) { n++; setTimeout(tick, 70 + n * 14); }
-      else { const d = doors[n % doors.length]; rollR.innerHTML = `<b>${QUIPS[Math.floor(Math.random() * 3)]}</b> Off to ${d.querySelector('b').textContent}...`; setTimeout(() => { location.href = d.getAttribute('href'); }, 1100); }
-    };
-    tick();
-  });
 
   new ResizeObserver(() => { R = fit(rc); dgs.forEach(d => d.S = fit(d.c)); if (still) drawRiver(performance.now()); }).observe(document.body);
   if (still) drawRiver(performance.now());
 }
 </script>
-<script src="flair.js?v=20261204141500"></script>
+<script src="flair.js?v=20261204142000"></script>
 </body>
 </html>
