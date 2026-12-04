@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- og -->
+<meta name="description" content="How much data does a medical image classifier need, and does transfer learning always help? Two rules of thumb tested on twelve datasets.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How much data do I need? · Ayse SIMSEK">
+<meta property="og:description" content="Two rules of thumb tested on twelve datasets: more data hits diminishing returns, and the most similar-looking source is not always the best one to transfer from.">
+<meta property="og:url" content="https://aysesimsek.github.io/projects/data.html">
+<meta property="og:image" content="https://aysesimsek.github.io/img/og/thesis.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1517">
+<!-- /og -->
+<title>How much data do I need? · Ayse SIMSEK</title>
+<link rel="icon" href="/favicon.svg?v=20261203235200" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../night.css?v=20261203235200">
+<style>
+.pill{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.paper a{color:inherit}
+.curve{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:18px}
+.curve svg{width:100%;height:auto;display:block}
+.curve text{font:12px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--soft)}
+.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.src>div{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:14px 16px;transition:border-color .3s}
+.src b{display:block;font-size:17px}
+.src .k{font-size:13px;color:var(--soft)}
+.src .v{display:inline-block;margin-top:8px;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;padding:3px 8px;border-radius:999px}
+.src .v.yes{background:rgba(143,179,165,.2);color:var(--sage)}
+.src .v.no{background:rgba(255,91,58,.14);color:var(--red)}
+.src>div.win{border-color:var(--sage)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px}
+.chain span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bg2);font-size:15px}
+.chain span:last-child{border-color:var(--red);color:var(--red)}
+.chain i{color:var(--soft);font-style:normal}
+@media(max-width:520px){.src{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="../flair.css?v=20261203235200">
+</head>
+<body>
+
+<nav aria-label="Site"><div class="wrap">
+  <b><a href="/" style="text-decoration:none;color:inherit;padding:0">Ayse SIMSEK</a></b>
+  <a href="/projects/education.html">Education</a>
+  <a href="/projects/experience.html">Experience</a>
+  <a href="/papers.html" aria-current="page">Papers</a>
+  <a href="/hobbies.html">Hobbies</a>
+  <a href="/#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero-top" style="margin-bottom:36px">
+    <div><h1 class="kinetic">How much data do I need?</h1><p class="motto" style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,32px);color:var(--red);margin:14px 0 0">Two rules of thumb, tested on twelve datasets.</p></div>
+    <div>
+      <p class="soft" style="margin:0">In medicine, every extra training image can mean another scan, another consent form, sometimes another invasive procedure. Two pieces of advice are usually given: collect more data, and if you cannot, borrow knowledge from another dataset through transfer learning. This paper, from the first part of my PhD, tested both on a chest X-ray pneumonia task, using six medical and six general image datasets.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><div class="n">12</div><div class="l">datasets, six medical and six general, from ImageNet to kidney CT</div></div>
+    <div><div class="n">20 to 30%</div><div class="l">of the data gave most of the accuracy; the remaining 70% added far less</div></div>
+    <div><div class="n">1 of 11</div><div class="l">transfer sources always beat training on the chest X-rays alone</div></div>
+  </div>
+</div></header>
+
+<section class="band chapter" id="more"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">I. More data</span><h2>The curve bends early</h2></div>
+  </div>
+  <p class="paper"><i>How much data do I need? A case study on medical data.</i> A. B. Cengiz and A. S. McGough. IEEE BigData 2023, BDA4HM workshop, pp. 3688–3697. <a href="https://doi.org/10.1109/BigData59044.2023.10386440">Read the paper</a></p>
+  <div class="body">
+    <div>
+      <p class="lede">I trained a ResNet18 on every dataset with 5%, 10%, 15% and so on up to 100% of its training data, twenty times at each step, always testing on the same held-out 20%.</p>
+      <p class="soft">Most datasets drew the same hockey stick: accuracy climbs fast up to roughly a fifth of the data, then flattens. Past 20 to 30%, each additional image buys very little. The exception was the breast ultrasound set, which at 1,578 images was too small to reach the flat part at all. For a hospital deciding whether to collect another thousand scans, the curve from a pilot is worth drawing first.</p>
+      <p><span class="pill">ResNet18</span><span class="pill">PyTorch</span><span class="pill">20 repeats per setting</span><span class="pill">Learning curves</span></p>
+    </div>
+    <div class="piece-wrap">
+      <div class="curve">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Schematic hockey-stick learning curve: accuracy rises steeply up to about 20 to 30 percent of the data, then flattens">
+          <rect x="72" y="20" width="44" height="180" fill="rgba(255,91,58,.08)"/>
+          <line x1="40" y1="200" x2="380" y2="200" stroke="#26343a"/>
+          <line x1="40" y1="20" x2="40" y2="200" stroke="#26343a"/>
+          <path d="M40 190 C 60 110, 80 70, 116 58 S 300 40, 380 36" fill="none" stroke="#ff5b3a" stroke-width="2.6"/>
+          <text x="94" y="16" text-anchor="middle">the bend, 20 to 30%</text>
+          <text x="40" y="220">5%</text><text x="380" y="220" text-anchor="end">100% of the data</text>
+          <text x="26" y="110" text-anchor="middle" transform="rotate(-90 26 110)">accuracy</text>
+        </svg>
+      </div>
+      <p class="cap">The shape the paper reports for most datasets. A schematic, not measured values.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band chapter" id="transfer"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">II. Transfer learning</span><h2>Similar is not the same as useful</h2></div>
+  </div>
+  <div class="body flip">
+    <div class="piece-wrap">
+      <div class="src" id="src">
+        <div data-s="covid"><b>Covid</b><span class="k">21,173 chest X-rays</span><br><span class="v"></span></div>
+        <div data-s="tb"><b>Tuberculosis</b><span class="k">4,200 chest X-rays</span><br><span class="v"></span></div>
+        <div data-s="imagenet"><b>ImageNet</b><span class="k">about a million everyday photos</span><br><span class="v"></span></div>
+        <div data-s="mura"><b>Mura</b><span class="k">upper-limb bone X-rays</span><br><span class="v"></span></div>
+      </div>
+      <div class="controls">
+        <label for="frac" class="read">Chest X-rays available: <b id="frac-v">10%</b></label>
+        <input id="frac" type="range" min="5" max="100" step="5" value="10">
+      </div>
+      <p class="cap">Each card: does pre-training on this source beat training on the chest X-rays alone, at this amount of chest data?</p>
+    </div>
+    <div>
+      <p class="lede">The target was a chest X-ray pneumonia set. The other eleven datasets took turns as the source to pre-train on.</p>
+      <p class="soft">The intuition says: pick the source that looks most like your target. Covid, also chest X-rays, did beat training from scratch every time. But Tuberculosis, also chest X-rays, never did. Mura, bone X-rays, was the worst source when chest data was scarcest. ImageNet, which looks nothing like an X-ray, hurt at small sizes and helped once more than about 40% of the chest data was available.</p>
+      <p class="soft">Similarity by eye is a poor guide. The paper leaves a formal measure of dataset similarity as an open question.</p>
+      <p><span class="pill">Transfer learning</span><span class="pill">Frozen and unfrozen layers</span><span class="pill">Chest X-ray</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band chapter" id="bridges"><div class="wrap">
+  <div class="ch-head">
+    <div><span class="num">III. Bridges</span><h2>Transfer in stages</h2></div>
+  </div>
+  <div class="body">
+    <div>
+      <p class="lede">What if you transfer twice, or three times, from a general dataset to a medical one and then to the target?</p>
+      <p class="soft">With two bridges, going general first then similar won only slightly more often than the reverse order, 16 of 25 pairings with 5% of the chest data, and the edge shrank as chest data grew. With three bridges starting from ImageNet, there was no pattern at 5% (13 against 12), but at 20% the general-then-similar order won 19 of 25. The best chain of all ended in Covid:</p>
+      <div class="chain"><span>ImageNet</span><i>&#8594;</i><span>Imagenette</span><i>&#8594;</i><span>Covid</span><i>&#8594;</i><span>Chest</span></div>
+      <p class="soft" style="margin-top:14px">The honest summary: both rules of thumb are too simple. More data and a related source can both help, and both can be wasted effort, so measure on a small pilot before collecting or transferring.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band chapter site-foot"><div class="wrap">
+  <div class="foot-row"><p class="foot-copy">&copy; 2026 Ayse SIMSEK. All rights reserved, all seeds random.<br>Music: public-domain classics and original tunes, played live in your browser.</p><a class="foot-mail" href="mailto:asimsek92@gmail.com">asimsek92@gmail.com</a></div>
+</div></footer>
+
+<script>
+{
+  // Qualitative results from the paper, single-stage transfer to Chest
+  const RULE = {
+    covid: () => true,
+    tb: () => false,
+    imagenet: f => f > 40,
+    mura: () => false
+  };
+  const fr = document.getElementById('frac'), fv = document.getElementById('frac-v');
+  const draw = () => {
+    const f = +fr.value; fv.textContent = f + '%';
+    document.querySelectorAll('#src>div').forEach(d => {
+      const ok = RULE[d.dataset.s](f), v = d.querySelector('.v');
+      v.className = 'v ' + (ok ? 'yes' : 'no');
+      v.textContent = ok ? 'beats training alone' : 'does not beat training alone';
+      d.classList.toggle('win', ok);
+    });
+  };
+  fr.addEventListener('input', draw); draw();
+}
+</script>
+<script src="../flair.js?v=20261204130500"></script>
+<script src="/music.js?v=20261204123000"></script>
+</body>
+</html>
